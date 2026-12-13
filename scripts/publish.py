@@ -60,8 +60,9 @@ def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> None:
 
     import requests
 
+    api_ver = os.getenv("META_API_VERSION", "v27.0")
     resp = requests.post(
-        f"https://graph.facebook.com/v21.0/{page_id}/photos",
+        f"https://graph.facebook.com/{api_ver}/{page_id}/photos",
         data={"url": image_url, "message": caption, "access_token": token},
         timeout=30,
     )
@@ -84,7 +85,8 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> None
 
     import requests
 
-    base_api = f"https://graph.facebook.com/v21.0/{ig_user_id}"
+    api_ver = os.getenv("META_API_VERSION", "v27.0")
+    base_api = f"https://graph.facebook.com/{api_ver}/{ig_user_id}"
     if len(images) == 1:
         media_resp = requests.post(
             f"{base_api}/media",
