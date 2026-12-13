@@ -15,6 +15,10 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
      - *Music / Singing* -> rockstar jacket, karaoke mic, electric guitar, stage lights.
      - *Cinema / Movies* -> noir trench coat, Matrix shades, heist suit, etc.
      - *Office* -> ONLY then wear the crooked dark-red office necktie.
+   - **No Recycled Pose / Anti-Paper-Doll Rule (CRITICAL):**
+     - NEVER generate a stiff standing/arms-crossed Badgeroff on a blank white void with a prop slapped on top (no lazy "paper-doll dress-up" clones of `concept_02_ugly_cute.jpg` or `avatar_1x1.jpg`).
+     - Every new illustration MUST introduce **all 3**: (1) a fresh **camera angle** (low-angle, top-down, over-the-shoulder, dynamic dutch tilt, wide cinematic), (2) a genuinely new **body pose/action** (dodging, climbing, eating, driving, burrowing, sprawling), and (3) a **storytelling environment/background** — even when using `7. WEBCOMIC_DOODLE`!
+     - When drawing a brand-new dynamic action pose, describe the style using `docs/STYLE_CATALOG.md` keywords instead of feeding a stiff standing reference image that locks the model into cloning the same pose.
    - **Sequential Image Generation & 429 Stop Rule (CRITICAL):**
      - NEVER invoke multiple `image-generator` subagents in parallel; generate strictly **1 image at a time** sequentially.
      - On `429 RESOURCE_EXHAUSTED`, **STOP calling `image-generator` immediately** (do NOT retry or switch chat models expecting a reset — `generate_image` has its own separate ~4-hour quota window). Report the exact reset countdown and write `post.json` + `art_brief` drafts so artwork can be generated cleanly after the reset.
