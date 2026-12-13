@@ -1,0 +1,85 @@
+{
+  "description": "Supplemental wild-card theme banks for Badgeroff Topic Roulette (paired with dariusk/corpora datasets).",
+  "worlds": {
+    "anime_wibu": [
+      "Shonen tournament arc final boss fight",
+      "Isekai truck-kun hits Badgeroff and the truck breaks instead",
+      "Power-up screaming for 3 episodes straight",
+      "Training arc under a waterfall in a crooked necktie",
+      "Mecha pilot who fell asleep in the cockpit",
+      "Anime beach episode where everyone is dramatic and Badgeroff just naps",
+      "Opening theme song running montage while late for work",
+      "Edgy rival monologuing in the rain while Badgeroff eats ramen",
+      "Pulling a legendary sword out of a stone just to open a parcel",
+      "Tsundere villain speech ignored completely",
+      "Magical girl transformation sequence interrupted by a 9 AM Zoom call",
+      "Tournament bracket where Badgeroff wins by doing nothing"
+    ],
+    "gangster_fighting": [
+      "Back-alley turf war over the last iced coffee",
+      "Yakuza boss meeting in a ramen shop",
+      "Walking away in slow motion from an explosion without looking back",
+      "Kung-fu dojo master testing a sleepy student",
+      "Bar brawl where Badgeroff calmly finishes his peanuts",
+      "Mafia godfather making an offer Badgeroff sleeps through",
+      "Underground fight club where Badgeroff wears his office tie",
+      "1 vs 100 martial arts hallway fight scene",
+      "Classic Hong Kong Triad standoff with toothpicks",
+      "Street biker gang intimidated by a chubby honey badger crossing the street",
+      "Loan shark trying to collect money from an unbothered badger",
+      "Prison break using a plastic spoon and pure stubbornness"
+    ],
+    "cinema_movies": [
+      "Noir detective monologue under a flickering streetlamp",
+      "Horror movie haunted house where the ghost leaves first",
+      "Heist movie laser-beam room crawled through sleepily",
+      "Western high-noon saloon duel at 8:00 AM before coffee",
+      "Sci-fi alien abduction where the aliens drop Badgeroff back off",
+      "Zombie apocalypse where zombies politely walk around Badgeroff",
+      "Action movie helicopter jump with a briefcase",
+      "Titanic bow scene but holding a giant sandwich instead",
+      "Matrix bullet-time dodge just to avoid talking to a coworker",
+      "Jurassic Park T-Rex staring down a honey badger and backing away",
+      "Spy thriller bomb defusal cutting the wrong wire and shrugging",
+      "Post-credits scene where Badgeroff is just taking a nap"
+    ],
+    "music_singing": [
+      "2 AM drunk karaoke singing a dramatic heartbreak ballad",
+      "Heavy metal concert mosh pit while completely half-asleep",
+      "Rap battle where Badgeroff drops a 3-word verse and wins",
+      "Boyband choreography completely out of sync",
+      "Busking in the subway with a tiny off-tune ukulele",
+      "Opera high note shattering office coffee mugs",
+      "DJ booth playing lo-fi beats while the club is on fire",
+      "Acoustic campfire guitar guy interrupted by a honey badger",
+      "Singing in the shower like a sold-out stadium tour",
+      "Rockstar smashing an electric guitar because Monday exists",
+      "K-pop photocards obsession hidden under office spreadsheets",
+      "Classical orchestra conductor waving a chopstick"
+    ],
+    "everyday_chaos": [
+      "Grocery store self-checkout machine yelling 'unexpected item in bagging area'",
+      "3 AM fridge raid eating shredded cheese straight from the bag",
+      "Gym day 1 lifting a 1kg dumbbell and calling it a week",
+      "Barber messed up the white hair stripe and Badgeroff says 'looks great'",
+      "Assembling IKEA furniture with 12 leftover screws",
+      "Waiting for a package delivery staring out the window like a war veteran",
+      "Public transit standing room only with eyes closed asleep",
+      "Trying to cancel a gym membership like a boss battle",
+      "Cooking a '5-minute recipe' that sets off the smoke alarm",
+      "Accidentally hitting 'Reply All' on a company email",
+      "Dentist asking life questions with both hands in Badgeroff's mouth",
+      "Walking into a room and immediately forgetting why"
+    ]
+  },
+  "badgeroff_twists": [
+    "handles it while half-asleep with heavy-lidded eyes",
+    "refuses to take off his crooked red office necktie",
+    "takes a 15-minute nap right in the middle of the chaos",
+    "solves it with zero effort and walks away unbothered",
+    "only panics when Mom calls his full name on the phone",
+    "treats an epic life-or-death crisis like a boring Monday email",
+    "ignores the dramatic speech completely to eat snacks",
+    "wins purely by being too stubborn to leave"
+  ]
+}

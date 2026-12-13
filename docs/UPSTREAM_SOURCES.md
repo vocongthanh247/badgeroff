@@ -11,3 +11,4 @@ All content creation, review, and ideation rules in this repository are sourced 
 | `.agents/skills/content-strategy/SKILL.md` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/content-strategy`) | MIT | Long-term pillar planning & scaling strategy |
 | `prompts/fabric/create_idea_compass/system.md` | [danielmiessler/fabric](https://github.com/danielmiessler/fabric) (`data/patterns/create_idea_compass`) | MIT | Expand ideas into fresh non-overlapping angles (N/S/E/W) |
 | `prompts/fabric/rate_content/system.md` | [danielmiessler/fabric](https://github.com/danielmiessler/fabric) (`data/patterns/rate_content`) | MIT | Score content novelty & quality before shipping |
+| `data/topics/corpora/*.json` (16 datasets) | [dariusk/corpora](https://github.com/dariusk/corpora) | CC0-1.0 | Public-domain topic seeds (movies, music, wrestling, games, moods, occupations, foods, venues, monsters) powering `scripts/spin_topics.py` |
