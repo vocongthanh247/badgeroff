@@ -46,8 +46,10 @@ def validate_post(post_file: Path) -> list[str]:
         errors.append(f"{post_file}: invalid ISO-8601 'scheduled_at' ({data['scheduled_at']})")
 
     platforms = data["platforms"]
-    if not isinstance(platforms, list) or not platforms:
-        errors.append(f"{post_file}: 'platforms' must be a non-empty list")
+    if not isinstance(platforms, list) or len(platforms) != 1:
+        errors.append(
+            f"{post_file}: 'platforms' must contain exactly 1 platform (no cross-posting duplicates; got {platforms})"
+        )
     else:
         unknown = set(platforms) - VALID_PLATFORMS
         if unknown:

@@ -12,9 +12,7 @@
     "dailyvibes"
   ],
   "platforms": [
-    "instagram",
-    "facebook",
-    "tiktok"
+    "instagram"
   ],
   "images": [],
   "notes": "Replace status with 'ready' and add final image filenames in images/ once character style is locked."
