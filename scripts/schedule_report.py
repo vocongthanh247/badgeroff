@@ -21,12 +21,15 @@ STATUS_ICON = {
 
 def load_posts() -> list[dict]:
     items = []
-    for pf in sorted(POSTS_DIR.glob("*/post.json")):
+    for pf in sorted(POSTS_DIR.rglob("post.json")):
         data = json.loads(pf.read_text(encoding="utf-8"))
         dt_utc = datetime.fromisoformat(str(data["scheduled_at"]).replace("Z", "+00:00"))
         dt_vn = dt_utc.astimezone(VN_TZ)
+        rel_parts = pf.relative_to(POSTS_DIR).parts
+        lane = rel_parts[0] if len(rel_parts) >= 2 else "root"
         items.append({
             "id": data["id"],
+            "lane": lane,
             "status": data.get("status", "draft"),
             "media_type": data.get("media_type", "image"),
             "platforms": ", ".join(data.get("platforms", [])),
@@ -52,15 +55,14 @@ def build_markdown(items: list[dict]) -> str:
         "",
         f"**Summary:** 🟡 Ready: **{len(ready)}** | ⚪ Draft: **{len(drafts)}** | 🟢 Published: **{len(published)}** | Total: **{len(items)}**",
         "",
-        "| Status | Scheduled (VN / ICT) | Scheduled (UTC) | Platform | Type | Post ID | Title |",
+        "| Status | Scheduled (VN / ICT) | Lane | Platform | Type | Post ID | Title |",
         "|---|---|---|---|---|---|---|",
     ]
     for it in items:
         icon = STATUS_ICON.get(it["status"], it["status"])
         vn_str = it["dt_vn"].strftime("%a %Y-%m-%d %H:%M")
-        utc_str = it["dt_utc"].strftime("%Y-%m-%d %H:%MZ")
         lines.append(
-            f"| {icon} | `{vn_str}` | `{utc_str}` | `{it['platforms']}` | {it['media_type']} | `{it['id']}` | {it['title']} |"
+            f"| {icon} | `{vn_str}` | `{it['lane']}` | `{it['platforms']}` | {it['media_type']} | `{it['id']}` | {it['title']} |"
         )
     lines.append("")
     return "\n".join(lines)

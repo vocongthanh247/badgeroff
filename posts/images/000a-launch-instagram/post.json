@@ -1,0 +1,22 @@
+{
+  "id": "000a-launch-instagram",
+  "title": "Official Employee ID #001 (Instagram Launch)",
+  "media_type": "image",
+  "series": "launch",
+  "status": "ready",
+  "scheduled_at": "2026-12-13T11:30:00Z",
+  "caption": "Hi. I'm Badgeroff. Zero fear, 2 hours of sleep, and a 9 AM meeting.",
+  "alt_text": "Official Employee ID Card #001 for Badgeroff, a sleepy honey badger in a crooked red necktie with stats: Fear 0%, Sleep 2 hours, Weakness Mom calling full name.",
+  "hashtags": [
+    "badgeroff",
+    "honeybadger",
+    "indiecomics",
+    "characterdesign"
+  ],
+  "platforms": [
+    "instagram"
+  ],
+  "images": [
+    "01_card.jpg"
+  ]
+}

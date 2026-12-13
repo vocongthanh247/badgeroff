@@ -71,13 +71,14 @@ jobs:
           fi
           python3 scripts/publish.py $ARGS
 
-      - name: Commit published status back to main (idempotency)
+      - name: Commit published status & refresh SCHEDULE.md (idempotency)
         if: inputs.dry_run != 'true'
         run: |
+          python3 scripts/schedule_report.py --write
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet posts/; then
-            git add posts/*/post.json
-            git commit -m "chore: mark published posts [skip ci]"
+          if ! git diff --quiet posts/ docs/SCHEDULE.md; then
+            git add posts/ docs/SCHEDULE.md
+            git commit -m "chore: mark published posts and update schedule [skip ci]"
             git push origin HEAD:main
           fi

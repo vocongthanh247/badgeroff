@@ -1,0 +1,22 @@
+{
+  "id": "000d-launch-facebook",
+  "title": "Office Warning Poster (Facebook Launch)",
+  "media_type": "image",
+  "series": "launch",
+  "status": "ready",
+  "scheduled_at": "2026-12-13T11:30:00Z",
+  "caption": "Zero fear. Except Monday mornings and Mom calling my full name.",
+  "alt_text": "Office Warning poster featuring Badgeroff the honey badger sprinting away in panic with his crooked red necktie flying backward.",
+  "hashtags": [
+    "badgeroff",
+    "honeybadger",
+    "comics",
+    "relatable"
+  ],
+  "platforms": [
+    "facebook"
+  ],
+  "images": [
+    "01_card.jpg"
+  ]
+}

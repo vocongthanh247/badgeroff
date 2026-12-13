@@ -1,0 +1,63 @@
+{
+  "updated_at": "2026-12-13T11:33:53.514453Z",
+  "total_used": 5,
+  "used_hashes": [
+    "6699acdf6ba2",
+    "7a955d058fbc",
+    "8f592f66ae25",
+    "a4a45e54ad90",
+    "d1760417e6ea"
+  ],
+  "history": [
+    {
+      "hash": "d1760417e6ea",
+      "world": "cinema_movies",
+      "premise": "Heist movie laser-beam room crawled through sleepily",
+      "wildcard": "Trapinch (games_pokemon)",
+      "mood": "ecstatic",
+      "twist": "solves it with zero effort and walks away unbothered",
+      "platform": "instagram",
+      "spun_at": "2026-12-13T11:33:53.514216Z"
+    },
+    {
+      "hash": "6699acdf6ba2",
+      "world": "gangster_fighting",
+      "premise": "Classic Hong Kong Triad standoff with toothpicks",
+      "wildcard": "camera (objects_objects)",
+      "mood": "punished",
+      "twist": "treats an epic life-or-death crisis like a boring Monday email",
+      "platform": "threads",
+      "spun_at": "2026-12-13T11:33:53.514216Z"
+    },
+    {
+      "hash": "7a955d058fbc",
+      "world": "everyday_chaos",
+      "premise": "Accidentally hitting 'Reply All' on a company email",
+      "wildcard": "front-end developer (humans_occupations)",
+      "mood": "glorious",
+      "twist": "handles it while half-asleep with heavy-lidded eyes",
+      "platform": "bluesky",
+      "spun_at": "2026-12-13T11:33:53.514216Z"
+    },
+    {
+      "hash": "a4a45e54ad90",
+      "world": "music_singing",
+      "premise": "Rockstar smashing an electric guitar because Monday exists",
+      "wildcard": "2-step (music_genres)",
+      "mood": "late",
+      "twist": "takes a 15-minute nap right in the middle of the chaos",
+      "platform": "x",
+      "spun_at": "2026-12-13T11:33:53.514216Z"
+    },
+    {
+      "hash": "8f592f66ae25",
+      "world": "anime_wibu",
+      "premise": "Opening theme song running montage while late for work",
+      "wildcard": "379 (games_pokemon)",
+      "mood": "worried",
+      "twist": "ignores the dramatic speech completely to eat snacks",
+      "platform": "facebook",
+      "spun_at": "2026-12-13T11:33:53.514216Z"
+    }
+  ]
+}

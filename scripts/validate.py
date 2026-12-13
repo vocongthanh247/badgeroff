@@ -106,9 +106,9 @@ def main() -> int:
         print(f"ERROR: posts directory not found at {POSTS_DIR}", file=sys.stderr)
         return 1
 
-    post_files = sorted(POSTS_DIR.glob("*/post.json"))
+    post_files = sorted(POSTS_DIR.rglob("post.json"))
     if not post_files:
-        print("WARN: no posts found under posts/*/post.json")
+        print("WARN: no posts found under posts/**/post.json")
         return 0
 
     all_errors: list[str] = []

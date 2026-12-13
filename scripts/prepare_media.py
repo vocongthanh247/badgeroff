@@ -117,7 +117,7 @@ def main() -> int:
     if args.post:
         post_dirs = [Path(args.post).resolve()]
     else:
-        post_dirs = sorted(p.parent for p in (ROOT / "posts").glob("*/post.json"))
+        post_dirs = sorted(p.parent for p in (ROOT / "posts").rglob("post.json"))
 
     total = 0
     for post_dir in post_dirs:

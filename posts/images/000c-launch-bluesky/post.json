@@ -1,0 +1,22 @@
+{
+  "id": "000c-launch-bluesky",
+  "title": "Character Spec Sheet (Bluesky Launch)",
+  "media_type": "image",
+  "series": "launch",
+  "status": "ready",
+  "scheduled_at": "2026-12-13T11:30:00Z",
+  "caption": "New here. Meet Badgeroff — an exhausted honey badger who wears a tie for no reason.",
+  "alt_text": "Character Spec Sheet for Badgeroff showing three indie hand-drawn marker doodle poses on yellow paper: unbothered with crossed arms, offline asleep, and sprinting away when Mom calls.",
+  "hashtags": [
+    "badgeroff",
+    "characterdesign",
+    "webcomic",
+    "indieart"
+  ],
+  "platforms": [
+    "bluesky"
+  ],
+  "images": [
+    "01_card.jpg"
+  ]
+}

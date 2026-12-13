@@ -49,11 +49,11 @@ def is_due(data: dict[str, Any], force: bool) -> bool:
     return scheduled <= datetime.now(timezone.utc)
 
 
-def resolve_image_relpath(post_id: str, platform: str, filename: str) -> str:
-    ready_rel = f"posts/{post_id}/ready/{platform}/{Path(filename).stem}.jpg"
-    if (ROOT / ready_rel).is_file():
-        return ready_rel
-    return f"posts/{post_id}/images/{filename}"
+def resolve_image_relpath(post_dir: Path, platform: str, filename: str) -> str:
+    ready_path = post_dir / "ready" / platform / f"{Path(filename).stem}.jpg"
+    if ready_path.is_file():
+        return ready_path.relative_to(ROOT).as_posix()
+    return (post_dir / "images" / filename).relative_to(ROOT).as_posix()
 
 
 def build_public_url(rel_path: str) -> str:
@@ -63,8 +63,8 @@ def build_public_url(rel_path: str) -> str:
     return f"{base}/{rel_path.lstrip('/')}"
 
 
-def local_image_paths(data: dict[str, Any], platform: str) -> list[Path]:
-    return [ROOT / resolve_image_relpath(data["id"], platform, img) for img in data.get("images", [])]
+def local_image_paths(post_dir: Path, data: dict[str, Any], platform: str) -> list[Path]:
+    return [ROOT / resolve_image_relpath(post_dir, platform, img) for img in data.get("images", [])]
 
 
 def wait_for_container(base_url: str, container_id: str, token: str, timeout_s: int = 60) -> None:
@@ -88,13 +88,13 @@ def wait_for_container(base_url: str, container_id: str, token: str, timeout_s: 
     raise TimeoutError(f"Timed out waiting for container {container_id} to finish processing.")
 
 
-def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_facebook(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     page_id = os.getenv("META_PAGE_ID", "")
     token = os.getenv("META_ACCESS_TOKEN", "")
     media_type = data.get("media_type", "image")
 
     if media_type == "video":
-        rel = f"posts/{data['id']}/videos/{data['video']}"
+        rel = (post_dir / "videos" / data["video"]).relative_to(ROOT).as_posix()
         url = build_public_url(rel) if not dry_run else f"<url>/{rel}"
         if dry_run:
             print(f"  [DRY-RUN][facebook] POST /{page_id or '<META_PAGE_ID>'}/videos file_url={url}")
@@ -114,7 +114,7 @@ def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> str |
         print(f"  [OK][facebook] Published video id={post_id}")
         return post_id
 
-    rel = resolve_image_relpath(data["id"], "facebook", data["images"][0])
+    rel = resolve_image_relpath(post_dir, "facebook", data["images"][0])
     image_url = build_public_url(rel) if not dry_run else f"<url>/{rel}"
     if dry_run:
         print(f"  [DRY-RUN][facebook] POST /{page_id or '<META_PAGE_ID>'}/photos url={image_url}")
@@ -136,7 +136,7 @@ def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> str |
     return post_id
 
 
-def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_instagram(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     ig_user_id = os.getenv("META_IG_USER_ID", "")
     token = os.getenv("META_ACCESS_TOKEN", "")
     media_type = data.get("media_type", "image")
@@ -161,7 +161,7 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str 
     base_api = f"{graph_root}/{ig_user_id}"
 
     if media_type == "video":
-        video_url = build_public_url(f"posts/{data['id']}/videos/{data['video']}")
+        video_url = build_public_url((post_dir / "videos" / data["video"]).relative_to(ROOT).as_posix())
         media_resp = requests.post(
             f"{base_api}/media",
             data={"media_type": "REELS", "video_url": video_url, "caption": caption, "access_token": token},
@@ -173,7 +173,7 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str 
     else:
         images = data["images"]
         if len(images) == 1:
-            img_url = build_public_url(resolve_image_relpath(data["id"], "instagram", images[0]))
+            img_url = build_public_url(resolve_image_relpath(post_dir, "instagram", images[0]))
             payload = {"image_url": img_url, "caption": caption, "access_token": token}
             if alt_text:
                 payload["alt_text"] = alt_text
@@ -184,7 +184,7 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str 
         else:
             child_ids = []
             for img in images:
-                img_url = build_public_url(resolve_image_relpath(data["id"], "instagram", img))
+                img_url = build_public_url(resolve_image_relpath(post_dir, "instagram", img))
                 child_payload = {"image_url": img_url, "is_carousel_item": "true", "access_token": token}
                 if alt_text:
                     child_payload["alt_text"] = alt_text
@@ -219,7 +219,7 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str 
     return post_id
 
 
-def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_threads(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     user_id = os.getenv("THREADS_USER_ID", "")
     token = os.getenv("THREADS_ACCESS_TOKEN", "")
     media_type = data.get("media_type", "image")
@@ -237,7 +237,7 @@ def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | 
     base_api = f"{graph_root}/{user_id}"
 
     if media_type == "video":
-        video_url = build_public_url(f"posts/{data['id']}/videos/{data['video']}")
+        video_url = build_public_url((post_dir / "videos" / data["video"]).relative_to(ROOT).as_posix())
         create_resp = requests.post(
             f"{base_api}/threads",
             data={"media_type": "VIDEO", "video_url": video_url, "text": text, "access_token": token},
@@ -249,7 +249,7 @@ def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | 
     else:
         images = data["images"]
         if len(images) == 1:
-            img_url = build_public_url(resolve_image_relpath(data["id"], "threads", images[0]))
+            img_url = build_public_url(resolve_image_relpath(post_dir, "threads", images[0]))
             create_resp = requests.post(
                 f"{base_api}/threads",
                 data={"media_type": "IMAGE", "image_url": img_url, "text": text, "access_token": token},
@@ -261,7 +261,7 @@ def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | 
         else:
             child_ids = []
             for img in images:
-                img_url = build_public_url(resolve_image_relpath(data["id"], "threads", img))
+                img_url = build_public_url(resolve_image_relpath(post_dir, "threads", img))
                 c_resp = requests.post(
                     f"{base_api}/threads",
                     data={
@@ -302,12 +302,12 @@ def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | 
     return post_id
 
 
-def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_bluesky(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     handle = os.getenv("BLUESKY_HANDLE", "")
     app_password = os.getenv("BLUESKY_APP_PASSWORD", "")
     text = format_caption(data, max_len=300)
     alt_text = str(data.get("alt_text") or data.get("title") or "Badgeroff")
-    img_paths = local_image_paths(data, "bluesky")[:4]
+    img_paths = local_image_paths(post_dir, data, "bluesky")[:4]
 
     if dry_run:
         print(f"  [DRY-RUN][bluesky] Post {len(img_paths)} img to {handle or '<BLUESKY_HANDLE>'}")
@@ -359,13 +359,13 @@ def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> str | 
     return uri
 
 
-def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_x(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     client_id = os.getenv("X_CLIENT_ID", "")
     client_secret = os.getenv("X_CLIENT_SECRET", "")
     access_token = os.getenv("X_ACCESS_TOKEN", "")
     refresh_token = os.getenv("X_REFRESH_TOKEN", "")
     text = format_caption(data, max_len=280)
-    img_paths = local_image_paths(data, "x")[:4]
+    img_paths = local_image_paths(post_dir, data, "x")[:4]
 
     if dry_run:
         print(f"  [DRY-RUN][x] Tweet v2 OAuth2 ({len(text)} chars, {len(img_paths)} img)")
@@ -418,7 +418,7 @@ def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     return tid
 
 
-def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
+def publish_tiktok_draft(post_dir: Path, data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     token = os.getenv("TIKTOK_ACCESS_TOKEN", "")
     if dry_run:
         print(f"  [DRY-RUN][tiktok] Push {len(data.get('images', []))} photo(s) to TikTok Inbox Drafts")
@@ -428,7 +428,7 @@ def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> s
 
     import requests
 
-    photo_urls = [build_public_url(resolve_image_relpath(data["id"], "tiktok", img)) for img in data["images"]]
+    photo_urls = [build_public_url(resolve_image_relpath(post_dir, "tiktok", img)) for img in data["images"]]
     payload = {
         "post_info": {"title": data.get("title", ""), "description": caption},
         "source_info": {"source": "PULL_FROM_URL", "photo_cover_index": 0, "photo_images": photo_urls},
@@ -467,7 +467,7 @@ def main() -> int:
     if args.post:
         post_files = [Path(args.post).resolve() / "post.json"]
     else:
-        post_files = sorted(POSTS_DIR.glob("*/post.json"))
+        post_files = sorted(POSTS_DIR.rglob("post.json"))
 
     processed = 0
     had_failures = False
@@ -490,7 +490,7 @@ def main() -> int:
                 all_ok = False
                 continue
             try:
-                result_id = adapter(data, caption, dry_run=args.dry_run)
+                result_id = adapter(post_file.parent, data, caption, dry_run=args.dry_run)
                 if result_id and not args.dry_run:
                     published_ids[platform] = result_id
             except Exception as exc:
