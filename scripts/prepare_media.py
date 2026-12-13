@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare platform-optimized images (aspect ratio padding/resizing) into build/media/."""
+"""Prepare platform-optimized images (aspect ratio padding/resizing + subtle @badgeroff signature) into build/media/."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,8 +20,54 @@ PLATFORM_SPECS: dict[str, tuple[int, int]] = {
     "tiktok": (1080, 1920),     # 9:16 vertical Photo Mode
 }
 
+WATERMARK_TEXT = "@badgeroff"
 
-def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int]) -> None:
+
+def load_font(size: int):
+    from PIL import ImageFont
+
+    candidates = [
+        "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf",
+        "/System/Library/Fonts/Helvetica.ttc",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ]
+    for path in candidates:
+        if Path(path).is_file():
+            try:
+                return ImageFont.truetype(path, size=size)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def apply_signature(img, text: str = WATERMARK_TEXT):
+    from PIL import Image, ImageDraw
+
+    rgba = img.convert("RGBA")
+    overlay = Image.new("RGBA", rgba.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    font_size = max(20, int(min(rgba.width, rgba.height) * 0.026))
+    font = load_font(font_size)
+    bbox = draw.textbbox((0, 0), text, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+
+    pad_x = max(24, int(rgba.width * 0.032))
+    pad_y = max(22, int(rgba.height * 0.028))
+    x = rgba.width - tw - pad_x
+    y = rgba.height - th - pad_y
+
+    # Choose dark ink on light backgrounds, light ink on dark backgrounds
+    sample_r, sample_g, sample_b = img.getpixel((max(0, x), max(0, y)))[:3]
+    luminance = 0.299 * sample_r + 0.587 * sample_g + 0.114 * sample_b
+    fill = (35, 35, 35, 135) if luminance > 128 else (245, 245, 245, 165)
+
+    draw.text((x, y), text, font=font, fill=fill)
+    return Image.alpha_composite(rgba, overlay).convert("RGB")
+
+
+def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int], watermark: bool = True) -> None:
     try:
         from PIL import Image, ImageOps
     except ImportError as exc:
@@ -34,10 +79,12 @@ def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int]) -> None:
         # Sample top-left pixel as canvas background color for seamless padding
         bg_color = img.getpixel((0, 0))
         fitted = ImageOps.pad(img, target_size, color=bg_color, method=Image.Resampling.LANCZOS)
+        if watermark:
+            fitted = apply_signature(fitted)
         fitted.save(dst, format="JPEG", quality=92, optimize=True)
 
 
-def process_post(post_dir: Path) -> int:
+def process_post(post_dir: Path, watermark: bool = True) -> int:
     post_file = post_dir / "post.json"
     data = json.loads(post_file.read_text(encoding="utf-8"))
     images = data.get("images", [])
@@ -53,8 +100,8 @@ def process_post(post_dir: Path) -> int:
         for img_name in images:
             src = post_dir / "images" / img_name
             dst = BUILD_DIR / data["id"] / platform / f"{Path(img_name).stem}.jpg"
-            fit_on_canvas(src, dst, spec)
-            print(f"BUILT: {dst.relative_to(ROOT)} ({spec[0]}x{spec[1]})")
+            fit_on_canvas(src, dst, spec, watermark=watermark)
+            print(f"BUILT: {dst.relative_to(ROOT)} ({spec[0]}x{spec[1]}, watermark={watermark})")
             count += 1
     return count
 
@@ -62,6 +109,7 @@ def process_post(post_dir: Path) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare resized media assets per platform.")
     parser.add_argument("--post", help="Path to a single post folder (e.g. posts/001-intro-badgeroff)")
+    parser.add_argument("--no-watermark", action="store_true", help="Disable the @badgeroff corner signature")
     args = parser.parse_args()
 
     if args.post:
@@ -71,7 +119,7 @@ def main() -> int:
 
     total = 0
     for post_dir in post_dirs:
-        total += process_post(post_dir)
+        total += process_post(post_dir, watermark=not args.no_watermark)
 
     print(f"Done. Generated {total} platform media file(s).")
     return 0
