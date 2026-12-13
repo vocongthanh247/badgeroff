@@ -2,7 +2,7 @@
   "id": "005-intro-facebook",
   "title": "Only Scared of Two Things (Facebook Launch)",
   "media_type": "image",
-  "status": "ready",
+  "status": "draft",
   "scheduled_at": "2026-12-13T11:00:00Z",
   "caption": "Zero fear. Except Monday mornings and Mom calling my full name.",
   "alt_text": "Indie hand-drawn doodle of Badgeroff the honey badger sprinting away in panic with wide eyes and a loose dark-red necktie flying backward in the wind.",
@@ -15,7 +15,5 @@
   "platforms": [
     "facebook"
   ],
-  "images": [
-    "01_running_panic.jpg"
-  ]
+  "images": []
 }
