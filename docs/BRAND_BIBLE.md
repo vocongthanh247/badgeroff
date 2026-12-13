@@ -11,13 +11,14 @@
 
 ## 2. Character Core
 - **Species:** Honey Badger (*Mellivora capensis*)
-- **Signature Visuals (Core DNA — Constant):**
-  - Short, stout, lumpy ugly-cute silhouette (indie hand-drawn marker doodle style on warm honey-yellow `#F6D365` paper texture or world-appropriate lighting)
-  - Charcoal-black body fur + messy slicked-back off-white fur tuft on top of the head
-  - Sleepy, heavy-lidded, exhausted eyes ("8 AM Monday before coffee" energy, no piercings)
+- **Universe Visual DNA #1 — TRUE UGLY-CUTE (Locked Default for ALL Characters):**
+  - Master Reference: [concept_05_true_ugly_master.jpg](../assets/concepts/concept_05_true_ugly_master.jpg)
+  - **Applies to EVERY character in the Badgeroff universe** (Badgeroff, future Capybara sidekick, Mom, coworkers, Santa, animals, background humans): intentionally crude, awkward, hilariously ugly-cute amateur doodle.
+  - Lumpy asymmetrical potato-blob silhouettes (head fused into body), tiny wide-set vacant black dot eyes (`• _ •`) or derpy cross-eyes, stubby noodle/stick limbs, uneven wobbly black marker/MS-Paint outlines, scribbly imperfect flat matte fills, ZERO shading, ZERO gradients, ZERO polished TV-cartoon or 3D CGI anatomy.
+- **Badgeroff Core Traits:** Charcoal-black potato-blob honey badger with scribbly messy off-white dorsal fur and a completely unbothered `• _ •` face (no piercings).
 - **Costume & World Rule (Chameleon — Changes Per Topic):**
-  - Badgeroff's **crooked dark-red office necktie** is its **default/office outfit** (Avatar & Cover).
-  - For any other topic world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`), Badgeroff **transforms into a full costume matching that world** (e.g., Gojo blindfold & Jujutsu collar for anime, Yakuza shirt & gold chain for gangster, leather jacket & mic for rockstar) — never a mismatched office tie in a gangster or anime fight!
+  - Never recycle stiff standing poses on blank white backgrounds; every post needs a fresh camera angle, dynamic action pose, and crudely drawn storytelling environment.
+  - Transform costumes & props 100% to match the topic world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays) — only wear the crooked dark-red office necktie in office topics.
 - **Personality:**
   - Fearless, stubborn, unimpressed by almost everything
   - Weaknesses (for relatability & contrast): **Mom calling his full name**, **flying cockroaches**

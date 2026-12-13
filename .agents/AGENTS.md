@@ -7,18 +7,16 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
    - Check every existing row in `docs/IDEA_LEDGER.md` and `posts/*/post.json` before proposing a new concept.
    - **1 post = 1 platform strictly** (enforced by CI in `scripts/validate.py`). Rotate across `instagram` -> `threads` -> `bluesky` -> `x` -> `facebook` so users following multiple channels never see the same post twice.
    - Use `prompts/fabric/create_idea_compass/system.md` to branch into fresh angles and `prompts/fabric/rate_content/system.md` to filter out weak or repetitive ideas.
-3. **World-Matched Costume & Visual Chameleon Rule (CRITICAL):**
-   - **Core DNA (never changes):** Chubby honey badger silhouette, messy white dorsal/top fur, sleepy heavy-lidded unbothered eyes, indie ugly-cute marker doodle style.
-   - **World-Matched Costume & Props (MUST change per topic):** Badgeroff is an actor/cosplayer who dresses 100% for the story's world—never force the red office necktie or office cubicle onto non-office topics!
-     - *Anime / Wibu* -> full anime cosplay (e.g., Gojo blindfold + Jujutsu collar, shonen gi, mecha suit).
-     - *Gangster / Fighting* -> leather jacket, Yakuza open shirt, gold chain, toothpick, dark alley.
-     - *Music / Singing* -> rockstar jacket, karaoke mic, electric guitar, stage lights.
-     - *Cinema / Movies* -> noir trench coat, Matrix shades, heist suit, etc.
-     - *Office* -> ONLY then wear the crooked dark-red office necktie.
+3. **Universe DNA #1 — TRUE UGLY-CUTE + World-Matched Costume Rule (CRITICAL):**
+   - **Mandatory Universe Visual DNA (applies to Badgeroff AND EVERY future character — Capybara, Mom, humans, animals, villains):**
+     - **TRUE UGLY-CUTE DOODLE** (master reference: `assets/concepts/concept_05_true_ugly_master.jpg`, style `7. WEBCOMIC_DOODLE` in `docs/STYLE_CATALOG.md`) is the **#1 default visual DNA** unless the user explicitly specifies another style code (`1`–`14`).
+     - Every character in the universe must be drawn intentionally crude, lumpy, and hilariously ugly-cute: asymmetrical potato-blob proportions, tiny wide-set vacant black dot eyes (`• _ •`) or derpy cross-eyes, stubby noodle/stick limbs, uneven wobbly amateur marker/MS-Paint black outlines, scribbly imperfect flat matte fills, ZERO shading, ZERO gradients, ZERO polished TV-cartoon or 3D CGI anatomy.
+   - **Badgeroff Core Identity:** Lumpy potato-blob charcoal-black honey badger, scribbly messy white dorsal fur patch, vacant `• _ •` unbothered face.
+   - **World-Matched Costume & Props (MUST change per topic):** Never force the red office necktie or office cubicle onto non-office topics! Transform outfits & settings 100% for each spun world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays, etc.).
    - **No Recycled Pose / Anti-Paper-Doll Rule (CRITICAL):**
-     - NEVER generate a stiff standing/arms-crossed Badgeroff on a blank white void with a prop slapped on top (no lazy "paper-doll dress-up" clones of `concept_02_ugly_cute.jpg` or `avatar_1x1.jpg`).
-     - Every new illustration MUST introduce **all 3**: (1) a fresh **camera angle** (low-angle, top-down, over-the-shoulder, dynamic dutch tilt, wide cinematic), (2) a genuinely new **body pose/action** (dodging, climbing, eating, driving, burrowing, sprawling), and (3) a **storytelling environment/background** — even when using `7. WEBCOMIC_DOODLE`!
-     - When drawing a brand-new dynamic action pose, describe the style using `docs/STYLE_CATALOG.md` keywords instead of feeding a stiff standing reference image that locks the model into cloning the same pose.
+     - NEVER generate a stiff standing/arms-crossed character on a blank white void with a prop slapped on top.
+     - Every new illustration MUST introduce **all 3**: (1) a fresh **camera angle**, (2) a genuinely new **body pose/action**, and (3) a **crudely drawn storytelling environment/background**!
+     - Describe the TRUE UGLY-CUTE style using `docs/STYLE_CATALOG.md` keywords instead of feeding a stiff standing reference image that locks the model into cloning the same pose.
    - **Sequential Image Generation & 429 Stop Rule (CRITICAL):**
      - NEVER invoke multiple `image-generator` subagents in parallel; generate strictly **1 image at a time** sequentially.
      - On `429 RESOURCE_EXHAUSTED`, **STOP calling `image-generator` immediately** (do NOT retry or switch chat models expecting a reset — `generate_image` has its own separate ~4-hour quota window). Report the exact reset countdown and write `post.json` + `art_brief` drafts so artwork can be generated cleanly after the reset.
