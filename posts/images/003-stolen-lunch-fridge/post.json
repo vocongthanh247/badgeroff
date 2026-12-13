@@ -16,7 +16,9 @@
   "platforms": [
     "bluesky"
   ],
-  "images": [],
+  "images": [
+    "01_fridge.jpg"
+  ],
   "art_brief": [
     "Single panel: Badgeroff in his crooked red tie standing at the open office fridge holding a half-eaten sandwich labeled 'BADGEROFF'. His face is completely sleepy and calm, but his other clawed hand has effortlessly carved five deep gouges into the metal fridge door."
   ]
