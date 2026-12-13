@@ -12,10 +12,10 @@
 ## 2. Character Core
 - **Species:** Honey Badger (*Mellivora capensis*)
 - **Signature Visuals:**
-  - Short, stout, chubby silhouette
-  - Charcoal-black body fur
-  - Crisp white-silver fur on top of the head styled like a slicked-back hairstyle
-  - Half-lidded, deadpan, unbothered eyes ("whatever" energy)
+  - Short, stout, lumpy ugly-cute silhouette (indie hand-drawn marker doodle style on warm honey-yellow `#F6D365` paper texture)
+  - Charcoal-black body fur + messy slicked-back off-white fur tuft on top of the head
+  - Mismatched half-lidded, deadpan, unbothered eyes
+  - **Signature Accessories:** small silver **earring**, small silver **nose ring**, and a slightly crooked loose **dark-red necktie** around its bare neck (rebellious meets tired office energy)
 - **Personality:**
   - Fearless, stubborn, unimpressed by almost everything
   - Weaknesses (for relatability & contrast): **Mom calling his full name**, **flying cockroaches**
