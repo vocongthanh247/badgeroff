@@ -6,10 +6,10 @@
 > 3. **Video Series (e.g. `life-of-badgeroff`):** May use staggered release across video-capable channels (2–3 days apart with distinct captions) to maximize effort without same-day overlap.
 > 4. Always append newly created posts here in the same commit.
 
-| Post ID | Platform | Type | Theme / Mood | Core Idea (1-line premise) | Status |
+| Post ID | Platform | Type | Compass Angle | Core Idea (1-line premise) | Status |
 |---|---|---|---|---|---|
-| `001-intro-instagram` | `instagram` | image (carousel) | Intro / Exhausted | Hi I'm Badgeroff: zero fear, 2 hours of sleep, 9 AM meeting | ready |
-| `002-intro-threads` | `threads` | image | Intro / Dry Wit | Nobody asked, so I'm here anyway — running on 4% battery | ready |
-| `003-intro-bluesky` | `bluesky` | image | Intro / Artist Lineup | Meet Badgeroff — exhausted honey badger wearing a tie for no reason | ready |
-| `004-intro-x` | `x` | image | Intro / Lazy | I woke up — that's enough productivity for today | ready |
-| `005-intro-facebook` | `facebook` | image | Intro / Relatable | Zero fear except Monday mornings and Mom calling my full name | ready |
+| `001-toxic-coworker-snake` | `instagram` | image (3-slide carousel) | West (Venom resistance) | Toxic snake coworker bites Badgeroff -> 15-min nap -> wakes up with snake in Tupperware | draft |
+| `002-office-fire-bsod` | `threads` | image | East (Chaos vs Stillness) | Office on fire behind him while Badgeroff eats plain toast staring at BSOD | draft |
+| `003-stolen-lunch-fridge` | `bluesky` | image | East (Calm face vs Wild claws) | Someone ate half his lunch -> calm sleepy face while claws shred the steel fridge door | draft |
+| `004-digging-out-at-5pm` | `x` | image | South (Burrowing escape) | Stuck in a 5:00 PM "quick brainstorm" -> silently digs a tunnel through office drywall | draft |
+| `005-bee-stings-free-snacks` | `facebook` | image | West (Honey obsession) | Face swollen from bee stings, calmly hugging a jar of free breakroom honey | draft |
