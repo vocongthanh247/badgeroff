@@ -268,35 +268,62 @@ def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> None:
 
 
 def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> None:
-    api_key = os.getenv("X_API_KEY", "")
-    api_secret = os.getenv("X_API_SECRET", "")
+    client_id = os.getenv("X_CLIENT_ID", "")
+    client_secret = os.getenv("X_CLIENT_SECRET", "")
     access_token = os.getenv("X_ACCESS_TOKEN", "")
-    access_secret = os.getenv("X_ACCESS_SECRET", "")
+    refresh_token = os.getenv("X_REFRESH_TOKEN", "")
     text = format_caption(data, max_len=280)
     img_paths = local_image_paths(data)[:4]
 
     if dry_run:
-        print(f"  [DRY-RUN][x] Tweet ({len(text)} chars, {len(img_paths)} img)")
+        print(f"  [DRY-RUN][x] Tweet v2 OAuth2 ({len(text)} chars, {len(img_paths)} img)")
         return
 
-    if not all([api_key, api_secret, access_token, access_secret]):
-        print("  [SKIP][x] X API credentials not configured.")
+    if not access_token and not (refresh_token and client_id):
+        print("  [SKIP][x] X OAuth 2.0 credentials not configured.")
         return
 
-    import tweepy
+    import requests
 
-    auth = tweepy.OAuth1UserHandler(api_key, api_secret, access_token, access_secret)
-    api_v1 = tweepy.API(auth)
-    client_v2 = tweepy.Client(
-        consumer_key=api_key,
-        consumer_secret=api_secret,
-        access_token=access_token,
-        access_token_secret=access_secret,
+    token = access_token
+    if refresh_token and client_id and client_secret:
+        ref_resp = requests.post(
+            "https://api.x.com/2/oauth2/token",
+            auth=(client_id, client_secret),
+            data={"grant_type": "refresh_token", "refresh_token": refresh_token},
+            timeout=30,
+        )
+        if ref_resp.ok:
+            token = ref_resp.json().get("access_token", token)
+
+    headers = {"Authorization": f"Bearer {token}"}
+    media_ids: list[str] = []
+    for p in img_paths:
+        mime_type = mimetypes.guess_type(p.name)[0] or "image/jpeg"
+        up_resp = requests.post(
+            "https://api.x.com/2/media/upload",
+            headers=headers,
+            files={"media": (p.name, p.read_bytes(), mime_type)},
+            data={"media_category": "tweet_image"},
+            timeout=30,
+        )
+        if up_resp.ok:
+            mid = up_resp.json().get("data", {}).get("id") or up_resp.json().get("media_id_string")
+            if mid:
+                media_ids.append(str(mid))
+
+    payload: dict[str, Any] = {"text": text}
+    if media_ids:
+        payload["media"] = {"media_ids": media_ids}
+
+    resp = requests.post(
+        "https://api.x.com/2/tweets",
+        headers={**headers, "Content-Type": "application/json"},
+        json=payload,
+        timeout=30,
     )
-
-    media_ids = [api_v1.media_upload(filename=str(p)).media_id for p in img_paths]
-    resp = client_v2.create_tweet(text=text, media_ids=media_ids or None)
-    print(f"  [OK][x] Published tweet id={resp.data.get('id')}")
+    resp.raise_for_status()
+    print(f"  [OK][x] Published tweet id={resp.json().get('data', {}).get('id')}")
 
 
 def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> None:
