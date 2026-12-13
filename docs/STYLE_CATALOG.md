@@ -1,6 +1,9 @@
 # Badgeroff — 2D Cartoon Style Catalog
 
-Visual reference sheet: [style_catalog_6x.jpg](../assets/brand/style_catalog_6x.jpg)
+Visual reference sheets:
+- Part 1 (`1` → `6`): [style_catalog_6x.jpg](../assets/brand/style_catalog_6x.jpg)
+- Standalone (`7`, `8`): [concept_02_ugly_cute.jpg](../assets/concepts/concept_02_ugly_cute.jpg), [concept_01_cool_cute.jpg](../assets/concepts/concept_01_cool_cute.jpg)
+- Part 2 (`9` → `14`): [style_catalog_part2_6x.jpg](../assets/brand/style_catalog_part2_6x.jpg)
 
 Use any **Style Code** below when commanding Cloud AI to generate a post or video frame — every style is designed to avoid generic glossy 3D AI aesthetics and match a specific content world.
 
@@ -14,3 +17,9 @@ Use any **Style Code** below when commanding Cloud AI to generate a post or vide
 | `6. ANIME_90S` | Retro 1990s hand-painted cel anime, thin ink lineart, subtle film grain | Anime/wibu, Gojo cosplay, shonen fights, mecha | `1990s hand-painted cel anime OVA style, Cowboy Bebop/Gintama aesthetic, crisp thin ink lines, hard cel shading, subtle retro film grain` |
 | `7. WEBCOMIC_DOODLE` | Clean goofy 2D indie webcomic: medium slightly wobbly black ink, flat matte fills, zero shading, clean white/solid background, lumpy potato proportions (ref: [concept_02_ugly_cute.jpg](../assets/concepts/concept_02_ugly_cute.jpg)) | 2–4 panel comic strips, deadpan gags, office & chaotic reactions | `modern 2D indie webcomic cartoon, Adventure Time / Poorly Drawn Lines style, medium slightly wobbly black ink outlines, completely flat matte colors, no shading, no paper grain, clean solid background, goofy lumpy proportions` |
 | `8. VECTOR_MASCOT` | Polished commercial 2D mascot vector: ultra-smooth clean rounded black outlines, soft 2-tone cel shading, glossy pompadour highlight, balanced cute-cool proportions (ref: [concept_01_cool_cute.jpg](../assets/concepts/concept_01_cool_cute.jpg)) | Merch (stickers, plushies, apparel), brand sponsorships, cool-cute hero graphics | `polished commercial 2D mascot vector illustration, LINE sticker / Vinyl toy 2D aesthetic, crisp uniform rounded black outlines, soft 2-tone cel shading, clean highlights, balanced chubby cute-cool silhouette` |
+| `9. PIXEL_ART` | Crisp 16-bit retro SNES/GBA pixel art sprite with dithered shading | Gaming, tech, retro nostalgia posts | `16-bit retro SNES pixel art sprite, crisp pixel outlines, classic dithered shading, charming retro game aesthetic` |
+| `10. PAPER_CUTOUT` | Layered handcrafted construction-paper cut-out with soft paper drop shadows | Satire, cozy craft, South Park / storybook vibe | `handcrafted layered construction-paper cut-out illustration, visible textured paper edges, subtle soft drop shadows between paper layers` |
+| `11. PIXAR_3D` | Stylized 3D CGI animated movie character with fuzzy fur & studio lighting | Big cinematic posters, 3D movie parodies | `stylized 3D CGI animated movie render, soft fuzzy fur, warm studio rim lighting, Pixar/Illumination 3D character volume` |
+| `12. CLAYMATION` | Stop-motion plasticine clay & needle-felted wool puppet with diorama lighting | Cozy tactile shorts, quirky handmade charm | `handcrafted stop-motion claymation and needle-felted wool puppet, Aardman / Shaun the Sheep style, subtle clay & wool fiber texture, miniature diorama lighting` |
+| `13. VOXEL_LOWPOLY` | Cute blocky 3D voxel / low-poly isometric game art | Gaming, Minecraft/sandbox worlds, tech jokes | `cute blocky 3D voxel isometric game art, clean colorful cubes, crisp isometric studio lighting, Crossy Road / Minecraft aesthetic` |
+| `14. MIXED_MEDIA` | 2D hand-drawn cartoon Badgeroff composited into a real-life photograph | Real-world travel, coffee shops, street/office photo mashups (*Gumball* vibe) | `2D hand-drawn flat-ink cartoon character composited seamlessly into a real-life candid photograph with realistic contact shadow, The Amazing World of Gumball mixed-media style` |
