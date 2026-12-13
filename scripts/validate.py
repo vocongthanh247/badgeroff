@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
 
 VALID_STATUSES = {"draft", "ready", "published"}
-VALID_PLATFORMS = {"instagram", "facebook", "tiktok", "x", "threads"}
+VALID_PLATFORMS = {"instagram", "facebook", "threads", "bluesky", "x", "tiktok"}
 ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
 
 

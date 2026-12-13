@@ -15,9 +15,10 @@ BUILD_DIR = ROOT / "build" / "media"
 PLATFORM_SPECS: dict[str, tuple[int, int]] = {
     "instagram": (1080, 1350),  # 4:5 portrait (best feed real estate)
     "facebook": (1080, 1350),   # 4:5 portrait
-    "tiktok": (1080, 1920),     # 9:16 vertical Photo Mode
-    "x": (1200, 1200),          # 1:1 clean square
     "threads": (1080, 1350),    # 4:5 portrait
+    "bluesky": (1200, 1200),    # 1:1 clean square
+    "x": (1200, 1200),          # 1:1 clean square
+    "tiktok": (1080, 1920),     # 9:16 vertical Photo Mode
 }
 
 

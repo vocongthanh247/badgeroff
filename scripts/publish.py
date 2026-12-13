@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Multi-platform publisher for Badgeroff posts (Instagram, Facebook Page, TikTok Drafts, X)."""
+"""Multi-platform publisher for Badgeroff posts (FB, IG, Threads, Bluesky, X, TikTok Drafts)."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import mimetypes
 import os
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,12 +22,13 @@ except ImportError:
     pass
 
 
-def format_caption(data: dict[str, Any]) -> str:
+def format_caption(data: dict[str, Any], max_len: int | None = None) -> str:
     caption = str(data.get("caption", "")).strip()
     tags = [f"#{tag.lstrip('#')}" for tag in data.get("hashtags", []) if str(tag).strip()]
-    if not tags:
-        return caption
-    return f"{caption}\n\n{' '.join(tags)}"
+    full = f"{caption}\n\n{' '.join(tags)}" if tags else caption
+    if max_len and len(full) > max_len:
+        return caption[:max_len]
+    return full
 
 
 def is_due(data: dict[str, Any], force: bool) -> bool:
@@ -46,6 +47,10 @@ def build_public_image_url(post_id: str, filename: str) -> str:
     return f"{base}/posts/{post_id}/images/{filename}"
 
 
+def local_image_paths(data: dict[str, Any]) -> list[Path]:
+    return [POSTS_DIR / data["id"] / "images" / img for img in data["images"]]
+
+
 def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> None:
     page_id = os.getenv("META_PAGE_ID", "")
     token = os.getenv("META_ACCESS_TOKEN", "")
@@ -56,7 +61,8 @@ def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> None:
         return
 
     if not page_id or not token:
-        raise RuntimeError("META_PAGE_ID and META_ACCESS_TOKEN are required for Facebook publishing.")
+        print("  [SKIP][facebook] META_PAGE_ID / META_ACCESS_TOKEN not configured.")
+        return
 
     import requests
 
@@ -81,7 +87,8 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> None
         return
 
     if not ig_user_id or not token:
-        raise RuntimeError("META_IG_USER_ID and META_ACCESS_TOKEN are required for Instagram publishing.")
+        print("  [SKIP][instagram] META_IG_USER_ID / META_ACCESS_TOKEN not configured.")
+        return
 
     import requests
 
@@ -136,6 +143,162 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> None
     print(f"  [OK][instagram] Published id={pub_resp.json().get('id')}")
 
 
+def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+    user_id = os.getenv("THREADS_USER_ID", "")
+    token = os.getenv("THREADS_ACCESS_TOKEN", "")
+    images = data["images"]
+    text = format_caption(data, max_len=500)
+
+    if dry_run:
+        print(f"  [DRY-RUN][threads] Publish {len(images)} img to {user_id or '<THREADS_USER_ID>'}")
+        return
+
+    if not user_id or not token:
+        print("  [SKIP][threads] THREADS_USER_ID / THREADS_ACCESS_TOKEN not configured.")
+        return
+
+    import requests
+
+    base_api = f"https://graph.threads.net/v1.0/{user_id}"
+    if len(images) == 1:
+        create_resp = requests.post(
+            f"{base_api}/threads",
+            data={
+                "media_type": "IMAGE",
+                "image_url": build_public_image_url(data["id"], images[0]),
+                "text": text,
+                "access_token": token,
+            },
+            timeout=30,
+        )
+        create_resp.raise_for_status()
+        creation_id = create_resp.json()["id"]
+    else:
+        child_ids = []
+        for img in images:
+            c_resp = requests.post(
+                f"{base_api}/threads",
+                data={
+                    "media_type": "IMAGE",
+                    "image_url": build_public_image_url(data["id"], img),
+                    "is_carousel_item": "true",
+                    "access_token": token,
+                },
+                timeout=30,
+            )
+            c_resp.raise_for_status()
+            child_ids.append(c_resp.json()["id"])
+
+        carousel_resp = requests.post(
+            f"{base_api}/threads",
+            data={
+                "media_type": "CAROUSEL",
+                "children": ",".join(child_ids),
+                "text": text,
+                "access_token": token,
+            },
+            timeout=30,
+        )
+        carousel_resp.raise_for_status()
+        creation_id = carousel_resp.json()["id"]
+
+    pub_resp = requests.post(
+        f"{base_api}/threads_publish",
+        data={"creation_id": creation_id, "access_token": token},
+        timeout=30,
+    )
+    pub_resp.raise_for_status()
+    print(f"  [OK][threads] Published id={pub_resp.json().get('id')}")
+
+
+def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+    handle = os.getenv("BLUESKY_HANDLE", "")
+    app_password = os.getenv("BLUESKY_APP_PASSWORD", "")
+    text = format_caption(data, max_len=300)
+    img_paths = local_image_paths(data)[:4]
+
+    if dry_run:
+        print(f"  [DRY-RUN][bluesky] Post {len(img_paths)} img to {handle or '<BLUESKY_HANDLE>'}")
+        return
+
+    if not handle or not app_password:
+        print("  [SKIP][bluesky] BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not configured.")
+        return
+
+    import requests
+
+    pds = "https://bsky.social/xrpc"
+    sess_resp = requests.post(
+        f"{pds}/com.atproto.server.createSession",
+        json={"identifier": handle, "password": app_password},
+        timeout=30,
+    )
+    sess_resp.raise_for_status()
+    session = sess_resp.json()
+    headers = {"Authorization": f"Bearer {session['accessJwt']}"}
+
+    embed_images = []
+    for img_path in img_paths:
+        mime_type = mimetypes.guess_type(img_path.name)[0] or "image/jpeg"
+        blob_resp = requests.post(
+            f"{pds}/com.atproto.repo.uploadBlob",
+            headers={**headers, "Content-Type": mime_type},
+            data=img_path.read_bytes(),
+            timeout=30,
+        )
+        blob_resp.raise_for_status()
+        embed_images.append({"alt": data.get("title", "Badgeroff"), "image": blob_resp.json()["blob"]})
+
+    record: dict[str, Any] = {
+        "$type": "app.bsky.feed.post",
+        "text": text,
+        "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    }
+    if embed_images:
+        record["embed"] = {"$type": "app.bsky.embed.images", "images": embed_images}
+
+    post_resp = requests.post(
+        f"{pds}/com.atproto.repo.createRecord",
+        headers=headers,
+        json={"repo": session["did"], "collection": "app.bsky.feed.post", "record": record},
+        timeout=30,
+    )
+    post_resp.raise_for_status()
+    print(f"  [OK][bluesky] Published uri={post_resp.json().get('uri')}")
+
+
+def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+    api_key = os.getenv("X_API_KEY", "")
+    api_secret = os.getenv("X_API_SECRET", "")
+    access_token = os.getenv("X_ACCESS_TOKEN", "")
+    access_secret = os.getenv("X_ACCESS_SECRET", "")
+    text = format_caption(data, max_len=280)
+    img_paths = local_image_paths(data)[:4]
+
+    if dry_run:
+        print(f"  [DRY-RUN][x] Tweet ({len(text)} chars, {len(img_paths)} img)")
+        return
+
+    if not all([api_key, api_secret, access_token, access_secret]):
+        print("  [SKIP][x] X API credentials not configured.")
+        return
+
+    import tweepy
+
+    auth = tweepy.OAuth1UserHandler(api_key, api_secret, access_token, access_secret)
+    api_v1 = tweepy.API(auth)
+    client_v2 = tweepy.Client(
+        consumer_key=api_key,
+        consumer_secret=api_secret,
+        access_token=access_token,
+        access_token_secret=access_secret,
+    )
+
+    media_ids = [api_v1.media_upload(filename=str(p)).media_id for p in img_paths]
+    resp = client_v2.create_tweet(text=text, media_ids=media_ids or None)
+    print(f"  [OK][x] Published tweet id={resp.data.get('id')}")
+
+
 def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> None:
     token = os.getenv("TIKTOK_ACCESS_TOKEN", "")
     if dry_run:
@@ -167,6 +330,9 @@ def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> N
 ADAPTERS = {
     "facebook": publish_facebook,
     "instagram": publish_instagram,
+    "threads": publish_threads,
+    "bluesky": publish_bluesky,
+    "x": publish_x,
     "tiktok": publish_tiktok_draft,
 }
 
