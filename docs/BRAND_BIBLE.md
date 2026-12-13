@@ -14,8 +14,8 @@
 - **Signature Visuals:**
   - Short, stout, lumpy ugly-cute silhouette (indie hand-drawn marker doodle style on warm honey-yellow `#F6D365` paper texture)
   - Charcoal-black body fur + messy slicked-back off-white fur tuft on top of the head
-  - Mismatched half-lidded, deadpan, unbothered eyes
-  - **Signature Accessories:** small silver **earring**, small silver **nose ring**, and a slightly crooked loose **dark-red necktie** around its bare neck (rebellious meets tired office energy)
+  - Sleepy, heavy-lidded, exhausted office-worker eyes with subtle tired eye bags ("8 AM Monday before coffee" energy)
+  - **Signature Accessory:** a slightly crooked, loose **dark-red office necktie** knotted around its bare furry neck (no shirt, no piercings)
 - **Personality:**
   - Fearless, stubborn, unimpressed by almost everything
   - Weaknesses (for relatability & contrast): **Mom calling his full name**, **flying cockroaches**
