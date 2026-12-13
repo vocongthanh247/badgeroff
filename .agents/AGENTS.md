@@ -15,7 +15,9 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
      - *Music / Singing* -> rockstar jacket, karaoke mic, electric guitar, stage lights.
      - *Cinema / Movies* -> noir trench coat, Matrix shades, heist suit, etc.
      - *Office* -> ONLY then wear the crooked dark-red office necktie.
-   - **Sequential Image Generation (Anti-429):** NEVER invoke multiple `image-generator` subagents in parallel. Generate strictly **1 image at a time** sequentially. Pass `assets/brand/avatar_1x1.jpg` only as face/style reference while explicitly instructing the generator to **replace the outfit and setting** to match the topic world.
+   - **Sequential Image Generation & 429 Stop Rule (CRITICAL):**
+     - NEVER invoke multiple `image-generator` subagents in parallel; generate strictly **1 image at a time** sequentially.
+     - On `429 RESOURCE_EXHAUSTED`, **STOP calling `image-generator` immediately** (do NOT retry or switch chat models expecting a reset — `generate_image` has its own separate ~4-hour quota window). Report the exact reset countdown and write `post.json` + `art_brief` drafts so artwork can be generated cleanly after the reset.
 4. **Follow upstream skills in `.agents/skills/`:**
    - Creating social posts -> `.agents/skills/social/SKILL.md` + `.agents/skills/content-creation/SKILL.md`
    - Generating character/post visuals -> `.agents/skills/image/SKILL.md`
