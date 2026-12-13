@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Multi-platform publisher for Badgeroff posts (FB, IG, Threads, Bluesky, X, TikTok Drafts)."""
+"""Multi-platform publisher for Badgeroff posts (FB, IG, Threads, Bluesky, X, TikTok Drafts).
+
+Features:
+- Fault isolation per platform (one platform failure never crashes others)
+- Meta container polling (wait_for_container) for carousels & Reels/videos
+- Uses watermarked ready/<platform>/*.jpg media when present
+- Idempotent status tracking: marks post.json status='published' + published_at on success
+"""
 
 from __future__ import annotations
 
@@ -7,6 +14,8 @@ import argparse
 import json
 import mimetypes
 import os
+import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -40,29 +49,78 @@ def is_due(data: dict[str, Any], force: bool) -> bool:
     return scheduled <= datetime.now(timezone.utc)
 
 
-def build_public_image_url(post_id: str, filename: str) -> str:
+def resolve_image_relpath(post_id: str, platform: str, filename: str) -> str:
+    ready_rel = f"posts/{post_id}/ready/{platform}/{Path(filename).stem}.jpg"
+    if (ROOT / ready_rel).is_file():
+        return ready_rel
+    return f"posts/{post_id}/images/{filename}"
+
+
+def build_public_url(rel_path: str) -> str:
     base = os.getenv("PUBLIC_MEDIA_BASE_URL", "").rstrip("/")
     if not base:
         raise RuntimeError("PUBLIC_MEDIA_BASE_URL is not set.")
-    return f"{base}/posts/{post_id}/images/{filename}"
+    return f"{base}/{rel_path.lstrip('/')}"
 
 
-def local_image_paths(data: dict[str, Any]) -> list[Path]:
-    return [POSTS_DIR / data["id"] / "images" / img for img in data["images"]]
+def local_image_paths(data: dict[str, Any], platform: str) -> list[Path]:
+    return [ROOT / resolve_image_relpath(data["id"], platform, img) for img in data.get("images", [])]
 
 
-def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def wait_for_container(base_url: str, container_id: str, token: str, timeout_s: int = 60) -> None:
+    import requests
+
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        resp = requests.get(
+            f"{base_url}/{container_id}",
+            params={"fields": "status_code,status", "access_token": token},
+            timeout=20,
+        )
+        if resp.ok:
+            body = resp.json()
+            code = body.get("status_code") or body.get("status")
+            if code in ("FINISHED", "PUBLISHED", None):
+                return
+            if code in ("ERROR", "EXPIRED"):
+                raise RuntimeError(f"Container {container_id} failed: {body}")
+        time.sleep(3)
+    raise TimeoutError(f"Timed out waiting for container {container_id} to finish processing.")
+
+
+def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     page_id = os.getenv("META_PAGE_ID", "")
     token = os.getenv("META_ACCESS_TOKEN", "")
-    image_url = build_public_image_url(data["id"], data["images"][0]) if not dry_run else f"<url>/{data['images'][0]}"
+    media_type = data.get("media_type", "image")
 
+    if media_type == "video":
+        rel = f"posts/{data['id']}/videos/{data['video']}"
+        url = build_public_url(rel) if not dry_run else f"<url>/{rel}"
+        if dry_run:
+            print(f"  [DRY-RUN][facebook] POST /{page_id or '<META_PAGE_ID>'}/videos file_url={url}")
+            return "dry-run"
+        if not page_id or not token:
+            raise RuntimeError("META_PAGE_ID / META_ACCESS_TOKEN not configured.")
+        import requests
+
+        api_ver = os.getenv("META_API_VERSION", "v27.0")
+        resp = requests.post(
+            f"https://graph.facebook.com/{api_ver}/{page_id}/videos",
+            data={"file_url": url, "description": caption, "access_token": token},
+            timeout=60,
+        )
+        resp.raise_for_status()
+        post_id = str(resp.json().get("id"))
+        print(f"  [OK][facebook] Published video id={post_id}")
+        return post_id
+
+    rel = resolve_image_relpath(data["id"], "facebook", data["images"][0])
+    image_url = build_public_url(rel) if not dry_run else f"<url>/{rel}"
     if dry_run:
         print(f"  [DRY-RUN][facebook] POST /{page_id or '<META_PAGE_ID>'}/photos url={image_url}")
-        return
-
+        return "dry-run"
     if not page_id or not token:
-        print("  [SKIP][facebook] META_PAGE_ID / META_ACCESS_TOKEN not configured.")
-        return
+        raise RuntimeError("META_PAGE_ID / META_ACCESS_TOKEN not configured.")
 
     import requests
 
@@ -73,66 +131,82 @@ def publish_facebook(data: dict[str, Any], caption: str, dry_run: bool) -> None:
         timeout=30,
     )
     resp.raise_for_status()
-    print(f"  [OK][facebook] Published id={resp.json().get('id')}")
+    post_id = str(resp.json().get("id"))
+    print(f"  [OK][facebook] Published id={post_id}")
+    return post_id
 
 
-def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     ig_user_id = os.getenv("META_IG_USER_ID", "")
     token = os.getenv("META_ACCESS_TOKEN", "")
-    images = data["images"]
+    media_type = data.get("media_type", "image")
+    alt_text = str(data.get("alt_text", "")).strip()
 
     if dry_run:
-        mode = "carousel" if len(images) > 1 else "single-image"
-        print(f"  [DRY-RUN][instagram] Publish {mode} ({len(images)} img) to {ig_user_id or '<META_IG_USER_ID>'}")
-        return
+        if media_type == "video":
+            print(f"  [DRY-RUN][instagram] Publish REELS video ({data.get('video')}) to {ig_user_id or '<META_IG_USER_ID>'}")
+        else:
+            images = data.get("images", [])
+            mode = "carousel" if len(images) > 1 else "single-image"
+            print(f"  [DRY-RUN][instagram] Publish {mode} ({len(images)} img) to {ig_user_id or '<META_IG_USER_ID>'}")
+        return "dry-run"
 
     if not ig_user_id or not token:
-        print("  [SKIP][instagram] META_IG_USER_ID / META_ACCESS_TOKEN not configured.")
-        return
+        raise RuntimeError("META_IG_USER_ID / META_ACCESS_TOKEN not configured.")
 
     import requests
 
     api_ver = os.getenv("META_API_VERSION", "v27.0")
-    base_api = f"https://graph.facebook.com/{api_ver}/{ig_user_id}"
-    if len(images) == 1:
+    graph_root = f"https://graph.facebook.com/{api_ver}"
+    base_api = f"{graph_root}/{ig_user_id}"
+
+    if media_type == "video":
+        video_url = build_public_url(f"posts/{data['id']}/videos/{data['video']}")
         media_resp = requests.post(
             f"{base_api}/media",
-            data={
-                "image_url": build_public_image_url(data["id"], images[0]),
-                "caption": caption,
-                "access_token": token,
-            },
+            data={"media_type": "REELS", "video_url": video_url, "caption": caption, "access_token": token},
             timeout=30,
         )
         media_resp.raise_for_status()
         creation_id = media_resp.json()["id"]
+        wait_for_container(graph_root, creation_id, token, timeout_s=90)
     else:
-        child_ids = []
-        for img in images:
-            child_resp = requests.post(
+        images = data["images"]
+        if len(images) == 1:
+            img_url = build_public_url(resolve_image_relpath(data["id"], "instagram", images[0]))
+            payload = {"image_url": img_url, "caption": caption, "access_token": token}
+            if alt_text:
+                payload["alt_text"] = alt_text
+            media_resp = requests.post(f"{base_api}/media", data=payload, timeout=30)
+            media_resp.raise_for_status()
+            creation_id = media_resp.json()["id"]
+            wait_for_container(graph_root, creation_id, token, timeout_s=60)
+        else:
+            child_ids = []
+            for img in images:
+                img_url = build_public_url(resolve_image_relpath(data["id"], "instagram", img))
+                child_payload = {"image_url": img_url, "is_carousel_item": "true", "access_token": token}
+                if alt_text:
+                    child_payload["alt_text"] = alt_text
+                child_resp = requests.post(f"{base_api}/media", data=child_payload, timeout=30)
+                child_resp.raise_for_status()
+                cid = child_resp.json()["id"]
+                wait_for_container(graph_root, cid, token, timeout_s=60)
+                child_ids.append(cid)
+
+            carousel_resp = requests.post(
                 f"{base_api}/media",
                 data={
-                    "image_url": build_public_image_url(data["id"], img),
-                    "is_carousel_item": "true",
+                    "media_type": "CAROUSEL",
+                    "children": ",".join(child_ids),
+                    "caption": caption,
                     "access_token": token,
                 },
                 timeout=30,
             )
-            child_resp.raise_for_status()
-            child_ids.append(child_resp.json()["id"])
-
-        carousel_resp = requests.post(
-            f"{base_api}/media",
-            data={
-                "media_type": "CAROUSEL",
-                "children": ",".join(child_ids),
-                "caption": caption,
-                "access_token": token,
-            },
-            timeout=30,
-        )
-        carousel_resp.raise_for_status()
-        creation_id = carousel_resp.json()["id"]
+            carousel_resp.raise_for_status()
+            creation_id = carousel_resp.json()["id"]
+            wait_for_container(graph_root, creation_id, token, timeout_s=60)
 
     pub_resp = requests.post(
         f"{base_api}/media_publish",
@@ -140,67 +214,82 @@ def publish_instagram(data: dict[str, Any], caption: str, dry_run: bool) -> None
         timeout=30,
     )
     pub_resp.raise_for_status()
-    print(f"  [OK][instagram] Published id={pub_resp.json().get('id')}")
+    post_id = str(pub_resp.json().get("id"))
+    print(f"  [OK][instagram] Published id={post_id}")
+    return post_id
 
 
-def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     user_id = os.getenv("THREADS_USER_ID", "")
     token = os.getenv("THREADS_ACCESS_TOKEN", "")
-    images = data["images"]
+    media_type = data.get("media_type", "image")
     text = format_caption(data, max_len=500)
 
     if dry_run:
-        print(f"  [DRY-RUN][threads] Publish {len(images)} img to {user_id or '<THREADS_USER_ID>'}")
-        return
-
+        print(f"  [DRY-RUN][threads] Publish {media_type} to {user_id or '<THREADS_USER_ID>'}")
+        return "dry-run"
     if not user_id or not token:
-        print("  [SKIP][threads] THREADS_USER_ID / THREADS_ACCESS_TOKEN not configured.")
-        return
+        raise RuntimeError("THREADS_USER_ID / THREADS_ACCESS_TOKEN not configured.")
 
     import requests
 
-    base_api = f"https://graph.threads.net/v1.0/{user_id}"
-    if len(images) == 1:
+    graph_root = "https://graph.threads.net/v1.0"
+    base_api = f"{graph_root}/{user_id}"
+
+    if media_type == "video":
+        video_url = build_public_url(f"posts/{data['id']}/videos/{data['video']}")
         create_resp = requests.post(
             f"{base_api}/threads",
-            data={
-                "media_type": "IMAGE",
-                "image_url": build_public_image_url(data["id"], images[0]),
-                "text": text,
-                "access_token": token,
-            },
+            data={"media_type": "VIDEO", "video_url": video_url, "text": text, "access_token": token},
             timeout=30,
         )
         create_resp.raise_for_status()
         creation_id = create_resp.json()["id"]
+        wait_for_container(graph_root, creation_id, token, timeout_s=90)
     else:
-        child_ids = []
-        for img in images:
-            c_resp = requests.post(
+        images = data["images"]
+        if len(images) == 1:
+            img_url = build_public_url(resolve_image_relpath(data["id"], "threads", images[0]))
+            create_resp = requests.post(
+                f"{base_api}/threads",
+                data={"media_type": "IMAGE", "image_url": img_url, "text": text, "access_token": token},
+                timeout=30,
+            )
+            create_resp.raise_for_status()
+            creation_id = create_resp.json()["id"]
+            wait_for_container(graph_root, creation_id, token, timeout_s=60)
+        else:
+            child_ids = []
+            for img in images:
+                img_url = build_public_url(resolve_image_relpath(data["id"], "threads", img))
+                c_resp = requests.post(
+                    f"{base_api}/threads",
+                    data={
+                        "media_type": "IMAGE",
+                        "image_url": img_url,
+                        "is_carousel_item": "true",
+                        "access_token": token,
+                    },
+                    timeout=30,
+                )
+                c_resp.raise_for_status()
+                cid = c_resp.json()["id"]
+                wait_for_container(graph_root, cid, token, timeout_s=60)
+                child_ids.append(cid)
+
+            carousel_resp = requests.post(
                 f"{base_api}/threads",
                 data={
-                    "media_type": "IMAGE",
-                    "image_url": build_public_image_url(data["id"], img),
-                    "is_carousel_item": "true",
+                    "media_type": "CAROUSEL",
+                    "children": ",".join(child_ids),
+                    "text": text,
                     "access_token": token,
                 },
                 timeout=30,
             )
-            c_resp.raise_for_status()
-            child_ids.append(c_resp.json()["id"])
-
-        carousel_resp = requests.post(
-            f"{base_api}/threads",
-            data={
-                "media_type": "CAROUSEL",
-                "children": ",".join(child_ids),
-                "text": text,
-                "access_token": token,
-            },
-            timeout=30,
-        )
-        carousel_resp.raise_for_status()
-        creation_id = carousel_resp.json()["id"]
+            carousel_resp.raise_for_status()
+            creation_id = carousel_resp.json()["id"]
+            wait_for_container(graph_root, creation_id, token, timeout_s=60)
 
     pub_resp = requests.post(
         f"{base_api}/threads_publish",
@@ -208,22 +297,23 @@ def publish_threads(data: dict[str, Any], caption: str, dry_run: bool) -> None:
         timeout=30,
     )
     pub_resp.raise_for_status()
-    print(f"  [OK][threads] Published id={pub_resp.json().get('id')}")
+    post_id = str(pub_resp.json().get("id"))
+    print(f"  [OK][threads] Published id={post_id}")
+    return post_id
 
 
-def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     handle = os.getenv("BLUESKY_HANDLE", "")
     app_password = os.getenv("BLUESKY_APP_PASSWORD", "")
     text = format_caption(data, max_len=300)
-    img_paths = local_image_paths(data)[:4]
+    alt_text = str(data.get("alt_text") or data.get("title") or "Badgeroff")
+    img_paths = local_image_paths(data, "bluesky")[:4]
 
     if dry_run:
         print(f"  [DRY-RUN][bluesky] Post {len(img_paths)} img to {handle or '<BLUESKY_HANDLE>'}")
-        return
-
+        return "dry-run"
     if not handle or not app_password:
-        print("  [SKIP][bluesky] BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not configured.")
-        return
+        raise RuntimeError("BLUESKY_HANDLE / BLUESKY_APP_PASSWORD not configured.")
 
     import requests
 
@@ -247,7 +337,7 @@ def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> None:
             timeout=30,
         )
         blob_resp.raise_for_status()
-        embed_images.append({"alt": data.get("title", "Badgeroff"), "image": blob_resp.json()["blob"]})
+        embed_images.append({"alt": alt_text, "image": blob_resp.json()["blob"]})
 
     record: dict[str, Any] = {
         "$type": "app.bsky.feed.post",
@@ -264,24 +354,24 @@ def publish_bluesky(data: dict[str, Any], caption: str, dry_run: bool) -> None:
         timeout=30,
     )
     post_resp.raise_for_status()
-    print(f"  [OK][bluesky] Published uri={post_resp.json().get('uri')}")
+    uri = str(post_resp.json().get("uri"))
+    print(f"  [OK][bluesky] Published uri={uri}")
+    return uri
 
 
-def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     client_id = os.getenv("X_CLIENT_ID", "")
     client_secret = os.getenv("X_CLIENT_SECRET", "")
     access_token = os.getenv("X_ACCESS_TOKEN", "")
     refresh_token = os.getenv("X_REFRESH_TOKEN", "")
     text = format_caption(data, max_len=280)
-    img_paths = local_image_paths(data)[:4]
+    img_paths = local_image_paths(data, "x")[:4]
 
     if dry_run:
         print(f"  [DRY-RUN][x] Tweet v2 OAuth2 ({len(text)} chars, {len(img_paths)} img)")
-        return
-
+        return "dry-run"
     if not access_token and not (refresh_token and client_id):
-        print("  [SKIP][x] X OAuth 2.0 credentials not configured.")
-        return
+        raise RuntimeError("X OAuth 2.0 credentials not configured.")
 
     import requests
 
@@ -323,21 +413,22 @@ def publish_x(data: dict[str, Any], caption: str, dry_run: bool) -> None:
         timeout=30,
     )
     resp.raise_for_status()
-    print(f"  [OK][x] Published tweet id={resp.json().get('data', {}).get('id')}")
+    tid = str(resp.json().get("data", {}).get("id"))
+    print(f"  [OK][x] Published tweet id={tid}")
+    return tid
 
 
-def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> None:
+def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> str | None:
     token = os.getenv("TIKTOK_ACCESS_TOKEN", "")
     if dry_run:
-        print(f"  [DRY-RUN][tiktok] Push {len(data['images'])} photo(s) to TikTok Inbox Drafts")
-        return
+        print(f"  [DRY-RUN][tiktok] Push {len(data.get('images', []))} photo(s) to TikTok Inbox Drafts")
+        return "dry-run"
     if not token:
-        print("  [SKIP][tiktok] TIKTOK_ACCESS_TOKEN not configured.")
-        return
+        raise RuntimeError("TIKTOK_ACCESS_TOKEN not configured.")
 
     import requests
 
-    photo_urls = [build_public_image_url(data["id"], img) for img in data["images"]]
+    photo_urls = [build_public_url(resolve_image_relpath(data["id"], "tiktok", img)) for img in data["images"]]
     payload = {
         "post_info": {"title": data.get("title", ""), "description": caption},
         "source_info": {"source": "PULL_FROM_URL", "photo_cover_index": 0, "photo_images": photo_urls},
@@ -351,7 +442,9 @@ def publish_tiktok_draft(data: dict[str, Any], caption: str, dry_run: bool) -> N
         timeout=30,
     )
     resp.raise_for_status()
-    print(f"  [OK][tiktok] Draft uploaded publish_id={resp.json().get('data', {}).get('publish_id')}")
+    pid = str(resp.json().get("data", {}).get("publish_id"))
+    print(f"  [OK][tiktok] Draft uploaded publish_id={pid}")
+    return pid
 
 
 ADAPTERS = {
@@ -377,6 +470,8 @@ def main() -> int:
         post_files = sorted(POSTS_DIR.glob("*/post.json"))
 
     processed = 0
+    had_failures = False
+
     for post_file in post_files:
         data = json.loads(post_file.read_text(encoding="utf-8"))
         if not is_due(data, force=args.force):
@@ -385,16 +480,35 @@ def main() -> int:
 
         caption = format_caption(data)
         print(f"PUBLISHING: {data['id']} -> {data['platforms']}")
+        published_ids: dict[str, str] = dict(data.get("published_ids", {}))
+        all_ok = True
+
         for platform in data["platforms"]:
             adapter = ADAPTERS.get(platform)
             if not adapter:
-                print(f"  [SKIP][{platform}] No adapter implemented yet.")
+                print(f"  [SKIP][{platform}] No adapter implemented.")
+                all_ok = False
                 continue
-            adapter(data, caption, dry_run=args.dry_run)
+            try:
+                result_id = adapter(data, caption, dry_run=args.dry_run)
+                if result_id and not args.dry_run:
+                    published_ids[platform] = result_id
+            except Exception as exc:
+                all_ok = False
+                had_failures = True
+                print(f"  [FAILED][{platform}] {exc}", file=sys.stderr)
+
+        if all_ok and not args.dry_run:
+            data["status"] = "published"
+            data["published_at"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            data["published_ids"] = published_ids
+            post_file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"  [STATE] Marked {data['id']} as 'published'")
+
         processed += 1
 
     print(f"\nFinished. Processed {processed} post(s) (dry_run={args.dry_run}).")
-    return 0
+    return 1 if had_failures else 0
 
 
 if __name__ == "__main__":

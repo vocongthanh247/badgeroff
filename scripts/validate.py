@@ -13,7 +13,9 @@ POSTS_DIR = ROOT / "posts"
 
 VALID_STATUSES = {"draft", "ready", "published"}
 VALID_PLATFORMS = {"instagram", "facebook", "threads", "bluesky", "x", "tiktok"}
-ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp"}
+VALID_MEDIA_TYPES = {"image", "video"}
+ALLOWED_IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+ALLOWED_VIDEO_EXTS = {".mp4", ".mov"}
 
 
 def validate_post(post_file: Path) -> list[str]:
@@ -25,7 +27,7 @@ def validate_post(post_file: Path) -> list[str]:
     except json.JSONDecodeError as exc:
         return [f"{post_file}: invalid JSON ({exc})"]
 
-    required = ["id", "title", "status", "scheduled_at", "caption", "hashtags", "platforms", "images"]
+    required = ["id", "title", "status", "scheduled_at", "caption", "hashtags", "platforms"]
     for field in required:
         if field not in data:
             errors.append(f"{post_file}: missing required field '{field}'")
@@ -40,39 +42,61 @@ def validate_post(post_file: Path) -> list[str]:
     if status not in VALID_STATUSES:
         errors.append(f"{post_file}: invalid status '{status}' (allowed: {sorted(VALID_STATUSES)})")
 
+    media_type = data.get("media_type", "image")
+    if media_type not in VALID_MEDIA_TYPES:
+        errors.append(f"{post_file}: invalid media_type '{media_type}' (allowed: {sorted(VALID_MEDIA_TYPES)})")
+
     try:
         datetime.fromisoformat(str(data["scheduled_at"]).replace("Z", "+00:00"))
     except ValueError:
         errors.append(f"{post_file}: invalid ISO-8601 'scheduled_at' ({data['scheduled_at']})")
 
     platforms = data["platforms"]
-    if not isinstance(platforms, list) or len(platforms) != 1:
-        errors.append(
-            f"{post_file}: 'platforms' must contain exactly 1 platform (no cross-posting duplicates; got {platforms})"
-        )
+    if not isinstance(platforms, list) or not platforms:
+        errors.append(f"{post_file}: 'platforms' must be a non-empty list")
     else:
         unknown = set(platforms) - VALID_PLATFORMS
         if unknown:
             errors.append(f"{post_file}: unknown platforms {sorted(unknown)}")
+        if media_type == "image" and len(platforms) != 1:
+            errors.append(
+                f"{post_file}: image posts must target exactly 1 platform (no cross-posting duplicates; got {platforms})"
+            )
 
     caption = str(data["caption"])
     if len(caption) > 2200:
         errors.append(f"{post_file}: caption exceeds Instagram 2200-char limit ({len(caption)})")
     if "x" in platforms and len(caption) > 280:
         errors.append(f"{post_file}: caption exceeds X 280-char limit ({len(caption)})")
+    if "bluesky" in platforms and len(caption) > 300:
+        errors.append(f"{post_file}: caption exceeds Bluesky 300-char limit ({len(caption)})")
 
-    images = data["images"]
-    if not isinstance(images, list):
-        errors.append(f"{post_file}: 'images' must be a list")
+    if status == "ready" and not str(data.get("alt_text", "")).strip():
+        errors.append(f"{post_file}: 'alt_text' is required when status is 'ready'")
+
+    if media_type == "image":
+        images = data.get("images", [])
+        if not isinstance(images, list):
+            errors.append(f"{post_file}: 'images' must be a list")
+        else:
+            if status == "ready" and not images:
+                errors.append(f"{post_file}: status is 'ready' but 'images' is empty")
+            for img_name in images:
+                img_path = post_dir / "images" / img_name
+                if not img_path.is_file():
+                    errors.append(f"{post_file}: missing image file '{img_path.relative_to(ROOT)}'")
+                elif img_path.suffix.lower() not in ALLOWED_IMAGE_EXTS:
+                    errors.append(f"{post_file}: unsupported image extension '{img_name}'")
     else:
-        if status == "ready" and not images:
-            errors.append(f"{post_file}: status is 'ready' but 'images' is empty")
-        for img_name in images:
-            img_path = post_dir / "images" / img_name
-            if not img_path.is_file():
-                errors.append(f"{post_file}: missing image file '{img_path.relative_to(ROOT)}'")
-            elif img_path.suffix.lower() not in ALLOWED_EXTENSIONS:
-                errors.append(f"{post_file}: unsupported image extension '{img_name}'")
+        video_name = str(data.get("video", "")).strip()
+        if status == "ready" and not video_name:
+            errors.append(f"{post_file}: status is 'ready' for video post but 'video' is empty")
+        if video_name:
+            vid_path = post_dir / "videos" / video_name
+            if not vid_path.is_file():
+                errors.append(f"{post_file}: missing video file '{vid_path.relative_to(ROOT)}'")
+            elif vid_path.suffix.lower() not in ALLOWED_VIDEO_EXTS:
+                errors.append(f"{post_file}: unsupported video extension '{video_name}'")
 
     return errors
 

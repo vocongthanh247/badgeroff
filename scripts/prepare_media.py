@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prepare platform-optimized images (aspect ratio padding/resizing + subtle @badgeroff signature) into build/media/."""
+"""Prepare platform-optimized images (aspect ratio padding/resizing + subtle @badgeroff signature)
+into posts/<id>/ready/<platform>/ so both local uploaders and Meta Graph API serve watermarked media."""
 
 from __future__ import annotations
 
@@ -8,7 +9,6 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD_DIR = ROOT / "build" / "media"
 
 # Target (width, height) per platform
 PLATFORM_SPECS: dict[str, tuple[int, int]] = {
@@ -58,7 +58,6 @@ def apply_signature(img, text: str = WATERMARK_TEXT):
     x = rgba.width - tw - pad_x
     y = rgba.height - th - pad_y
 
-    # Choose dark ink on light backgrounds, light ink on dark backgrounds
     sample_r, sample_g, sample_b = img.getpixel((max(0, x), max(0, y)))[:3]
     luminance = 0.299 * sample_r + 0.587 * sample_g + 0.114 * sample_b
     fill = (35, 35, 35, 135) if luminance > 128 else (245, 245, 245, 165)
@@ -76,7 +75,6 @@ def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int], watermark:
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as img:
         img = img.convert("RGB")
-        # Sample top-left pixel as canvas background color for seamless padding
         bg_color = img.getpixel((0, 0))
         fitted = ImageOps.pad(img, target_size, color=bg_color, method=Image.Resampling.LANCZOS)
         if watermark:
@@ -87,6 +85,10 @@ def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int], watermark:
 def process_post(post_dir: Path, watermark: bool = True) -> int:
     post_file = post_dir / "post.json"
     data = json.loads(post_file.read_text(encoding="utf-8"))
+    if data.get("media_type", "image") != "image":
+        print(f"SKIP: {data['id']} is a video post.")
+        return 0
+
     images = data.get("images", [])
     if not images:
         print(f"SKIP: {data['id']} has no images yet.")
@@ -99,7 +101,7 @@ def process_post(post_dir: Path, watermark: bool = True) -> int:
             continue
         for img_name in images:
             src = post_dir / "images" / img_name
-            dst = BUILD_DIR / data["id"] / platform / f"{Path(img_name).stem}.jpg"
+            dst = post_dir / "ready" / platform / f"{Path(img_name).stem}.jpg"
             fit_on_canvas(src, dst, spec, watermark=watermark)
             print(f"BUILT: {dst.relative_to(ROOT)} ({spec[0]}x{spec[1]}, watermark={watermark})")
             count += 1
@@ -107,7 +109,7 @@ def process_post(post_dir: Path, watermark: bool = True) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Prepare resized media assets per platform.")
+    parser = argparse.ArgumentParser(description="Prepare resized + watermarked media assets per platform.")
     parser.add_argument("--post", help="Path to a single post folder (e.g. posts/001-intro-badgeroff)")
     parser.add_argument("--no-watermark", action="store_true", help="Disable the @badgeroff corner signature")
     args = parser.parse_args()
