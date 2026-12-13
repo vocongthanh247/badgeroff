@@ -7,9 +7,15 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
    - Check every existing row in `docs/IDEA_LEDGER.md` and `posts/*/post.json` before proposing a new concept.
    - **1 post = 1 platform strictly** (enforced by CI in `scripts/validate.py`). Rotate across `instagram` -> `threads` -> `bluesky` -> `x` -> `facebook` so users following multiple channels never see the same post twice.
    - Use `prompts/fabric/create_idea_compass/system.md` to branch into fresh angles and `prompts/fabric/rate_content/system.md` to filter out weak or repetitive ideas.
-3. **Flexible visual style & image generation rule:**
-   - Keep Badgeroff's core identity (charcoal body, messy slicked-back white top fur, sleepy heavy-lidded eyes, loose crooked dark-red necktie, no piercings), while staying flexible across moods so the feed stays fresh.
-   - **NEVER invoke multiple `image-generator` subagents in parallel:** generate images **strictly 1 at a time (sequentially)** to avoid hitting Nano Banana per-minute `429 RESOURCE_EXHAUSTED` rate limits. Always pass `assets/brand/avatar_1x1.jpg` as the character reference.
+3. **World-Matched Costume & Visual Chameleon Rule (CRITICAL):**
+   - **Core DNA (never changes):** Chubby honey badger silhouette, messy white dorsal/top fur, sleepy heavy-lidded unbothered eyes, indie ugly-cute marker doodle style.
+   - **World-Matched Costume & Props (MUST change per topic):** Badgeroff is an actor/cosplayer who dresses 100% for the story's world—never force the red office necktie or office cubicle onto non-office topics!
+     - *Anime / Wibu* -> full anime cosplay (e.g., Gojo blindfold + Jujutsu collar, shonen gi, mecha suit).
+     - *Gangster / Fighting* -> leather jacket, Yakuza open shirt, gold chain, toothpick, dark alley.
+     - *Music / Singing* -> rockstar jacket, karaoke mic, electric guitar, stage lights.
+     - *Cinema / Movies* -> noir trench coat, Matrix shades, heist suit, etc.
+     - *Office* -> ONLY then wear the crooked dark-red office necktie.
+   - **Sequential Image Generation (Anti-429):** NEVER invoke multiple `image-generator` subagents in parallel. Generate strictly **1 image at a time** sequentially. Pass `assets/brand/avatar_1x1.jpg` only as face/style reference while explicitly instructing the generator to **replace the outfit and setting** to match the topic world.
 4. **Follow upstream skills in `.agents/skills/`:**
    - Creating social posts -> `.agents/skills/social/SKILL.md` + `.agents/skills/content-creation/SKILL.md`
    - Generating character/post visuals -> `.agents/skills/image/SKILL.md`
