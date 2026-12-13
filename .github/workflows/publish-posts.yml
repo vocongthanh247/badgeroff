@@ -1,0 +1,64 @@
+name: Publish Scheduled Posts
+
+on:
+  schedule:
+    # Runs daily at 14:00 UTC (9:00 AM EST / 2:00 PM GMT)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run without calling external social APIs"
+        required: false
+        default: true
+        type: boolean
+      force:
+        description: "Ignore scheduled_at timestamp for 'ready' posts"
+        required: false
+        default: false
+        type: boolean
+      post_path:
+        description: "Optional single post path (e.g. posts/001-intro-badgeroff)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate content
+        run: python3 scripts/validate.py
+
+      - name: Prepare platform media
+        run: python3 scripts/prepare_media.py
+
+      - name: Publish due posts
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          PUBLIC_MEDIA_BASE_URL: ${{ secrets.PUBLIC_MEDIA_BASE_URL }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ -n "${{ inputs.post_path }}" ]; then
+            ARGS="$ARGS --post ${{ inputs.post_path }}"
+          fi
+          python3 scripts/publish.py $ARGS

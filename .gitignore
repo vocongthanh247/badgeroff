@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Build & generated artifacts
+build/
+dist/
+
+# Secrets & local config
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
