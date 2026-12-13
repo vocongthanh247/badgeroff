@@ -1,0 +1,26 @@
+{
+  "voice": "en-US-ChristopherNeural",
+  "voice_rate": "-4%",
+  "bgm": "",
+  "bgm_volume": 0.14,
+  "fps": 30,
+  "resolution": [1080, 1920],
+  "watermark": "@badgeroff",
+  "output": "final.mp4",
+  "scenes": [
+    {
+      "image": "01_scene.jpg",
+      "narration": "He walked into the alley looking for trouble.",
+      "subtitle": "He walked into the alley looking for trouble.",
+      "motion": "zoom_in",
+      "pad_after": 0.35
+    },
+    {
+      "image": "02_scene.jpg",
+      "narration": "Badgeroff didn't even spill his iced coffee.",
+      "subtitle": "Badgeroff didn't even spill his iced coffee.",
+      "motion": "shake",
+      "pad_after": 0.5
+    }
+  ]
+}
