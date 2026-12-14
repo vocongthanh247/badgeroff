@@ -213,7 +213,7 @@ def build_comic_4panel_entry(
         "NO watermarks, signatures, or brand logos inside the artwork",
     ]
 
-    split_carousel = platform == "instagram"
+    split_carousel = False
 
     final_prompt = (
         f"A four-panel comic strip arranged in a strict symmetrical 2x2 grid layout (1:1 square), "
@@ -511,7 +511,7 @@ def main() -> int:
                 "Generate each post strictly ONE AT A TIME sequentially (NEVER parallel).",
                 "100% Text-to-Image fresh from scratch using each post's 'final_prompt' — NEVER pass any existing image as input/reference.",
                 "Stop immediately on 429 RESOURCE_EXHAUSTED (do not retry).",
-                "Save each artwork into posts/images/NNN-slug/images/, set 'split_2x2_carousel': true in post.json when marked true, run scripts/prepare_media.py (auto-slices IG 2x2 comics into 4-slide carousels + adds @badgeroff watermark), and update docs/IDEA_LEDGER.md."
+                "Save each artwork into posts/images/NNN-slug/images/ with status='draft' and 'split_2x2_carousel': false (always 1 single 2x2 grid image, NO carousel slicing), run scripts/prepare_media.py for @badgeroff corner watermark, update docs/IDEA_LEDGER.md, and WAIT for explicit user confirmation before publishing."
             ],
         },
         "posts": prompt_posts,

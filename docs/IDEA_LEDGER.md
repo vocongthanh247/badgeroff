@@ -18,7 +18,7 @@
 | `017-alley-iced-coffee-akuma` | `bluesky` | image (`7. WEBCOMIC_DOODLE`) | Gangster / Fighting | Calmly sipping the last convenience-store iced coffee while a doodle Akuma-style demon erupts behind | draft |
 | `018-titanic-sandwich-saloon` | `x` | image (`7. WEBCOMIC_DOODLE`) | Cinema / Movies | Titanic arms-out pose balancing a giant sandwich on a Wild West saloon rail | draft |
 | `019-orchestra-chopstick-bathroom` | `facebook` | image (`7. WEBCOMIC_DOODLE`) | Music / Singing | Conducting a flooded 2 AM bathroom choir of rubber ducks with a wooden chopstick | draft |
-| `020-gym-day1-snake-comic` | `instagram` | 4-panel comic carousel (`7. WEBCOMIC_DOODLE`) | Everyday Chaos | Badgeroff + Snake: 3 AM gym day 1 lifting 1kg dumbbell with clothes hanger -> eats fridge cheese | published |
+| `020-gym-day1-snake-comic` | `instagram` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Everyday Chaos | Badgeroff + Snake: 3 AM gym day 1 lifting 1kg dumbbell with clothes hanger -> eats fridge cheese | draft |
 | `021-prison-break-giraffe` | `threads` | image (`7. WEBCOMIC_DOODLE`) | Gangster / Fighting | Badgeroff + Giraffe: alley prison break with plastic spoon while Giraffe sweeps footprints with feather duster | draft |
 | `022-noir-detective-crocodile` | `bluesky` | image (`7. WEBCOMIC_DOODLE`) | Cinema / Movies | Badgeroff + Crocodile: noir monologue in tin-foil helmet while Crocodile fails to intimidate (art pending 429) | draft |
 | `023-pop-concert-snake-comic` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Music / Singing | Badgeroff + Snake: subway pop concert lightsticks + clarinet disaster (art pending 429) | draft |

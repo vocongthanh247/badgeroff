@@ -7,6 +7,8 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
    - Check every existing row in `docs/IDEA_LEDGER.md` and `posts/*/post.json` before proposing a new concept.
    - **1 post = 1 platform strictly** (enforced by CI in `scripts/validate.py`). Rotate across the **4 active CI/CD platforms** (`instagram` -> `threads` -> `bluesky` -> `facebook`) so users following multiple channels never see the same post twice.
    - **Skip X (Twitter) by default:** Do NOT generate image posts for `x` unless explicitly requested by the user (X API requires Pay-Per-Use credits and returns `402` in CI/CD — save image quota for the 4 active platforms).
+   - **4-Panel Comics = 1 Single 2×2 Grid Image (NO Carousel Slicing):** Always publish 4-panel comics as **1 single 2×2 grid image** on ALL platforms (including Instagram) so viewers read all 4 panels in one glance without having to swipe (`split_2x2_carousel: false`).
+   - **STRICT PUBLISH GATE — Explicit User Confirmation Required:** NEVER publish live (`scripts/publish.py`) or flip `status` to `"ready"` until the user explicitly reviews and confirms the final image, caption, and format!
    - Use `prompts/fabric/create_idea_compass/system.md` to branch into fresh angles and `prompts/fabric/rate_content/system.md` to filter out weak or repetitive ideas.
 3. **Universe DNA #1 — TRUE UGLY-CUTE + World-Matched Costume Rule (CRITICAL):**
    - **Mandatory Universe Visual DNA & 4-Character Core Cast (CRITICAL):**

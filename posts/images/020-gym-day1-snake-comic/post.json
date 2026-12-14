@@ -4,11 +4,11 @@
   "media_type": "image",
   "style": "7. WEBCOMIC_DOODLE",
   "series": "roulette-comic-01",
-  "split_2x2_carousel": true,
-  "status": "published",
-  "scheduled_at": "2026-12-14T02:00:00Z",
-  "caption": "Day 1 of the fitness journey. ->",
-  "alt_text": "Four-panel crude ugly-cute hand-drawn webcomic of Badgeroff lifting a tiny pink 1kg dumbbell with a clothes hanger on his ear in a 3 AM fridge-lit kitchen while Snake screams NOOO, Badgeroff deadpans nah, and drops the dumbbell to eat cheese from the open fridge.",
+  "split_2x2_carousel": false,
+  "status": "draft",
+  "scheduled_at": "2026-12-14T14:00:00Z",
+  "caption": "Day 1 of the fitness journey.",
+  "alt_text": "Four-panel crude ugly-cute hand-drawn webcomic in a 2x2 grid showing Badgeroff lifting a tiny pink 1kg dumbbell with a clothes hanger on his ear in a 3 AM fridge-lit kitchen while Snake screams NOOO, Badgeroff deadpans nah, and drops the dumbbell to eat cheese from the open fridge.",
   "hashtags": [
     "badgeroff",
     "webcomic",
@@ -21,10 +21,6 @@
     "01_gym_day1_snake_2x2.jpg"
   ],
   "art_brief": [
-    "Slot 1 (seed 846dddd7b89e) — 4-panel Kishotenketsu comic (2x2 grid, auto-sliced into 4-slide IG Carousel): Badgeroff + Snake 3 AM gym day 1 with tiny pink 1kg dumbbell & clothes hanger."
-  ],
-  "published_at": "2026-12-14T02:09:57.396425Z",
-  "published_ids": {
-    "instagram": "18163352965509167"
-  }
+    "Slot 1 (seed 846dddd7b89e) — 4-panel Kishotenketsu comic (1 single 2x2 grid image): Badgeroff + Snake 3 AM gym day 1 with tiny pink 1kg dumbbell & clothes hanger."
+  ]
 }
