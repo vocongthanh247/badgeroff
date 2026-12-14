@@ -48,8 +48,9 @@ def generate_cloudflare(prompt: str, out_path: Path, steps: int = 6) -> Path:
         "Authorization": f"Bearer {api_token}",
         "Content-Type": "application/json",
     }
-    resp = requests.post(url, headers=headers, json={"prompt": prompt, "num_steps": steps}, timeout=60)
-    resp.raise_for_status()
+    resp = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps}, timeout=60)
+    if not resp.ok:
+        raise RuntimeError(f"Cloudflare Workers AI error ({resp.status_code}): {resp.text[:300]}")
 
     content_type = resp.headers.get("content-type", "")
     out_path.parent.mkdir(parents=True, exist_ok=True)
