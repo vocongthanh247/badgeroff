@@ -78,11 +78,12 @@ def local_image_paths(post_dir: Path, data: dict[str, Any], platform: str) -> li
 def wait_for_container(base_url: str, container_id: str, token: str, timeout_s: int = 60) -> None:
     import requests
 
+    fields = "status" if "threads.net" in base_url else "status_code"
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         resp = requests.get(
             f"{base_url}/{container_id}",
-            params={"fields": "status_code,status", "access_token": token},
+            params={"fields": fields, "access_token": token},
             timeout=20,
         )
         if resp.ok:

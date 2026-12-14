@@ -5,8 +5,8 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "trends-meme-2026",
   "split_2x2_carousel": false,
-  "status": "draft",
-  "scheduled_at": "2026-12-14T14:00:00Z",
+  "status": "published",
+  "scheduled_at": "2026-12-14T03:55:00Z",
   "caption": "Going to bed early tonight. (I am lying.)",
   "alt_text": "Four-panel ugly-cute 2x2 comic recreating the Distracted Boyfriend meme: Badgeroff promises early sleep at 10:30, gets tempted by Snake holding a glowing phone and chips saying just 5 mins while Giraffe glares, Giraffe and Crocodile sleep at 3:47 AM, and exhausted Badgeroff stares at his phone in the dark saying worth it.",
   "hashtags": [],
@@ -18,5 +18,9 @@
   ],
   "art_brief": [
     "Imgflip Distracted Boyfriend global meme format + relatable 3 AM scrolling 4-panel TRUE UGLY-CUTE comic (Nano Banana) starring Badgeroff, Giraffe, Snake, and Crocodile."
-  ]
+  ],
+  "published_at": "2026-12-14T04:01:37.448027Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n4m2glueak2l"
+  }
 }
