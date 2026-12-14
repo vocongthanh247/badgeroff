@@ -5,7 +5,7 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "roulette-comic-01",
   "split_2x2_carousel": false,
-  "status": "draft",
+  "status": "published",
   "scheduled_at": "2026-12-14T14:00:00Z",
   "caption": "Day 1 of the fitness journey.",
   "alt_text": "Four-panel crude ugly-cute hand-drawn webcomic in a 2x2 grid showing Badgeroff lifting a tiny pink 1kg dumbbell with a clothes hanger on his ear in a 3 AM fridge-lit kitchen while Snake screams NOOO, Badgeroff deadpans nah, and drops the dumbbell to eat cheese from the open fridge.",
@@ -22,5 +22,9 @@
   ],
   "art_brief": [
     "Slot 1 (seed 846dddd7b89e) — 4-panel Kishotenketsu comic (1 single 2x2 grid image): Badgeroff + Snake 3 AM gym day 1 with tiny pink 1kg dumbbell & clothes hanger."
-  ]
+  ],
+  "published_at": "2026-12-14T02:15:13.598479Z",
+  "published_ids": {
+    "instagram": "18136981201695892"
+  }
 }
