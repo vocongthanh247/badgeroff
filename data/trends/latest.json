@@ -1,255 +1,301 @@
 {
-  "fetched_at_utc": "2026-12-14T02:27:20.741588Z",
+  "fetched_at_utc": "2026-12-14T02:49:20.363043Z",
   "source_counts": {
-    "reddit/r/Showerthoughts": 0,
-    "reddit/r/AskReddit": 0,
-    "reddit/r/wholesomememes": 7,
-    "reddit/r/comics": 8,
-    "reddit/r/memes": 8,
-    "bluesky/whats-hot": 7,
+    "meme_format/imgflip": 10,
+    "anime_trending/anilist": 8,
+    "movies_games/ign": 8,
+    "music_chart/apple_us": 6,
     "google_trends/US": 5
   },
-  "total_items": 30,
+  "total_items": 32,
   "trends": [
     {
-      "id": "2b7102ccf4b0",
-      "source": "reddit/r/wholesomememes",
+      "id": "972b4cc23a36",
+      "source": "meme_format/imgflip",
       "world_hint": "everyday_chaos",
-      "title": "Carving with Jack",
-      "score": 13587,
-      "url": "https://redd.it/1y321so"
+      "title": "Recreating the viral 'Drake Hotline Bling' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Drake Hotline Bling",
+      "score": 9750,
+      "url": "https://i.imgflip.com/30b1gx.jpg"
     },
     {
-      "id": "4245000bd71c",
-      "source": "reddit/r/comics",
-      "world_hint": "everyday_chaos",
-      "title": "Gone too soon 💔",
-      "score": 12145,
-      "url": "https://redd.it/1yj60w0"
+      "id": "aacfebd991b0",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Overgeared' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Overgeared",
+      "score": 33280,
+      "url": "https://anilist.co/anime/212888"
     },
     {
-      "id": "7bd0c6deaf6e",
-      "source": "bluesky/whats-hot",
-      "world_hint": "everyday_chaos",
-      "title": "Forget the singularity. We got a new bucket.",
-      "score": 7245,
-      "url": ""
-    },
-    {
-      "id": "fbdce89dbf45",
-      "source": "bluesky/whats-hot",
-      "world_hint": "everyday_chaos",
-      "title": "Just ate fast food",
-      "score": 6880,
-      "url": ""
-    },
-    {
-      "id": "0ec48acd8415",
-      "source": "bluesky/whats-hot",
-      "world_hint": "everyday_chaos",
-      "title": "Big news in lepidoptery",
-      "score": 6130,
-      "url": ""
-    },
-    {
-      "id": "0cc3a74d3d99",
-      "source": "reddit/r/comics",
-      "world_hint": "everyday_chaos",
-      "title": "[OC] Christmas shopping",
-      "score": 4676,
-      "url": "https://redd.it/1yjvkt4"
-    },
-    {
-      "id": "70f2c4c4e345",
-      "source": "bluesky/whats-hot",
-      "world_hint": "everyday_chaos",
-      "title": "This is incredibly harrowing.",
-      "score": 4603,
-      "url": ""
-    },
-    {
-      "id": "b1cccc85fd19",
-      "source": "reddit/r/memes",
+      "id": "3f3274b47ace",
+      "source": "movies_games/ign",
       "world_hint": "cinema_movies",
-      "title": "Always that one guy",
-      "score": 4112,
-      "url": "https://redd.it/1yjta95"
+      "title": "Pop-Culture / Gaming Trend: nWay, Dev Behind Power Rangers: Battle for the Grid, Is Shutting Down",
+      "trend_name": "nWay, Dev Behind Power Rangers: Battle for the Grid, Is Shutting Down",
+      "score": 6300,
+      "url": "https://www.ign.com/articles/nway-dev-behind-power-rangers-battle-for-the-grid-is-shutting-down"
     },
     {
-      "id": "8b8d0fd62701",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "When the toddler has to do everything himself.",
-      "score": 3523,
-      "url": "https://redd.it/1y90osj"
+      "id": "3d8fb815b556",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'All I Want for Christmas Is You' (Mariah Carey) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "All I Want for Christmas Is You by Mariah Carey",
+      "score": 5750,
+      "url": "https://music.apple.com/us/album/all-i-want-for-christmas-is-you/585972750?i=585972803"
     },
     {
-      "id": "e2f73bd2d28a",
-      "source": "reddit/r/comics",
-      "world_hint": "everyday_chaos",
-      "title": "Mystery solved [OC]",
-      "score": 2591,
-      "url": "https://redd.it/1yjw7i0"
-    },
-    {
-      "id": "a8b97d0fc29b",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "Small details, big feelings",
-      "score": 2529,
-      "url": "https://redd.it/1yeviui"
-    },
-    {
-      "id": "9992f7a1ad2d",
-      "source": "reddit/r/memes",
-      "world_hint": "cinema_movies",
-      "title": "Worst feeling ever",
-      "score": 2517,
-      "url": "https://redd.it/1yju0br"
-    },
-    {
-      "id": "df2ae61129b2",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "Bob Ross marathon was something else",
-      "score": 2407,
-      "url": "https://redd.it/1yhnmis"
-    },
-    {
-      "id": "f3821a673e8b",
-      "source": "reddit/r/memes",
-      "world_hint": "cinema_movies",
-      "title": "There’s the cons and there’s the pros.",
-      "score": 2297,
-      "url": "https://redd.it/1yj7lj4"
-    },
-    {
-      "id": "9317caf82816",
+      "id": "6052cdbdebea",
       "source": "google_trends/US",
       "world_hint": "cinema_movies",
-      "title": "martha stewart",
-      "score": 2000,
+      "title": "Google US Search Trend: spurs score — San Antonio Spurs vs Boston Celtics Dec 11, 2026 Game Summary",
+      "trend_name": "spurs score",
+      "score": 500,
       "url": "https://trends.google.com/trending/rss?geo=US"
     },
     {
-      "id": "32d47dcdc4a1",
-      "source": "bluesky/whats-hot",
+      "id": "31f6707baea8",
+      "source": "meme_format/imgflip",
       "world_hint": "everyday_chaos",
-      "title": "literally nothing could have prepared me for this random fucking cameo in binging with babish",
-      "score": 1950,
-      "url": ""
+      "title": "Recreating the viral 'Two Buttons' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Two Buttons",
+      "score": 9500,
+      "url": "https://i.imgflip.com/1g8my4.jpg"
     },
     {
-      "id": "8f141f4f230c",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "Self-Preservation levels to high to make me quit",
-      "score": 1115,
-      "url": "https://redd.it/1vn5ctr"
+      "id": "112b4285fdde",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Black Clover Season 2' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Black Clover Season 2",
+      "score": 13360,
+      "url": "https://anilist.co/anime/195604"
     },
     {
-      "id": "6c7f81663c18",
-      "source": "reddit/r/memes",
+      "id": "572b99ef5250",
+      "source": "movies_games/ign",
       "world_hint": "cinema_movies",
-      "title": "Why me god ?",
-      "score": 1023,
-      "url": "https://redd.it/1yk3mvq"
+      "title": "Pop-Culture / Gaming Trend: Fortnite Dev Calls Ali-A Infinite Token Video 'Misleading,' Confirms It Has Been Taken Down",
+      "trend_name": "Fortnite Dev Calls Ali-A Infinite Token Video 'Misleading,' Confirms It Has Been Taken Down",
+      "score": 6100,
+      "url": "https://www.ign.com/articles/fortnite-dev-calls-ali-a-infinite-token-video-misleading-confirms-it-has-been-taken-down"
     },
     {
-      "id": "2be57e8c2e0d",
+      "id": "9f78d744450b",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'Jingle Bell Rock' (Bobby Helms) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "Jingle Bell Rock by Bobby Helms",
+      "score": 5500,
+      "url": "https://music.apple.com/us/album/jingle-bell-rock/1358462130?i=1358462132"
+    },
+    {
+      "id": "10b0a771462d",
       "source": "google_trends/US",
       "world_hint": "cinema_movies",
-      "title": "kevin zeitler — The Three Players Who Could Fix Green Bay's Late Offense",
+      "title": "Google US Search Trend: hilary duff — Hilary Duff’s ‘No Pants’ Look At Jingle Ball Divides The Internet [VIDEOS]",
+      "trend_name": "hilary duff",
+      "score": 500,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "2de9df909b82",
+      "source": "meme_format/imgflip",
+      "world_hint": "everyday_chaos",
+      "title": "Recreating the viral 'Distracted Boyfriend' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Distracted Boyfriend",
+      "score": 9250,
+      "url": "https://i.imgflip.com/1ur9b0.jpg"
+    },
+    {
+      "id": "6dee75403c71",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'The Apothecary Diaries Season 3' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "The Apothecary Diaries Season 3",
+      "score": 12760,
+      "url": "https://anilist.co/anime/195516"
+    },
+    {
+      "id": "4d04414d66df",
+      "source": "movies_games/ign",
+      "world_hint": "cinema_movies",
+      "title": "Pop-Culture / Gaming Trend: Robert Downey Jr. Reveals Avengers: Doomsday Teaser Featuring Extended Magneto Fight, Dubs Doctor Doom 'Sorcerer Supreme'",
+      "trend_name": "Robert Downey Jr. Reveals Avengers: Doomsday Teaser Featuring Extended Magneto Fight, Dubs Doctor Doom 'Sorcerer Supreme'",
+      "score": 5900,
+      "url": "https://www.ign.com/articles/robert-downey-jr-reveals-avengers-doomsday-teaser-featuring-extended-magneto-fight-dubs-doctor-doom-sorcerer-supreme"
+    },
+    {
+      "id": "b56a307d4a0e",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'Underneath the Tree' (Kelly Clarkson) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "Underneath the Tree by Kelly Clarkson",
+      "score": 5250,
+      "url": "https://music.apple.com/us/album/underneath-the-tree/1537216364?i=1537216368"
+    },
+    {
+      "id": "880388289555",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "Google US Search Trend: avery johnson — K-State's Avery Johnson may need to come clean | Daily Delivery",
+      "trend_name": "avery johnson",
       "score": 1000,
       "url": "https://trends.google.com/trending/rss?geo=US"
     },
     {
-      "id": "f5e945ffb710",
+      "id": "7733984e3c2a",
+      "source": "meme_format/imgflip",
+      "world_hint": "everyday_chaos",
+      "title": "Recreating the viral 'Bernie I Am Once Again Asking For Your Support' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Bernie I Am Once Again Asking For Your Support",
+      "score": 9000,
+      "url": "https://i.imgflip.com/3oevdk.jpg"
+    },
+    {
+      "id": "7569c4040843",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Blue Box Season 2' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Blue Box Season 2",
+      "score": 12320,
+      "url": "https://anilist.co/anime/189123"
+    },
+    {
+      "id": "8a17dcc63076",
+      "source": "movies_games/ign",
+      "world_hint": "cinema_movies",
+      "title": "Pop-Culture / Gaming Trend: Kai Cenat Tells Entire Avengers: Doomsday Cast to 'Shut the F**k Up' During Chaotic Livestream",
+      "trend_name": "Kai Cenat Tells Entire Avengers: Doomsday Cast to 'Shut the F**k Up' During Chaotic Livestream",
+      "score": 5700,
+      "url": "https://www.ign.com/articles/kai-cenat-tells-entire-avengers-doomsday-cast-to-shut-the-fk-up-during-chaotic-livestream"
+    },
+    {
+      "id": "341769a98c4d",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'Sleigh Ride' (The Ronettes) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "Sleigh Ride by The Ronettes",
+      "score": 5000,
+      "url": "https://music.apple.com/us/album/sleigh-ride/336036941?i=336037282"
+    },
+    {
+      "id": "dba3c14a4a50",
       "source": "google_trends/US",
       "world_hint": "cinema_movies",
-      "title": "waymo — Waymo is increasingly driving around with no passengers",
-      "score": 1000,
+      "title": "Google US Search Trend: andrés gudiño — Cruz Azul: Gudiño, a un título de entrar al top 5 histórico",
+      "trend_name": "andrés gudiño",
+      "score": 500,
       "url": "https://trends.google.com/trending/rss?geo=US"
     },
     {
-      "id": "706e7d26e7e8",
-      "source": "bluesky/whats-hot",
+      "id": "8793dbcfa669",
+      "source": "meme_format/imgflip",
       "world_hint": "everyday_chaos",
-      "title": "Christmas is in less than two weeks and it's time to break out the sweater",
-      "score": 867,
-      "url": ""
+      "title": "Recreating the viral 'UNO Draw 25 Cards' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "UNO Draw 25 Cards",
+      "score": 8750,
+      "url": "https://i.imgflip.com/3lmzyx.jpg"
     },
     {
-      "id": "345b4095e9b3",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "[OC ] The ultimate status for a potato!",
-      "score": 580,
-      "url": "https://redd.it/1x418rr"
+      "id": "eb15ff8d4e68",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Full Clearing Another World under a Goddess with Zero Believers' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Full Clearing Another World under a Goddess with Zero Believers",
+      "score": 11920,
+      "url": "https://anilist.co/anime/205896"
+    },
+    {
+      "id": "647b18239b1b",
+      "source": "movies_games/ign",
+      "world_hint": "cinema_movies",
+      "title": "Pop-Culture / Gaming Trend: One of GTA 6’s Best Side Quest Could Not Happen Without Lucia in the Driver’s Seat",
+      "trend_name": "One of GTA 6’s Best Side Quest Could Not Happen Without Lucia in the Driver’s Seat",
+      "score": 5500,
+      "url": "https://www.ign.com/articles/one-of-gta-6s-best-side-quest-could-not-happen-without-lucia-in-the-drivers-seat"
+    },
+    {
+      "id": "0bb4aa7c63a7",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'Rockin' Around the Christmas Tree (Single)' (Brenda Lee) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "Rockin' Around the Christmas Tree (Single) by Brenda Lee",
+      "score": 4750,
+      "url": "https://music.apple.com/us/album/rockin-around-the-christmas-tree-single/1444032014?i=1444032015"
     },
     {
       "id": "d4068e64297c",
       "source": "google_trends/US",
       "world_hint": "cinema_movies",
-      "title": "spacex launch — Live coverage: SpaceX to launch satellites for the Space Force to aid tracking airborne targets",
-      "score": 500,
+      "title": "Google US Search Trend: spacex launch — Live coverage: SpaceX to launch satellites for the Space Force to aid tracking airborne targets",
+      "trend_name": "spacex launch",
+      "score": 1000,
       "url": "https://trends.google.com/trending/rss?geo=US"
     },
     {
-      "id": "5799da8f8549",
-      "source": "google_trends/US",
+      "id": "a1ad9f9bc7de",
+      "source": "meme_format/imgflip",
+      "world_hint": "everyday_chaos",
+      "title": "Recreating the viral 'Always Has Been' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Always Has Been",
+      "score": 8500,
+      "url": "https://i.imgflip.com/46e43q.png"
+    },
+    {
+      "id": "1dca1aa28781",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+      "score": 11120,
+      "url": "https://anilist.co/anime/186541"
+    },
+    {
+      "id": "41ec4a0bb634",
+      "source": "movies_games/ign",
       "world_hint": "cinema_movies",
-      "title": "matt lafleur — Matt LaFleur talks about the difficulty of preparing for Josh Allen",
-      "score": 500,
-      "url": "https://trends.google.com/trending/rss?geo=US"
+      "title": "Pop-Culture / Gaming Trend: Joe Carnahan Says He Wrote a Version of Bad Boys 5 in Just 3.5 Weeks, Thanks to AI",
+      "trend_name": "Joe Carnahan Says He Wrote a Version of Bad Boys 5 in Just 3.5 Weeks, Thanks to AI",
+      "score": 5300,
+      "url": "https://www.ign.com/articles/joe-carnahan-says-he-wrote-a-version-of-bad-boys-5-in-just-35-weeks-thanks-to-ai"
     },
     {
-      "id": "61a69d87765e",
-      "source": "reddit/r/comics",
+      "id": "dfd952948cd3",
+      "source": "music_chart/apple_us",
+      "world_hint": "music_singing",
+      "title": "US #1 Hit Song Parody: 'The Christmas Song (Merry Christmas to You)' (Nat \"King\" Cole) — Badgeroff & friends singing it terribly at 2 AM",
+      "trend_name": "The Christmas Song (Merry Christmas to You) by Nat \"King\" Cole",
+      "score": 4500,
+      "url": "https://music.apple.com/us/album/the-christmas-song-merry-christmas-to-you/1435551048?i=1435551062"
+    },
+    {
+      "id": "2a6f839a04f9",
+      "source": "meme_format/imgflip",
       "world_hint": "everyday_chaos",
-      "title": "Every Year, I do a comic for my Xmas card. Here's a timely one for 2026... [OC]",
-      "score": 493,
-      "url": "https://redd.it/1yk1g4r"
+      "title": "Recreating the viral 'Anakin Padme 4 Panel' meme format with Badgeroff, Giraffe, Crocodile & Snake",
+      "trend_name": "Anakin Padme 4 Panel",
+      "score": 8250,
+      "url": "https://i.imgflip.com/5c7lwq.png"
     },
     {
-      "id": "47be63746cc0",
-      "source": "reddit/r/wholesomememes",
-      "world_hint": "everyday_chaos",
-      "title": "[OC] Find the sweetness in changing seasons",
-      "score": 482,
-      "url": "https://redd.it/1wyvpf3"
+      "id": "14e7f6d31b13",
+      "source": "anime_trending/anilist",
+      "world_hint": "anime_wibu",
+      "title": "Trending Anime Parody: 'Even the Student Council Has Its Holes!' — Badgeroff & friends cosplay and ruin the dramatic scene",
+      "trend_name": "Even the Student Council Has Its Holes!",
+      "score": 10880,
+      "url": "https://anilist.co/anime/191656"
     },
     {
-      "id": "2678f77a57c5",
-      "source": "reddit/r/memes",
+      "id": "e6c591993377",
+      "source": "movies_games/ign",
       "world_hint": "cinema_movies",
-      "title": "look at who it is",
-      "score": 218,
-      "url": "https://redd.it/1yiuoxe"
-    },
-    {
-      "id": "968403a35de2",
-      "source": "reddit/r/memes",
-      "world_hint": "cinema_movies",
-      "title": "Laying down in bed afterwards is an incredible feeling",
-      "score": 213,
-      "url": "https://redd.it/1yj6szq"
-    },
-    {
-      "id": "a63e04862ada",
-      "source": "bluesky/whats-hot",
-      "world_hint": "everyday_chaos",
-      "title": "She done went potato mode",
-      "score": 193,
-      "url": ""
-    },
-    {
-      "id": "d22ac2d4ea03",
-      "source": "reddit/r/comics",
-      "world_hint": "everyday_chaos",
-      "title": "[OC] girls night",
-      "score": 119,
-      "url": "https://redd.it/1yjzyos"
+      "title": "Pop-Culture / Gaming Trend: Charlie Cox Knows Marvel Could Recast Daredevil But Says 'It Doesn't Worry Me'",
+      "trend_name": "Charlie Cox Knows Marvel Could Recast Daredevil But Says 'It Doesn't Worry Me'",
+      "score": 5100,
+      "url": "https://www.ign.com/articles/charlie-cox-knows-marvel-could-recast-daredevil-but-says-it-doesnt-worry-me"
     }
   ]
 }
