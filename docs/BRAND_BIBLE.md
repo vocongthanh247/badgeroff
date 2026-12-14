@@ -16,8 +16,11 @@
   - **Applies to EVERY character in the Badgeroff universe** (Badgeroff, future Capybara sidekick, Mom, coworkers, Santa, animals, background humans): intentionally crude, awkward, hilariously ugly-cute amateur doodle.
   - Lumpy asymmetrical potato-blob silhouettes (head fused into body), tiny wide-set vacant black dot eyes (`• _ •`) or derpy cross-eyes, stubby noodle/stick limbs, uneven wobbly black marker/MS-Paint outlines, scribbly imperfect flat matte fills, ZERO shading, ZERO gradients, ZERO polished TV-cartoon or 3D CGI anatomy.
 - **Badgeroff Core Traits:** Charcoal-black potato-blob honey badger with scribbly messy off-white dorsal fur and a completely unbothered `• _ •` face (no piercings).
+- **ABSOLUTE BAN — Zero Image Recycling (Fresh From Scratch Only):**
+  - **NEVER** take 1 existing image (avatar, cover, concept, or previous post) and edit/regenerate other posts from it (ZERO image-to-image cloning or prop-swapping).
+  - Every new post MUST be generated **100% fresh from scratch (text-to-image only)** from a unique spun topic (`scripts/spin_topics.py`) with a brand-new camera angle, dynamic action pose, and crudely drawn storytelling environment.
 - **Costume & World Rule (Chameleon — Changes Per Topic):**
-  - Never recycle stiff standing poses on blank white backgrounds; every post needs a fresh camera angle, dynamic action pose, and crudely drawn storytelling environment.
+  - Never recycle stiff standing poses on blank white backgrounds.
   - Transform costumes & props 100% to match the topic world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays) — only wear the crooked dark-red office necktie in office topics.
 - **Personality:**
   - Fearless, stubborn, unimpressed by almost everything

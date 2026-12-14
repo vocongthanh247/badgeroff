@@ -13,10 +13,10 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
      - Every character in the universe must be drawn intentionally crude, lumpy, and hilariously ugly-cute: asymmetrical potato-blob proportions, tiny wide-set vacant black dot eyes (`• _ •`) or derpy cross-eyes, stubby noodle/stick limbs, uneven wobbly amateur marker/MS-Paint black outlines, scribbly imperfect flat matte fills, ZERO shading, ZERO gradients, ZERO polished TV-cartoon or 3D CGI anatomy.
    - **Badgeroff Core Identity:** Lumpy potato-blob charcoal-black honey badger, scribbly messy white dorsal fur patch, vacant `• _ •` unbothered face.
    - **World-Matched Costume & Props (MUST change per topic):** Never force the red office necktie or office cubicle onto non-office topics! Transform outfits & settings 100% for each spun world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays, etc.).
-   - **No Recycled Pose / Anti-Paper-Doll Rule (CRITICAL):**
-     - NEVER generate a stiff standing/arms-crossed character on a blank white void with a prop slapped on top.
-     - Every new illustration MUST introduce **all 3**: (1) a fresh **camera angle**, (2) a genuinely new **body pose/action**, and (3) a **crudely drawn storytelling environment/background**!
-     - Describe the TRUE UGLY-CUTE style using `docs/STYLE_CATALOG.md` keywords instead of feeding a stiff standing reference image that locks the model into cloning the same pose.
+   - **ABSOLUTE BAN — Zero Image Recycling / Fresh From Scratch Only (NON-NEGOTIABLE):**
+     - **STRICTLY FORBIDDEN:** NEVER pass any existing image (avatar, cover, concept art, or another post's artwork) as an input/edit/reference image to generate new posts. NEVER take 1 image and edit, repaint, or regenerate variations from it!
+     - **100% Text-to-Image From Scratch:** Every single post MUST be generated **completely fresh from scratch** using text-only prompts describing the Universe DNA + the newly spun topic (`scripts/spin_topics.py` / user brief).
+     - **Anti-Paper-Doll & Variety Check:** NEVER generate a stiff standing/arms-crossed character on a blank white void with a prop slapped on top. Every new illustration MUST introduce **all 3**: (1) a fresh **camera angle**, (2) a genuinely new **body pose/action**, and (3) a **crudely drawn storytelling environment/background**!
    - **Sequential Image Generation & 429 Stop Rule (CRITICAL):**
      - NEVER invoke multiple `image-generator` subagents in parallel; generate strictly **1 image at a time** sequentially.
      - On `429 RESOURCE_EXHAUSTED`, **STOP calling `image-generator` immediately** (do NOT retry or switch chat models expecting a reset — `generate_image` has its own separate ~4-hour quota window). Report the exact reset countdown and write `post.json` + `art_brief` drafts so artwork can be generated cleanly after the reset.
