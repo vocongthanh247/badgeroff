@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Badgeroff Topic Roulette — spins fresh, non-repeating content ideas from dariusk/corpora + multi-genre theme banks.
+"""Badgeroff Topic Roulette & Structured Image Prompt Generator.
+
+Spins 5 unique, non-repeating topics (1 per platform: instagram, threads, bluesky, x, facebook)
+and outputs a complete, copy-paste-ready JSON with full Gemini/Imagen-grade image prompts.
 
 Usage:
-  python3 scripts/spin_topics.py --batch 5            # Spin 5 unique ideas for all 5 platforms (preview only)
-  python3 scripts/spin_topics.py --batch 5 --save     # Spin & record used seeds in data/topics/used_spins.json
-  python3 scripts/spin_topics.py --world anime_wibu   # Spin 1 idea from a specific world
-  python3 scripts/spin_topics.py --list-worlds        # List all available worlds/categories
+  python3 scripts/spin_topics.py                         # Spin 5 platforms -> full JSON prompts (default style 7)
+  python3 scripts/spin_topics.py --copy                  # Spin & auto-copy JSON to macOS clipboard (pbcopy)
+  python3 scripts/spin_topics.py --save                  # Spin & record used hashes in data/topics/used_spins.json
+  python3 scripts/spin_topics.py --style 6 --save --copy # Spin using Style 6 (ANIME_90S), save & copy
+  python3 scripts/spin_topics.py --out batch.json        # Write JSON directly to a file
+  python3 scripts/spin_topics.py --format text           # Human-readable preview instead of JSON
+  python3 scripts/spin_topics.py --list-worlds           # Show available worlds & corpora pool counts
+  python3 scripts/spin_topics.py --list-styles           # Show all 14 visual styles
 """
 
 from __future__ import annotations
@@ -14,6 +21,8 @@ import argparse
 import hashlib
 import json
 import random
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -96,7 +105,6 @@ def spin_one(
     world_names = [world_filter] if world_filter else list(worlds.keys())
     corpora_keys = list(corpora.keys())
 
-    # Map worlds to favorite corpora flavor pools (with random wildcard fallback!)
     preferred_corpora = {
         "anime_wibu": ["games_pokemon", "games_street_fighter_ii", "mythology_monsters", "archetypes_character"],
         "gangster_fighting": ["games_wrestling_moves", "games_street_fighter_ii", "humans_occupations", "objects_objects"],
@@ -110,12 +118,13 @@ def spin_one(
         premise = random.choice(worlds[world])
         twist = random.choice(twists)
 
-        # Pick 1 corpora wildcard element (70% matching world flavor, 30% pure wild cross-over!)
         flavor_pool = [k for k in preferred_corpora.get(world, []) if k in corpora]
         if corpora_keys:
             pool_name = random.choice(flavor_pool) if (flavor_pool and random.random() < 0.7) else random.choice(corpora_keys)
-            wildcard = f"{random.choice(corpora[pool_name])} ({pool_name})"
+            wildcard_raw = random.choice(corpora[pool_name])
+            wildcard = f"{wildcard_raw} ({pool_name})"
         else:
+            wildcard_raw = "a random misplaced prop"
             wildcard = "none"
 
         mood = random.choice(corpora.get("humans_moods", ["unbothered", "exhausted", "stubborn"]))
@@ -126,6 +135,7 @@ def spin_one(
                 "world": world,
                 "premise": premise,
                 "wildcard": wildcard,
+                "wildcard_clean": wildcard_raw,
                 "mood": mood,
                 "twist": twist,
             }
@@ -133,17 +143,140 @@ def spin_one(
     raise RuntimeError("Could not find an unused spin combination after 200 attempts.")
 
 
+def pick_costume(world: str, premise: str, world_costumes: dict[str, list[str]]) -> str:
+    options = world_costumes.get(world, ["world-appropriate casual outfit"])
+    # Enforce office-tie rule strictly: only allow the necktie option if premise is actually about office/email
+    is_office = any(kw in premise.lower() for kw in ("office", "email", "laptop", "reply all", "zoom"))
+    filtered = [c for c in options if ("necktie" not in c.lower() or is_office)]
+    return random.choice(filtered or options)
+
+
+def build_post_prompt_entry(
+    slot: int,
+    platform: str,
+    spin: dict[str, str],
+    themes: dict[str, Any],
+    style_id: str,
+    shot_type: str,
+    camera_angle: str,
+    framing: str,
+    lighting_style: str,
+    color_palette: str,
+) -> dict[str, Any]:
+    dna = themes["universe_dna"]
+    plat_spec = themes["platform_specs"][platform]
+    style = themes["styles"][style_id]
+    world = spin["world"]
+
+    costume = pick_costume(world, spin["premise"], themes["world_costumes"])
+    environment = random.choice(themes["world_environments"][world])
+
+    action_and_pose = (
+        f"In the middle of '{spin['premise']}', Badgeroff {spin['twist']}. "
+        f"Naturally incorporate the absurd wildcard detail '{spin['wildcard_clean']}' into the physical comedy of the scene."
+    )
+    expression = (
+        f"Tiny wide-set vacant black dot eyes (• _ •) radiating '{spin['mood']}' deadpan energy, "
+        f"completely unfazed while chaos erupts around him."
+    )
+
+    negative_constraints = list(dict.fromkeys(style["negative_constraints"] + dna["hard_rules"]))
+
+    prompt_schema = {
+        "image_metadata": {
+            "aspect_ratio": plat_spec["aspect_ratio"],
+            "target_resolution": plat_spec["resolution"],
+            "style_code": style["code"],
+            "medium": style["medium"],
+        },
+        "subject": {
+            "core_subject": dna["character_core"],
+            "supporting_cast_rule": dna["supporting_cast_rule"],
+            "costume_and_props": f"Wearing {costume}; wildcard prop/element: {spin['wildcard_clean']}.",
+            "action_and_pose": action_and_pose,
+            "expression": expression,
+        },
+        "environment": {
+            "location": environment,
+            "storytelling_details": (
+                f"Full messy storytelling background matching the '{world}' world with crude background gags, "
+                f"clutter, and supporting doodle characters reacting dramatically."
+            ),
+        },
+        "camera_and_composition": {
+            "shot_type": shot_type,
+            "camera_angle": camera_angle,
+            "framing": framing,
+        },
+        "lighting_and_atmosphere": {
+            "lighting_style": lighting_style,
+            "color_palette": color_palette,
+            "mood": f"Hilariously awkward, chaotic, deadpan '{spin['mood']}' comedy",
+        },
+        "negative_constraints": negative_constraints,
+    }
+
+    # Synthesize a natural-language narrative paragraph (best practice for Gemini / Imagen / Nano Banana)
+    angle_article = "an" if camera_angle[0].lower() in "aeiou" else "a"
+    final_prompt = (
+        f"{style['medium']} ({style['style_keywords']}), formatted in {plat_spec['aspect_ratio']} aspect ratio. "
+        f"Camera & Composition: {shot_type}, captured from {angle_article} {camera_angle}, using {framing}. "
+        f"Subject: {dna['character_core']}, wearing {costume}. "
+        f"Action & Story: {action_and_pose} {expression} "
+        f"Environment: Set inside a {environment}, packed with crudely drawn storytelling props and background doodle characters "
+        f"({dna['supporting_cast_rule']}). "
+        f"Lighting & Color: {lighting_style}, colored in {color_palette}. "
+        f"Strict Avoid: {', '.join(negative_constraints)}."
+    )
+
+    return {
+        "slot": slot,
+        "platform": platform,
+        "seed_hash": spin["hash"],
+        "world": world,
+        "idea": {
+            "premise": spin["premise"],
+            "wildcard": spin["wildcard"],
+            "mood": spin["mood"],
+            "twist": f"Badgeroff {spin['twist']}",
+        },
+        "image_prompt_schema": prompt_schema,
+        "final_prompt": final_prompt,
+        "caption_direction": {
+            "language": "English (100%)",
+            "platform_tone": plat_spec["caption_tone"],
+            "alt_text_required": True,
+        },
+    }
+
+
+def copy_to_clipboard(text: str) -> bool:
+    try:
+        subprocess.run(["pbcopy"], input=text.encode("utf-8"), check=True)
+        return True
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        return False
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Spin random non-repeating Badgeroff content topics.")
-    parser.add_argument("--batch", type=int, default=5, help="Number of unique ideas to spin (default: 5)")
+    parser = argparse.ArgumentParser(
+        description="Spin 5 non-repeating Badgeroff platform topics and output full JSON image prompts."
+    )
+    parser.add_argument("--batch", type=int, default=5, help="Number of posts to spin (default: 5, 1 per platform)")
+    parser.add_argument("--style", default="7", help="Visual style code 1-14 from STYLE_CATALOG.md (default: 7 = TRUE UGLY-CUTE)")
     parser.add_argument("--world", help="Force a specific world (e.g. anime_wibu, gangster_fighting, cinema_movies)")
+    parser.add_argument("--format", choices=["json", "text"], default="json", help="Output format (default: json)")
+    parser.add_argument("--out", help="Optional path to save output JSON/text file")
+    parser.add_argument("--copy", action="store_true", help="Copy output directly to macOS clipboard via pbcopy")
     parser.add_argument("--save", action="store_true", help="Record spun hashes in data/topics/used_spins.json")
     parser.add_argument("--list-worlds", action="store_true", help="Show available worlds & corpora pool counts")
+    parser.add_argument("--list-styles", action="store_true", help="Show all 14 visual style codes")
     args = parser.parse_args()
 
     themes = json.loads(THEMES_FILE.read_text(encoding="utf-8"))
     worlds: dict[str, list[str]] = themes["worlds"]
     twists: list[str] = themes["badgeroff_twists"]
+    styles: dict[str, Any] = themes["styles"]
     corpora = load_corpora_pools()
 
     if args.list_worlds:
@@ -158,36 +291,102 @@ def main() -> int:
         print(f"\nTotal corpora elements: {total_items:,} (millions of unique combinations)")
         return 0
 
+    if args.list_styles:
+        print("=== Badgeroff 14 Visual Styles ===")
+        for sid, sdata in sorted(styles.items(), key=lambda kv: int(kv[0])):
+            marker = "  <-- DEFAULT (UNIVERSE DNA #1)" if sid == "7" else ""
+            print(f"  {sdata['code']}: {sdata['medium']}{marker}")
+        return 0
+
+    style_id = str(args.style)
+    if style_id not in styles:
+        print(f"Unknown style '{style_id}'. Use --list-styles (valid: 1-14).", file=sys.stderr)
+        return 1
+
     if args.world and args.world not in worlds:
-        print(f"Unknown world '{args.world}'. Available: {', '.join(worlds.keys())}")
+        print(f"Unknown world '{args.world}'. Available: {', '.join(worlds.keys())}", file=sys.stderr)
         return 1
 
     used = load_used()
-    results = []
-    # Rotate across distinct worlds when spinning a batch so all 5 platforms feel wildly different!
+
+    # Shuffle visual variety pools so every platform in the batch gets a distinct world, camera, angle, lighting & palette
     world_cycle = list(worlds.keys())
-    random.shuffle(world_cycle)
+    shot_cycle = list(themes["camera_and_composition"]["shot_types"])
+    angle_cycle = list(themes["camera_and_composition"]["camera_angles"])
+    framing_cycle = list(themes["camera_and_composition"]["framings"])
+    lighting_cycle = list(themes["lighting_and_atmosphere"]["lighting_styles"])
+    palette_cycle = list(themes["lighting_and_atmosphere"]["color_palettes"])
+
+    for pool in (world_cycle, shot_cycle, angle_cycle, framing_cycle, lighting_cycle, palette_cycle):
+        random.shuffle(pool)
+
+    raw_spins: list[dict[str, str]] = []
+    prompt_posts: list[dict[str, Any]] = []
 
     for i in range(args.batch):
         chosen_world = args.world or world_cycle[i % len(world_cycle)]
-        item = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
-        item["platform"] = PLATFORMS[i % len(PLATFORMS)]
-        used.add(item["hash"])
-        results.append(item)
+        platform = PLATFORMS[i % len(PLATFORMS)]
+        spin = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
+        used.add(spin["hash"])
+        raw_spins.append({**spin, "platform": platform})
 
-    print(f"🎰 BADGEROFF TOPIC ROULETTE — {len(results)} FRESH IDEAS (0 duplicates)\n")
-    for idx, r in enumerate(results, 1):
-        print(f"{idx}. [{r['platform'].upper()}] World: {r['world']}  (seed: {r['hash']})")
-        print(f"   • Premise  : {r['premise']}")
-        print(f"   • Wildcard : {r['wildcard']}")
-        print(f"   • Mood     : {r['mood']}")
-        print(f"   • Twist    : Badgeroff {r['twist']}\n")
+        entry = build_post_prompt_entry(
+            slot=i + 1,
+            platform=platform,
+            spin=spin,
+            themes=themes,
+            style_id=style_id,
+            shot_type=shot_cycle[i % len(shot_cycle)],
+            camera_angle=angle_cycle[i % len(angle_cycle)],
+            framing=framing_cycle[i % len(framing_cycle)],
+            lighting_style=lighting_cycle[i % len(lighting_cycle)],
+            color_palette=palette_cycle[i % len(palette_cycle)],
+        )
+        prompt_posts.append(entry)
+
+    ts = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    batch_payload = {
+        "batch_meta": {
+            "brand": "Badgeroff (@badgeroff)",
+            "generated_at_utc": ts,
+            "style_code": styles[style_id]["code"],
+            "total_posts": len(prompt_posts),
+            "ai_execution_instructions": [
+                "Generate each post strictly ONE AT A TIME sequentially (NEVER parallel).",
+                "100% Text-to-Image fresh from scratch using each post's 'final_prompt' — NEVER pass any existing image as input/reference.",
+                "Stop immediately on 429 RESOURCE_EXHAUSTED (do not retry).",
+                "Save each artwork into posts/images/NNN-slug/, run scripts/prepare_media.py for corner watermark + platform sizing, and update docs/IDEA_LEDGER.md."
+            ],
+        },
+        "posts": prompt_posts,
+    }
+
+    if args.format == "json":
+        output_text = json.dumps(batch_payload, indent=2, ensure_ascii=False)
+    else:
+        lines = [f"🎰 BADGEROFF TOPIC ROULETTE — {len(prompt_posts)} FRESH PROMPTS ({styles[style_id]['code']})\n"]
+        for p in prompt_posts:
+            lines.append(f"{p['slot']}. [{p['platform'].upper()}] World: {p['world']} (seed: {p['seed_hash']})")
+            lines.append(f"   • Ratio  : {p['image_prompt_schema']['image_metadata']['aspect_ratio']}")
+            lines.append(f"   • Idea   : {p['idea']['premise']} | Wildcard: {p['idea']['wildcard']}")
+            lines.append(f"   • Prompt : {p['final_prompt']}\n")
+        output_text = "\n".join(lines)
+
+    if args.out:
+        out_path = Path(args.out)
+        out_path.write_text(output_text + "\n", encoding="utf-8")
+        print(f"Saved batch to {out_path}", file=sys.stderr)
+
+    if args.copy:
+        ok = copy_to_clipboard(output_text)
+        msg = "Copied JSON batch to macOS clipboard (Cmd+V to paste)!" if ok else "Warning: pbcopy unavailable."
+        print(msg, file=sys.stderr)
 
     if args.save:
-        ts = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-        save_used(used, [{**r, "spun_at": ts} for r in results])
-        print(f"Saved {len(results)} spin(s) to {USED_FILE.relative_to(ROOT)}.")
+        save_used(used, [{**r, "spun_at": ts} for r in raw_spins])
+        print(f"Recorded {len(raw_spins)} spin(s) in {USED_FILE.relative_to(ROOT)}.", file=sys.stderr)
 
+    print(output_text)
     return 0
 
 

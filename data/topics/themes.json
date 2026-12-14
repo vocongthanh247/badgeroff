@@ -1,85 +1,321 @@
 {
-  "description": "Supplemental wild-card theme banks for Badgeroff Topic Roulette (paired with dariusk/corpora datasets).",
+  "description": "Badgeroff Topic Roulette & Structured Image Prompt Engine (paired with dariusk/corpora datasets).",
+  "universe_dna": {
+    "character_core": "Badgeroff, an intentionally crude, lumpy asymmetrical potato-blob charcoal-black honey badger whose head fuses directly into his stubby torso, with a messy scribbly off-white fur patch across his top/back, tiny wide-set vacant black dot eyes (• _ •) or derpy cross-eyes, and stubby noodle/stick limbs",
+    "supporting_cast_rule": "Every other character in the scene (humans, animals, villains, monsters, Capybara, Mom) MUST be drawn in the exact same crude lumpy potato-blob ugly-cute doodle anatomy",
+    "hard_rules": [
+      "100% text-to-image generated fresh from scratch — NEVER edit, clone, or pass an existing image as input",
+      "NO stiff standing/arms-crossed paper-doll pose on a blank white void",
+      "NO office necktie unless the scene is explicitly an office setting",
+      "NO baked-in text, speech bubbles, logos, or watermarks inside the artwork"
+    ]
+  },
+  "platform_specs": {
+    "instagram": {
+      "aspect_ratio": "4:5",
+      "resolution": "1080x1350",
+      "caption_tone": "Scroll-stopping visual storytelling, dry 4-10 word English punchline, max 3 niche hashtags"
+    },
+    "threads": {
+      "aspect_ratio": "4:5",
+      "resolution": "1080x1350",
+      "caption_tone": "Relatable unhinged deadpan hot-take, conversational micro-line, zero hashtags"
+    },
+    "bluesky": {
+      "aspect_ratio": "1:1",
+      "resolution": "1200x1200",
+      "caption_tone": "Dry indie-webcomic understatement, witty single sentence, zero hashtags"
+    },
+    "x": {
+      "aspect_ratio": "1:1",
+      "resolution": "1200x1200",
+      "caption_tone": "Ultra-short quotable 3-8 word one-liner meme caption, zero hashtags"
+    },
+    "facebook": {
+      "aspect_ratio": "4:5",
+      "resolution": "1080x1350",
+      "caption_tone": "Universal relatable everyday or pop-culture chaos, easy to tag a friend, 1-2 short lines"
+    }
+  },
+  "styles": {
+    "1": {
+      "code": "1. INDIE_ZINE",
+      "medium": "Underground indie comic ink illustration on warm textured paper",
+      "style_keywords": "wobbly black pen lines, light hand-drawn cross-hatching, flat muted marker colors, subtle warm zine paper grain",
+      "negative_constraints": ["glossy 3D render", "plastic sheen", "corporate vector smoothness", "photorealistic fur"]
+    },
+    "2": {
+      "code": "2. FLAT_STICKER",
+      "medium": "Minimalist flat 2D vector mascot illustration",
+      "style_keywords": "thick soft rounded outlines, solid flat pastel colors, zero shading, charming Chiikawa and Pusheen simplicity",
+      "negative_constraints": ["heavy shadows", "3D rendering", "realistic textures", "messy grime"]
+    },
+    "3": {
+      "code": "3. RUBBER_HOSE",
+      "medium": "1930s vintage rubber-hose cartoon cel frame",
+      "style_keywords": "Cuphead and Fleischer Studios aesthetic, noodle arms, white cartoon gloves, pie-cut eyes, warm sepia vintage paper grain",
+      "negative_constraints": ["modern anime", "3D CGI", "neon digital gradients"]
+    },
+    "4": {
+      "code": "4. CRAYON_DOODLE",
+      "medium": "Hand-drawn colored pencil, wax crayon, and ballpoint-pen sketchbook doodle",
+      "style_keywords": "rough uneven wax crayon strokes, scribbly ballpoint pen outlines, authentic human-drawn notebook texture",
+      "negative_constraints": ["clean digital airbrush", "3D CGI", "glossy vector polish"]
+    },
+    "5": {
+      "code": "5. STREET_CEL",
+      "medium": "Bold streetwear graffiti 2D cel-shaded cartoon",
+      "style_keywords": "Gorillaz and Adult Swim inspired sharp angular black ink lines, heavy stark black cel shadows, high-contrast urban pop colors",
+      "negative_constraints": ["soft pastel baby style", "3D Pixar render", "blurry gradients"]
+    },
+    "6": {
+      "code": "6. ANIME_90S",
+      "medium": "Retro 1990s hand-painted cel anime OVA still frame",
+      "style_keywords": "Cowboy Bebop and Gintama aesthetic, crisp thin ink lineart, hard cel shading, hand-painted gouache background, subtle 35mm film grain",
+      "negative_constraints": ["modern glossy 3D CGI", "flat minimalist vector", "airbrushed plastic skin"]
+    },
+    "7": {
+      "code": "7. WEBCOMIC_DOODLE",
+      "medium": "Intentionally ugly-cute crude amateur hand-drawn MS-Paint and felt-tip marker webcomic illustration (UNIVERSE DNA #1)",
+      "style_keywords": "Flork-of-Cows and ugly indie webcomic vibe, uneven wobbly black marker outlines, scribbly imperfect flat unshaded matte fills, hilariously awkward lumpy potato-blob anatomy, crudely drawn storytelling environment, zero shading, zero gradients",
+      "negative_constraints": [
+        "polished TV cartoon anatomy",
+        "glossy 3D CGI or Pixar rendering",
+        "smooth airbrush gradients or soft shading"
+      ]
+    },
+    "8": {
+      "code": "8. VECTOR_MASCOT",
+      "medium": "Polished commercial 2D mascot vector illustration",
+      "style_keywords": "LINE sticker and vinyl toy 2D aesthetic, crisp uniform rounded black outlines, soft 2-tone cel shading, balanced cute-cool silhouette",
+      "negative_constraints": ["messy scratchy sketch lines", "photorealism", "muddy colors"]
+    },
+    "9": {
+      "code": "9. PIXEL_ART",
+      "medium": "16-bit retro SNES/GBA pixel art scene",
+      "style_keywords": "crisp pixel grid outlines, classic dithered shading, charming retro console game sprite and tilemap background",
+      "negative_constraints": ["anti-aliased smooth lines", "3D render", "high-res painterly brushstrokes"]
+    },
+    "10": {
+      "code": "10. PAPER_CUTOUT",
+      "medium": "Handcrafted layered construction-paper cut-out illustration",
+      "style_keywords": "visible textured craft-paper edges, subtle physical drop shadows between stacked paper layers, handmade stop-motion storybook feel",
+      "negative_constraints": ["digital neon glow", "3D plastic CGI", "smooth vector gradients"]
+    },
+    "11": {
+      "code": "11. PIXAR_3D",
+      "medium": "Stylized 3D CGI animated feature film frame",
+      "style_keywords": "tactile fuzzy fur fibers, expressive sculpted proportions, warm cinematic studio rim lighting, shallow depth of field",
+      "negative_constraints": ["flat 2D sketch", "uncanny photorealistic animal", "harsh MS-Paint lines"]
+    },
+    "12": {
+      "code": "12. CLAYMATION",
+      "medium": "Handcrafted stop-motion plasticine clay and needle-felted wool miniature diorama",
+      "style_keywords": "Aardman and Shaun the Sheep tactile aesthetic, tiny thumbprints in clay, fuzzy wool fibers, miniature practical set lighting",
+      "negative_constraints": ["flat 2D digital drawing", "smooth glossy CGI", "neon wireframe"]
+    },
+    "13": {
+      "code": "13. VOXEL_LOWPOLY",
+      "medium": "Cute blocky 3D voxel isometric game art",
+      "style_keywords": "clean colorful stacked cubes, crisp isometric studio lighting, Crossy Road and Minecraft diorama charm",
+      "negative_constraints": ["organic realistic curves", "2D sketchy ink", "motion blur"]
+    },
+    "14": {
+      "code": "14. MIXED_MEDIA",
+      "medium": "2D hand-drawn flat-ink cartoon character composited seamlessly into a real-life candid photograph",
+      "style_keywords": "The Amazing World of Gumball mixed-media collage style, flat doodle character with realistic ground contact shadow inside a real 35mm candid street or indoor photo",
+      "negative_constraints": ["3D CGI character", "fully cartoon background", "floating character with no shadow"]
+    }
+  },
   "worlds": {
     "anime_wibu": [
-      "Shonen tournament arc final boss fight",
-      "Isekai truck-kun hits Badgeroff and the truck breaks instead",
-      "Power-up screaming for 3 episodes straight",
-      "Training arc under a waterfall in a crooked necktie",
-      "Mecha pilot who fell asleep in the cockpit",
-      "Anime beach episode where everyone is dramatic and Badgeroff just naps",
-      "Opening theme song running montage while late for work",
-      "Edgy rival monologuing in the rain while Badgeroff eats ramen",
-      "Pulling a legendary sword out of a stone just to open a parcel",
-      "Tsundere villain speech ignored completely",
-      "Magical girl transformation sequence interrupted by a 9 AM Zoom call",
-      "Tournament bracket where Badgeroff wins by doing nothing"
+      "Shonen tournament arc final boss fight where Badgeroff just wants to go home",
+      "Isekai truck-kun hits Badgeroff and the truck crumples instead",
+      "Power-up aura screaming for 3 episodes straight while Badgeroff yawns",
+      "Training arc under a raging mountain waterfall wearing a soaking headband",
+      "Giant mecha cockpit where Badgeroff fell asleep on the main control console",
+      "Dramatic anime beach episode where everyone poses heroically and Badgeroff naps in a sand pit",
+      "Shonen opening-theme sprint down a cherry-blossom hill with toast in mouth",
+      "Edgy rival monologuing dramatically in pouring rain while Badgeroff slurps cup ramen",
+      "Pulling a glowing legendary sword out of a stone just to open an Amazon cardboard box",
+      "Over-the-top villain speech completely ignored by Badgeroff eating chips",
+      "Magical-girl sparkling transformation interrupted mid-spin by a low-battery beep",
+      "Tournament bracket where Badgeroff advances to the finals by refusing to leave the ring"
     ],
     "gangster_fighting": [
-      "Back-alley turf war over the last iced coffee",
-      "Yakuza boss meeting in a ramen shop",
-      "Walking away in slow motion from an explosion without looking back",
-      "Kung-fu dojo master testing a sleepy student",
-      "Bar brawl where Badgeroff calmly finishes his peanuts",
-      "Mafia godfather making an offer Badgeroff sleeps through",
-      "Underground fight club where Badgeroff wears his office tie",
-      "1 vs 100 martial arts hallway fight scene",
-      "Classic Hong Kong Triad standoff with toothpicks",
-      "Street biker gang intimidated by a chubby honey badger crossing the street",
-      "Loan shark trying to collect money from an unbothered badger",
-      "Prison break using a plastic spoon and pure stubbornness"
+      "Back-alley turf war over the last convenience-store iced coffee",
+      "Yakuza boss standoff inside a steamy late-night ramen shop",
+      "Walking away in slow motion from a giant cartoonish explosion without flinching",
+      "Ancient kung-fu dojo master testing a completely unbothered sleepy student",
+      "Chaotic tavern brawl flying overhead while Badgeroff calmly finishes his bowl of peanuts",
+      "Mafia godfather making a dramatic offer Badgeroff snores straight through",
+      "Underground fight club ring where Badgeroff shows up in fuzzy house slippers",
+      "1 vs 100 martial arts hallway fight scene with flying chairs everywhere",
+      "Classic Hong Kong Triad neon-alley standoff chewing on a bent toothpick",
+      "Intimidating street biker gang forced to brake for a tiny honey badger crossing the road",
+      "Aggressive loan shark trying to collect cash from an utterly unfazed honey badger",
+      "High-security prison break dug with a bent plastic spoon and pure stubbornness"
     ],
     "cinema_movies": [
-      "Noir detective monologue under a flickering streetlamp",
-      "Horror movie haunted house where the ghost leaves first",
-      "Heist movie laser-beam room crawled through sleepily",
-      "Western high-noon saloon duel at 8:00 AM before coffee",
-      "Sci-fi alien abduction where the aliens drop Badgeroff back off",
-      "Zombie apocalypse where zombies politely walk around Badgeroff",
-      "Action movie helicopter jump with a briefcase",
-      "Titanic bow scene but holding a giant sandwich instead",
-      "Matrix bullet-time dodge just to avoid talking to a coworker",
-      "Jurassic Park T-Rex staring down a honey badger and backing away",
-      "Spy thriller bomb defusal cutting the wrong wire and shrugging",
-      "Post-credits scene where Badgeroff is just taking a nap"
+      "Film-noir detective monologue under a flickering rainy streetlamp",
+      "Horror movie haunted mansion where the terrifying ghost packs up and leaves first",
+      "High-stakes heist movie laser-beam vault crawled through half-asleep",
+      "Western high-noon dusty saloon duel at 8:00 AM before morning coffee",
+      "Sci-fi UFO alien abduction where the aliens regret it and drop Badgeroff right back off",
+      "Zombie apocalypse downtown street where zombies politely detour around Badgeroff",
+      "Action movie helicopter rope jump while clutching a takeout bag of dumplings",
+      "Titanic ship-bow arms-out scene while balancing a massive overstuffed sandwich",
+      "Matrix slow-motion bullet-time lean dodge just to avoid eye contact with an acquaintance",
+      "Jurassic jungle T-Rex roaring inches away while a tiny honey badger stares back blankly",
+      "Spy thriller ticking time-bomb defusal cutting a random wire and shrugging",
+      "Dramatic superhero post-credits scene where Badgeroff is just eating shawarma alone"
     ],
     "music_singing": [
-      "2 AM drunk karaoke singing a dramatic heartbreak ballad",
-      "Heavy metal concert mosh pit while completely half-asleep",
-      "Rap battle where Badgeroff drops a 3-word verse and wins",
-      "Boyband choreography completely out of sync",
-      "Busking in the subway with a tiny off-tune ukulele",
-      "Opera high note shattering office coffee mugs",
-      "DJ booth playing lo-fi beats while the club is on fire",
-      "Acoustic campfire guitar guy interrupted by a honey badger",
-      "Singing in the shower like a sold-out stadium tour",
-      "Rockstar smashing an electric guitar because Monday exists",
-      "K-pop photocards obsession hidden under office spreadsheets",
-      "Classical orchestra conductor waving a chopstick"
+      "2 AM karaoke booth belting a dramatic heartbreak ballad into a plastic mic",
+      "Heavy metal festival mosh pit where Badgeroff stands dead-center half-asleep",
+      "Underground rap battle where Badgeroff drops a 3-word verse and steals the crowd",
+      "Boyband stage choreography completely out of sync with four overly serious dancers",
+      "Subway platform busking with a tiny out-of-tune ukulele and a tip jar full of buttons",
+      "Grand opera theater high note accidentally shattering every glass chandelier",
+      "Nightclub DJ booth spinning chill lo-fi beats while the dancefloor is in total chaos",
+      "Acoustic campfire guitar guy interrupted by a honey badger roasting a whole sausage",
+      "Bathroom shower concert belted into a shampoo bottle like a sold-out stadium tour",
+      "Punk rockstar smashing an electric guitar on stage purely because Monday exists",
+      "Secret fan waving glowing lightsticks at a chaotic pop concert in the front row",
+      "Classical symphony orchestra conductor frantically waving a wooden chopstick"
     ],
     "everyday_chaos": [
-      "Grocery store self-checkout machine yelling 'unexpected item in bagging area'",
-      "3 AM fridge raid eating shredded cheese straight from the bag",
-      "Gym day 1 lifting a 1kg dumbbell and calling it a week",
-      "Barber messed up the white hair stripe and Badgeroff says 'looks great'",
-      "Assembling IKEA furniture with 12 leftover screws",
-      "Waiting for a package delivery staring out the window like a war veteran",
-      "Public transit standing room only with eyes closed asleep",
-      "Trying to cancel a gym membership like a boss battle",
-      "Cooking a '5-minute recipe' that sets off the smoke alarm",
-      "Accidentally hitting 'Reply All' on a company email",
-      "Dentist asking life questions with both hands in Badgeroff's mouth",
-      "Walking into a room and immediately forgetting why"
+      "Grocery store self-checkout kiosk flashing red for an unexpected item in the bagging area",
+      "3 AM dimly lit kitchen fridge raid eating shredded cheese straight from the bag",
+      "Gym day 1 dramatically lifting a tiny pink 1kg dumbbell and calling it a week",
+      "Barbershop chair after a terrible crooked haircut while Badgeroff says it looks great",
+      "Living room floor drowning in IKEA flat-pack boards with 12 mysterious leftover screws",
+      "Staring out the living-room blinds waiting for a delivery truck like a seasoned war veteran",
+      "Packed morning commuter subway train standing up completely asleep holding a strap",
+      "Trying to cancel a gym membership across a desk that feels like a final boss battle",
+      "Cooking a '5-minute easy recipe' that turns the tiny apartment kitchen into a smoke cloud",
+      "Staring blankly at a laptop after accidentally hitting Reply All on a chaotic email",
+      "Dentist chair with bright lamp overhead while the dentist asks deep life questions",
+      "Walking into a cluttered room and freezing mid-step after immediately forgetting why"
+    ]
+  },
+  "world_costumes": {
+    "anime_wibu": [
+      "tattered martial-arts gi and crooked white headband",
+      "oversized tattered anime cape and spiky paper-crown",
+      "bulky retro mecha pilot jumpsuit with loose straps",
+      "rumpled Japanese high-school gakuran jacket",
+      "ridiculous tiny magical-girl ribbon bow stuck crookedly on one ear"
+    ],
+    "gangster_fighting": [
+      "oversized loud floral Hawaiian Yakuza shirt with gold chain",
+      "scuffed black leather biker jacket and tiny dark sunglasses",
+      "classic martial-arts kung-fu tunic with crooked black belt",
+      "vintage pinstripe mafia coat way too big for his potato body",
+      "striped cartoon prison uniform with a bent plastic spoon tucked behind ear"
+    ],
+    "cinema_movies": [
+      "crumpled noir trenchcoat and tilted fedora hat",
+      "dusty Wild West poncho and oversized cowboy hat",
+      "black tactical spy stealth turtleneck and crooked night-vision goggles",
+      "torn action-hero tank top with dramatic band-aid on cheek",
+      "shiny tin-foil retro sci-fi space helmet"
+    ],
+    "music_singing": [
+      "spiked punk-rock vest and mismatched fingerless gloves",
+      "oversized sparkly karaoke blazer with crooked bow tie",
+      "chunky oversized DJ headphones slipped sideways over tiny ears",
+      "baggy 90s hip-hop hoodie and backward baseball cap",
+      "dramatic ruffled orchestra conductor tailcoat"
+    ],
+    "everyday_chaos": [
+      "baggy faded sweatpants and an inside-out sleep tee",
+      "oversized fuzzy bathrobe and mismatched house slippers",
+      "sweaty oversized gym tank top and crooked sweatband",
+      "barbershop cape covered in messy fur clippings",
+      "crooked dark-red office necktie over a wrinkled shirt (office/email chaos only)"
+    ]
+  },
+  "world_environments": {
+    "anime_wibu": [
+      "cracked stone shonen tournament arena surrounded by tiny screaming doodle spectators and floating dust debris",
+      "cherry-blossom suburban street with messy power lines, flying toast crumbs, and frantic speed-lines",
+      "cramped retro giant-robot cockpit crammed with blinking crude buttons, sticky notes, and a spilled mug",
+      "rain-drenched neon alley with dramatic wind streaks and a glowing vending machine behind"
+    ],
+    "gangster_fighting": [
+      "steamy late-night Japanese ramen counter with red lanterns, hanging noren curtains, and nervous henchmen",
+      "gritty brick back-alley lit by buzzing neon signs, overturned trash cans, and scattered coffee cups",
+      "chaotic wooden dojo floor littered with broken boards, flying cushions, and shocked martial artists",
+      "dim smoky underground fight-club ring surrounded by rough cheering stick-figure crowd"
+    ],
+    "cinema_movies": [
+      "foggy midnight cobblestone street under one flickering streetlamp with crooked noir shadows",
+      "creaky cobweb-filled haunted hallway with crooked portraits and a panicked cartoon ghost fleeing",
+      "high-tech vault room criss-crossed with glowing red laser beams and a silly pedestal",
+      "dusty sun-baked Wild West saloon street with rolling tumbleweeds and swinging wooden doors"
+    ],
+    "music_singing": [
+      "cramped neon-lit 2 AM karaoke room with disco ball, messy snack table, and tangled mic cords",
+      "chaotic smoky underground concert stage with towering scribbled amplifiers and flying confetti",
+      "tiled subway station platform with screeching train blur, graffiti wall, and a tiny open guitar case",
+      "cluttered steamed-up apartment bathroom with rubber duck, bubbles, and dramatic imaginary spotlight"
+    ],
+    "everyday_chaos": [
+      "harshly lit fluorescent supermarket self-checkout lane with spilled groceries and a blinking red light",
+      "pitch-dark 3 AM kitchen illuminated solely by the cold glow of an open overflowing refrigerator",
+      "chaotic apartment living room floor buried in wooden IKEA boards, tangled instructions, and tiny screws",
+      "packed commuter subway car full of tired swaying doodle passengers and hanging grab-straps"
+    ]
+  },
+  "camera_and_composition": {
+    "shot_types": [
+      "wide storytelling establishing shot showing the full chaotic scene",
+      "dynamic medium action shot capturing mid-motion comedy",
+      "three-quarter medium-wide hero shot",
+      "chaotic close-up foreground reaction with background disaster unfolding",
+      "side-scrolling comic panoramic wide shot",
+      "over-the-shoulder storytelling shot peeking past a bewildered bystander"
+    ],
+    "camera_angles": [
+      "dramatic low angle looking slightly upward",
+      "chaotic 15-degree Dutch-angle tilt for comedic energy",
+      "high overhead bird's-eye angle looking down at the mess",
+      "candid slightly off-kilter eye-level angle",
+      "exaggerated wide fish-eye comedic angle"
+    ],
+    "framings": [
+      "rule-of-thirds placement with foreground props framing the chaos",
+      "off-center subject leaving two-thirds of the frame for visual background gags",
+      "strong diagonal action flow pulling the eye across the frame",
+      "tight foreground reaction in the lower third with towering chaos erupting behind",
+      "layered foreground-midground-background storytelling depth"
+    ]
+  },
+  "lighting_and_atmosphere": {
+    "lighting_styles": [
+      "flat unshaded matte marker fills with crude scribbled ground shadow underneath",
+      "stark high-contrast nocturnal rim glow with flat hand-colored fills",
+      "harsh 2 AM fluorescent overhead light with raw amateur color blocks",
+      "warm chaotic sunset glow rendered in rough flat warm-toned marker fills",
+      "dramatic single-source spotlight (fridge light, streetlamp, or stage beam) cutting through flat dark background"
+    ],
+    "color_palettes": [
+      "raw charcoal black, messy chalk white, warm cream paper, and punchy crimson + mustard accents",
+      "midnight navy, buzzing neon magenta, acid cyan, and stark charcoal black",
+      "muted vintage terracotta, dusty olive, warm ochre, and flat charcoal ink",
+      "chaotic primary-color felt-tip marker pops (red, cobalt blue, taxi yellow) against off-white sketchbook tones",
+      "moody rainy slate-blue, concrete grey, warm streetlamp amber, and stark black ink"
     ]
   },
   "badgeroff_twists": [
-    "handles it while half-asleep with heavy-lidded eyes",
-    "refuses to take off his crooked red office necktie",
-    "takes a 15-minute nap right in the middle of the chaos",
-    "solves it with zero effort and walks away unbothered",
-    "only panics when Mom calls his full name on the phone",
-    "treats an epic life-or-death crisis like a boring Monday email",
-    "ignores the dramatic speech completely to eat snacks",
-    "wins purely by being too stubborn to leave"
+    "handles the entire disaster while half-asleep with completely vacant unbothered dot eyes",
+    "takes a chaotic 15-minute power nap right in the middle of the action",
+    "solves the crisis with zero effort and shuffles away completely unimpressed",
+    "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+    "treats an epic life-or-death catastrophe like a mildly annoying Tuesday errand",
+    "completely ignores the dramatic speech happening next to him to munch on snacks",
+    "wins purely by being too stubbornly lumpy to move an inch",
+    "accidentally makes the chaos twice as funny while trying to do the bare minimum"
   ]
 }
