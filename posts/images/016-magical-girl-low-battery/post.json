@@ -1,0 +1,21 @@
+{
+  "id": "016-magical-girl-low-battery",
+  "title": "Magical Girl Low-Battery Interruption",
+  "media_type": "image",
+  "style": "7. WEBCOMIC_DOODLE",
+  "series": "roulette-ugly-cute-01",
+  "status": "draft",
+  "scheduled_at": "2026-12-14T14:00:00Z",
+  "caption": "mid magical-girl transformation and the mech hits 1% battery. honestly fair.",
+  "alt_text": "Crude hand-drawn marker webcomic illustration of Badgeroff, a lumpy dot-eyed honey badger in a tattered cape and paper crown, tangled mid-spin in magical-girl ribbons inside a cramped giant-robot cockpit as a cracked screen flashes low battery while a bespectacled doodle sidekick points at a clipboard.",
+  "hashtags": [],
+  "platforms": [
+    "threads"
+  ],
+  "images": [
+    "01_magical_girl_cockpit.jpg"
+  ],
+  "art_brief": [
+    "Slot 2 (seed f06570de82fc) — anime_wibu: Magical-girl sparkling transformation interrupted mid-spin by a low-battery beep inside a retro giant-robot cockpit. Style 7. WEBCOMIC_DOODLE (TRUE UGLY-CUTE)."
+  ]
+}

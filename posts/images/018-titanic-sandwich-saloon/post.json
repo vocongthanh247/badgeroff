@@ -1,0 +1,21 @@
+{
+  "id": "018-titanic-sandwich-saloon",
+  "title": "Wild West Titanic Sandwich",
+  "media_type": "image",
+  "style": "7. WEBCOMIC_DOODLE",
+  "series": "roulette-ugly-cute-01",
+  "status": "draft",
+  "scheduled_at": "2026-12-14T14:00:00Z",
+  "caption": "high noon. zero fear. one absurdly tall sandwich.",
+  "alt_text": "Crude hand-drawn marker webcomic illustration in a wide fish-eye angle showing lumpy dot-eyed honey badger Badgeroff in a Wild West poncho and oversized cowboy hat perched on a saloon rail doing the Titanic arms-out pose while balancing a giant overstuffed sandwich as nervous doodle cowboys dive for cover.",
+  "hashtags": [],
+  "platforms": [
+    "x"
+  ],
+  "images": [
+    "01_titanic_sandwich_saloon.jpg"
+  ],
+  "art_brief": [
+    "Slot 4 (seed cd2d8ba3987c) — cinema_movies: Titanic ship-bow arms-out pose balancing a massive overstuffed sandwich in a dusty Wild West saloon street. Style 7. WEBCOMIC_DOODLE (TRUE UGLY-CUTE)."
+  ]
+}

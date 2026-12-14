@@ -13,3 +13,8 @@
 | `003-stolen-lunch-fridge` | `bluesky` | image | East (Calm face vs Wild claws) | Someone ate half his lunch -> calm sleepy face while claws shred the steel fridge door | draft |
 | `004-digging-out-at-5pm` | `x` | image | South (Burrowing escape) | Stuck in a 5:00 PM "quick brainstorm" -> silently digs a tunnel through office drywall | draft |
 | `005-bee-stings-free-snacks` | `facebook` | image | West (Honey obsession) | Face swollen from bee stings, calmly hugging a jar of free breakroom honey | draft |
+| `015-forgot-why-referee` | `instagram` | image (`7. WEBCOMIC_DOODLE`) | Everyday Chaos | Forgot why he walked into self-checkout lane while a doodle referee throws a yellow flag | draft |
+| `016-magical-girl-low-battery` | `threads` | image (`7. WEBCOMIC_DOODLE`) | Anime / Wibu | Magical-girl transformation interrupted mid-spin by low-battery beep inside a giant-robot cockpit | draft |
+| `017-alley-iced-coffee-akuma` | `bluesky` | image (`7. WEBCOMIC_DOODLE`) | Gangster / Fighting | Calmly sipping the last convenience-store iced coffee while a doodle Akuma-style demon erupts behind | draft |
+| `018-titanic-sandwich-saloon` | `x` | image (`7. WEBCOMIC_DOODLE`) | Cinema / Movies | Titanic arms-out pose balancing a giant sandwich on a Wild West saloon rail | draft |
+| `019-orchestra-chopstick-bathroom` | `facebook` | image (`7. WEBCOMIC_DOODLE`) | Music / Singing | Conducting a flooded 2 AM bathroom choir of rubber ducks with a wooden chopstick | draft |
