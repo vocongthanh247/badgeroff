@@ -2,7 +2,7 @@
 
 > **Rules for Cloud AI:**
 > 1. Read this table before brainstorming or creating any new post. Reject any proposed idea that repeats the same core premise, situation, or punchline as an existing row.
-> 2. **Images: 1 Post = 1 Platform strictly** (enforced by `scripts/validate.py`). Rotate continuously across all 5 active channels (`instagram` -> `threads` -> `bluesky` -> `x` -> `facebook`).
+> 2. **Images: 1 Post = 1 Platform strictly** (enforced by `scripts/validate.py`). Rotate continuously across the **4 active CI/CD channels** (`instagram` -> `threads` -> `bluesky` -> `facebook`). Skip `x` by default (X API Pay-Per-Use `402`).
 > 3. **Video Series (e.g. `life-of-badgeroff`):** May use staggered release across video-capable channels (2–3 days apart with distinct captions) to maximize effort without same-day overlap.
 > 4. Always append newly created posts here in the same commit.
 

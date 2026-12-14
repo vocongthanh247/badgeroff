@@ -5,7 +5,8 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
 1. **Context first:** Read `docs/BRAND_BIBLE.md` and `docs/IDEA_LEDGER.md`.
 2. **Never duplicate ideas or cross-post:**
    - Check every existing row in `docs/IDEA_LEDGER.md` and `posts/*/post.json` before proposing a new concept.
-   - **1 post = 1 platform strictly** (enforced by CI in `scripts/validate.py`). Rotate across `instagram` -> `threads` -> `bluesky` -> `x` -> `facebook` so users following multiple channels never see the same post twice.
+   - **1 post = 1 platform strictly** (enforced by CI in `scripts/validate.py`). Rotate across the **4 active CI/CD platforms** (`instagram` -> `threads` -> `bluesky` -> `facebook`) so users following multiple channels never see the same post twice.
+   - **Skip X (Twitter) by default:** Do NOT generate image posts for `x` unless explicitly requested by the user (X API requires Pay-Per-Use credits and returns `402` in CI/CD — save image quota for the 4 active platforms).
    - Use `prompts/fabric/create_idea_compass/system.md` to branch into fresh angles and `prompts/fabric/rate_content/system.md` to filter out weak or repetitive ideas.
 3. **Universe DNA #1 — TRUE UGLY-CUTE + World-Matched Costume Rule (CRITICAL):**
    - **Mandatory Universe Visual DNA (applies to Badgeroff AND EVERY future character — Capybara, Mom, humans, animals, villains):**

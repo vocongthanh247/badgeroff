@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Badgeroff Topic Roulette & Structured Image Prompt Generator.
 
-Spins 5 unique, non-repeating topics (1 per platform: instagram, threads, bluesky, x, facebook)
+Spins 4 unique, non-repeating topics (1 per active CI/CD platform: instagram, threads, bluesky, facebook)
 and outputs a complete, copy-paste-ready JSON with full Gemini/Imagen-grade image prompts.
+(X/Twitter is excluded by default because its API requires Pay-Per-Use credits.)
 
 Usage:
-  python3 scripts/spin_topics.py                         # Spin 5 platforms -> full JSON prompts (default style 7)
+  python3 scripts/spin_topics.py                         # Spin 4 active platforms -> full JSON prompts (default style 7)
   python3 scripts/spin_topics.py --copy                  # Spin & auto-copy JSON to macOS clipboard (pbcopy)
   python3 scripts/spin_topics.py --save                  # Spin & record used hashes in data/topics/used_spins.json
   python3 scripts/spin_topics.py --style 6 --save --copy # Spin using Style 6 (ANIME_90S), save & copy
+  python3 scripts/spin_topics.py --include-x             # Optionally include X (5 platforms)
   python3 scripts/spin_topics.py --out batch.json        # Write JSON directly to a file
   python3 scripts/spin_topics.py --format text           # Human-readable preview instead of JSON
   python3 scripts/spin_topics.py --list-worlds           # Show available worlds & corpora pool counts
@@ -33,7 +35,8 @@ CORPORA_DIR = TOPICS_DIR / "corpora"
 THEMES_FILE = TOPICS_DIR / "themes.json"
 USED_FILE = TOPICS_DIR / "used_spins.json"
 
-PLATFORMS = ["instagram", "threads", "bluesky", "x", "facebook"]
+PLATFORMS = ["instagram", "threads", "bluesky", "facebook"]
+ALL_PLATFORMS = ["instagram", "threads", "bluesky", "x", "facebook"]
 
 
 def extract_strings(obj: Any) -> list[str]:
@@ -260,9 +263,10 @@ def copy_to_clipboard(text: str) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Spin 5 non-repeating Badgeroff platform topics and output full JSON image prompts."
+        description="Spin non-repeating Badgeroff platform topics and output full JSON image prompts."
     )
-    parser.add_argument("--batch", type=int, default=5, help="Number of posts to spin (default: 5, 1 per platform)")
+    parser.add_argument("--batch", type=int, default=None, help="Number of posts to spin (default: 4 active CI/CD platforms, or 5 with --include-x)")
+    parser.add_argument("--include-x", action="store_true", help="Include X (Twitter) even though CI/CD auto-publish is paused on X")
     parser.add_argument("--style", default="7", help="Visual style code 1-14 from STYLE_CATALOG.md (default: 7 = TRUE UGLY-CUTE)")
     parser.add_argument("--world", help="Force a specific world (e.g. anime_wibu, gangster_fighting, cinema_movies)")
     parser.add_argument("--format", choices=["json", "text"], default="json", help="Output format (default: json)")
@@ -323,9 +327,12 @@ def main() -> int:
     raw_spins: list[dict[str, str]] = []
     prompt_posts: list[dict[str, Any]] = []
 
-    for i in range(args.batch):
+    active_platforms = ALL_PLATFORMS if args.include_x else PLATFORMS
+    batch_size = args.batch if args.batch is not None else len(active_platforms)
+
+    for i in range(batch_size):
         chosen_world = args.world or world_cycle[i % len(world_cycle)]
-        platform = PLATFORMS[i % len(PLATFORMS)]
+        platform = active_platforms[i % len(active_platforms)]
         spin = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
         used.add(spin["hash"])
         raw_spins.append({**spin, "platform": platform})
