@@ -22,10 +22,13 @@
 - **Costume & World Rule (Chameleon — Changes Per Topic):**
   - Never recycle stiff standing poses on blank white backgrounds.
   - Transform costumes & props 100% to match the topic world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays) — only wear the crooked dark-red office necktie in office topics.
-- **Personality:**
-  - Fearless, stubborn, unimpressed by almost everything
-  - Weaknesses (for relatability & contrast): **Mom calling his full name**, **flying cockroaches**
-  - Optional sidekick: **Capybara** (ultimate calm contrast — Badgeroff escalates, Capybara stays chill)
+- **Core Universe Cast (4 Main Characters — ALL in TRUE UGLY-CUTE DNA #1):**
+  1. **Badgeroff (Honey Badger — Protagonist):** Lumpy charcoal-black potato-blob with messy off-white dorsal fur, vacant `• _ •` dot eyes. Fearless, stubborn, unbothered; only scared of **Mom calling his full name** and **flying cockroaches**.
+  2. **Giraffe (Hươu cao cổ):** Ridiculously tall wobbly noodle-necked yellow potato-blob with uneven scribbled brown spots and awkward dot eyes. Constantly hits his head on doorframes/ceilings, anxious overthinker, accidental chaos magnet.
+  3. **Crocodile (Cá sấu):** Lumpy dark-green sausage-blob with crooked scribbly zigzag teeth and tiny stubby legs. Acts like an intimidating tough guy / apex boss, always tries to scare Badgeroff and fails miserably.
+  4. **Snake (Rắn):** Crooked wiggly noodle-scribble green snake with tiny derpy dot eyes and a tiny forked tongue. Dramatic, sneaky, petty troublemaker whose venom Badgeroff casually naps off.
+- **Personality & Dynamics:**
+  - Every story and 4-panel comic revolves around **Badgeroff + Giraffe + Crocodile + Snake** bouncing off each other across every genre world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`).
 
 ## 3. Content Philosophy
 - **Character-first, not forced memes:** Focus on strong visual charm (cool-cute or ugly-cute) and relatable daily moods/micro-lines rather than forcing punchlines every post.

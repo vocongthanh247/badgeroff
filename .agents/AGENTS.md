@@ -9,8 +9,13 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
    - **Skip X (Twitter) by default:** Do NOT generate image posts for `x` unless explicitly requested by the user (X API requires Pay-Per-Use credits and returns `402` in CI/CD — save image quota for the 4 active platforms).
    - Use `prompts/fabric/create_idea_compass/system.md` to branch into fresh angles and `prompts/fabric/rate_content/system.md` to filter out weak or repetitive ideas.
 3. **Universe DNA #1 — TRUE UGLY-CUTE + World-Matched Costume Rule (CRITICAL):**
-   - **Mandatory Universe Visual DNA (applies to Badgeroff AND EVERY future character — Capybara, Mom, humans, animals, villains):**
+   - **Mandatory Universe Visual DNA & 4-Character Core Cast (CRITICAL):**
      - **TRUE UGLY-CUTE DOODLE** (master reference: `assets/concepts/concept_05_true_ugly_master.jpg`, style `7. WEBCOMIC_DOODLE` in `docs/STYLE_CATALOG.md`) is the **#1 default visual DNA** unless the user explicitly specifies another style code (`1`–`14`).
+     - **Core Cast (Stories MUST revolve around these 4 characters):**
+       1. **Badgeroff (Honey Badger):** Lumpy charcoal-black potato-blob, messy off-white dorsal fur, vacant `• _ •` dot eyes.
+       2. **Giraffe:** Absurdly tall wobbly noodle-necked yellow blob with scribbled brown spots, constantly bonking head/panicking.
+       3. **Crocodile:** Lumpy dark-green sausage-blob with crooked zigzag teeth and stubby legs, fake-tough boss energy.
+       4. **Snake:** Crooked wiggly green noodle-scribble with derpy dot eyes, sneaky/dramatic instigator.
      - Every character in the universe must be drawn intentionally crude, lumpy, and hilariously ugly-cute: asymmetrical potato-blob proportions, tiny wide-set vacant black dot eyes (`• _ •`) or derpy cross-eyes, stubby noodle/stick limbs, uneven wobbly amateur marker/MS-Paint black outlines, scribbly imperfect flat matte fills, ZERO shading, ZERO gradients, ZERO polished TV-cartoon or 3D CGI anatomy.
    - **Badgeroff Core Identity:** Lumpy potato-blob charcoal-black honey badger, scribbly messy white dorsal fur patch, vacant `• _ •` unbothered face.
    - **World-Matched Costume & Props (MUST change per topic):** Never force the red office necktie or office cubicle onto non-office topics! Transform outfits & settings 100% for each spun world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`, holidays, etc.).

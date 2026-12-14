@@ -2,7 +2,24 @@
   "description": "Badgeroff Topic Roulette & Structured Image Prompt Engine (paired with dariusk/corpora datasets).",
   "universe_dna": {
     "character_core": "Badgeroff, an intentionally crude, lumpy asymmetrical potato-blob charcoal-black honey badger whose head fuses directly into his stubby torso, with a messy scribbly off-white fur patch across his top/back, tiny wide-set vacant black dot eyes (• _ •) or derpy cross-eyes, and stubby noodle/stick limbs",
-    "supporting_cast_rule": "Every other character in the scene (humans, animals, villains, monsters, Capybara, Mom) MUST be drawn in the exact same crude lumpy potato-blob ugly-cute doodle anatomy",
+    "supporting_cast_rule": "All co-stars MUST come from the 4-character core animal cast (Honey Badger, Giraffe, Crocodile, Snake) and be drawn in the exact same crude lumpy potato-blob ugly-cute doodle anatomy",
+    "core_cast": {
+      "giraffe": {
+        "name": "Giraffe",
+        "visual_dna": "an absurdly tall wobbly noodle-necked lumpy yellow potato-blob giraffe with uneven scribbled brown spots, tiny awkward dot eyes, and crooked little ossicones, constantly ducking or bonking his head",
+        "role": "anxious overthinker who accidentally knocks things over and panics dramatically"
+      },
+      "crocodile": {
+        "name": "Crocodile",
+        "visual_dna": "a lumpy dark-green sausage-blob crocodile with a long uneven snout, crooked scribbly zigzag teeth, tiny stubby stick legs, and grumpy dot eyes",
+        "role": "self-proclaimed tough-guy apex boss who tries to intimidate Badgeroff and always fails"
+      },
+      "snake": {
+        "name": "Snake",
+        "visual_dna": "a crooked wiggly olive-green noodle-scribble snake with tiny derpy wide-set dot eyes and a tiny scribbled forked tongue",
+        "role": "sneaky dramatic instigator and petty gossiper whose venom Badgeroff casually naps off"
+      }
+    },
     "hard_rules": [
       "100% text-to-image generated fresh from scratch — NEVER edit, clone, or pass an existing image as input",
       "NO stiff standing/arms-crossed paper-doll pose on a blank white void",
@@ -323,37 +340,37 @@
       "id": "deadpan_escalation",
       "name": "Kishotenketsu — Deadpan Escalation",
       "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Wide establishing shot: introduce the chaotic scene ('{premise}') with the wildcard element '{wildcard_clean}' appearing dramatically while Badgeroff stands off to the side looking lumpy and unbothered.",
-      "panel_2_sho": "Medium action shot: the opposing character or environment escalates into absolute over-the-top panic, screaming, or chaos with wild speed-lines (tiny bubble: 'DOOM!' or 'NOOO!').",
+      "panel_1_ki": "Wide establishing shot: introduce '{premise}' with '{wildcard_clean}' as {costar_name} ({costar_role}) enters dramatically while Badgeroff stands off to the side looking lumpy and unbothered.",
+      "panel_2_sho": "Medium action shot: {costar_name} escalates into absolute over-the-top panic, roaring, or scheming with wild scribbled speed-lines (tiny bubble: 'DOOM!' or 'NOOO!').",
       "panel_3_ten": "Tight comedic close-up on Badgeroff's lumpy potato face with tiny wide-set vacant black dot eyes (• _ •) blinking slowly in total silence (tiny bubble: 'nah.' or silent '...').",
-      "panel_4_ketsu": "Wide punchline shot: Badgeroff casually shuffles away munching a snack or taking a nap while the dramatic opponent freezes in utter disbelief."
+      "panel_4_ketsu": "Wide punchline shot: Badgeroff casually shuffles away munching a snack or taking a nap while {costar_name} freezes in utter disbelief."
     },
     {
       "id": "weakness_flip",
       "name": "Kishotenketsu — Fearless Until Mom / Cockroach",
       "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Heroic low-angle shot: Badgeroff faces down the terrifying '{premise}' involving '{wildcard_clean}' without flinching a single millimeter.",
-      "panel_2_sho": "Dynamic action shot: Badgeroff effortlessly tanks the chaos or ignores the giant threat with vacant dot eyes (• _ •) while onlookers gasp.",
-      "panel_3_ten": "Sudden close-up twist: either Badgeroff's crude doodle phone buzzes with 'MOM' on screen OR a tiny scruffy flying cockroach flutters into frame — Badgeroff's dot eyes widen in pure terror (tiny bubble: 'oh no.').",
-      "panel_4_ketsu": "Chaotic wide exit shot: Badgeroff drops everything and sprints away in a messy scribbled dust cloud while the original threat stares confused."
+      "panel_1_ki": "Heroic low-angle shot: Badgeroff faces down {costar_name} during '{premise}' involving '{wildcard_clean}' without flinching a single millimeter.",
+      "panel_2_sho": "Dynamic action shot: Badgeroff effortlessly ignores {costar_name}'s intimidation with vacant dot eyes (• _ •) while {costar_name} sweats nervously.",
+      "panel_3_ten": "Sudden close-up twist: Badgeroff's crude doodle phone buzzes with 'MOM' on screen (or a tiny scruffy flying cockroach flutters by) — Badgeroff's dot eyes widen in pure terror (tiny bubble: 'oh no.').",
+      "panel_4_ketsu": "Chaotic wide exit shot: Badgeroff drops everything and sprints away in a messy scribbled dust cloud while {costar_name} stares completely confused."
     },
     {
-      "id": "chaos_vs_capybara",
-      "name": "Kishotenketsu — Badgeroff Escalates, Capybara Stays Chill",
-      "dialogue_mode": "silent_or_1_word",
-      "panel_1_ki": "Medium shot: Badgeroff gets stubbornly worked up in the middle of '{premise}' with '{wildcard_clean}' causing a messy scene.",
-      "panel_2_sho": "Dutch-angle chaotic shot: Badgeroff wildly flails his stubby stick arms trying to fight the ridiculous situation while debris flies.",
-      "panel_3_ten": "Calm flat eye-level cut: a lumpy potato-blob ugly-cute Capybara sits right next to the disaster calmly munching a slice of watermelon with a tiny tangerine balanced on its head, eyes half-closed.",
-      "panel_4_ketsu": "Wide punchline shot: Badgeroff immediately collapses face-down on the floor next to the unbothered Capybara, giving up completely (silent '...' or 'fine.')."
+      "id": "gang_chaos_chain",
+      "name": "Kishotenketsu — The 4-Animal Chain Reaction",
+      "dialogue_mode": "ultra_short_1_to_3_words",
+      "panel_1_ki": "Wide shot: Badgeroff, Giraffe, Crocodile, and Snake are all stuck together in '{premise}' with '{wildcard_clean}'.",
+      "panel_2_sho": "Dutch-angle chaotic shot: Crocodile tries to act tough, Snake sneaks behind stirring trouble, and Giraffe panics and bonks his noodle neck on the ceiling.",
+      "panel_3_ten": "Sudden still cut: everything crashes into a hilarious tangled pile while Badgeroff sits untouched right in the middle holding a snack with vacant dot eyes (• _ •).",
+      "panel_4_ketsu": "Wide punchline shot: Giraffe, Crocodile, and Snake lie dizzy in the mess while Badgeroff casually steps over them (tiny bubble: 'bye.')."
     },
     {
       "id": "expectation_vs_reality",
       "name": "Kishotenketsu — Confident Plan vs Instant Disaster",
       "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Medium shot: Badgeroff stands proudly beside '{wildcard_clean}' preparing for '{premise}' with a tiny confident bubble: 'easy.'",
-      "panel_2_sho": "Action shot: Badgeroff clumsily attempts step one with his stubby noodle arms while things visibly wobble and spark.",
-      "panel_3_ten": "Sudden wide disaster shot: everything immediately collapses, explodes into cartoon smoke, or tangles around Badgeroff in hilarious chaos.",
-      "panel_4_ketsu": "Deadpan final shot: Badgeroff sits calmly buried up to his neck in the wreckage with vacant dot eyes (• _ •) and a tiny speech bubble: 'nailed it.'"
+      "panel_1_ki": "Medium shot: Badgeroff and {costar_name} stand beside '{wildcard_clean}' preparing for '{premise}' with Badgeroff's tiny confident bubble: 'easy.'",
+      "panel_2_sho": "Action shot: Badgeroff clumsily attempts step one while {costar_name} tries to help and makes everything wobble wildly.",
+      "panel_3_ten": "Sudden wide disaster shot: everything immediately collapses, explodes into cartoon smoke, or tangles around Badgeroff and {costar_name} in hilarious chaos.",
+      "panel_4_ketsu": "Deadpan final shot: Badgeroff sits calmly buried up to his neck next to a dazed {costar_name} with vacant dot eyes (• _ •) and a tiny speech bubble: 'nailed it.'"
     }
   ]
 }

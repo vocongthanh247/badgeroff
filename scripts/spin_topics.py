@@ -161,6 +161,7 @@ def build_comic_4panel_entry(
     themes: dict[str, Any],
     style_id: str,
     archetype: dict[str, str],
+    costar_key: str,
     lighting_style: str,
     color_palette: str,
 ) -> dict[str, Any]:
@@ -168,12 +169,34 @@ def build_comic_4panel_entry(
     plat_spec = themes["platform_specs"][platform]
     style = themes["styles"][style_id]
     world = spin["world"]
+    core_cast = dna["core_cast"]
+    costar = core_cast[costar_key]
 
     costume = pick_costume(world, spin["premise"], themes["world_costumes"])
     environment = random.choice(themes["world_environments"][world])
 
     locked_character = f"{dna['character_core']}, wearing {costume}"
-    fmt = {"premise": spin["premise"], "wildcard_clean": spin["wildcard_clean"]}
+    if archetype["id"] == "gang_chaos_chain":
+        cast_names = ["Badgeroff (Honey Badger)", "Giraffe", "Crocodile", "Snake"]
+        costar_visual_block = (
+            f"Co-stars (IDENTICAL crude ugly-cute doodle anatomy in all 4 panels): "
+            f"Giraffe ({core_cast['giraffe']['visual_dna']}); "
+            f"Crocodile ({core_cast['crocodile']['visual_dna']}); "
+            f"Snake ({core_cast['snake']['visual_dna']})."
+        )
+    else:
+        cast_names = ["Badgeroff (Honey Badger)", costar["name"]]
+        costar_visual_block = (
+            f"Co-star (IDENTICAL crude ugly-cute doodle anatomy in all 4 panels): "
+            f"{costar['name']} ({costar['visual_dna']})."
+        )
+
+    fmt = {
+        "premise": spin["premise"],
+        "wildcard_clean": spin["wildcard_clean"],
+        "costar_name": costar["name"],
+        "costar_role": costar["role"],
+    }
     p1 = archetype["panel_1_ki"].format(**fmt)
     p2 = archetype["panel_2_sho"].format(**fmt)
     p3 = archetype["panel_3_ten"].format(**fmt)
@@ -197,7 +220,7 @@ def build_comic_4panel_entry(
         f"read left to right, top to bottom. "
         f"Art Style: {style['medium']} ({style['style_keywords']}). "
         f"Locked Main Character (IDENTICAL appearance in all 4 panels): {locked_character}. "
-        f"Supporting Cast Rule: {dna['supporting_cast_rule']}. "
+        f"{costar_visual_block} "
         f"Shared World Setting: {environment}. "
         f"- Panel 1 (Top-Left — Setup): {p1} "
         f"- Panel 2 (Top-Right — Escalation): {p2} "
@@ -213,6 +236,7 @@ def build_comic_4panel_entry(
         "platform": platform,
         "format_type": "comic_4panel",
         "split_2x2_carousel": split_carousel,
+        "cast": cast_names,
         "seed_hash": spin["hash"],
         "world": world,
         "idea": {
@@ -225,6 +249,7 @@ def build_comic_4panel_entry(
             "layout": "2x2 symmetrical grid (Top-Left -> Top-Right -> Bottom-Left -> Bottom-Right)",
             "delivery": "Auto-sliced into 4-slide Instagram Carousel by prepare_media.py" if split_carousel else "Published as 1 single 2x2 comic grid image",
             "locked_character": locked_character,
+            "co_stars": costar_visual_block,
             "panel_1_ki": p1,
             "panel_2_sho": p2,
             "panel_3_ten": p3,
@@ -245,6 +270,7 @@ def build_post_prompt_entry(
     spin: dict[str, str],
     themes: dict[str, Any],
     style_id: str,
+    costar_key: str,
     shot_type: str,
     camera_angle: str,
     framing: str,
@@ -255,12 +281,14 @@ def build_post_prompt_entry(
     plat_spec = themes["platform_specs"][platform]
     style = themes["styles"][style_id]
     world = spin["world"]
+    costar = dna["core_cast"][costar_key]
 
     costume = pick_costume(world, spin["premise"], themes["world_costumes"])
     environment = random.choice(themes["world_environments"][world])
 
     action_and_pose = (
-        f"In the middle of '{spin['premise']}', Badgeroff {spin['twist']}. "
+        f"In the middle of '{spin['premise']}', Badgeroff {spin['twist']}, while co-star {costar['name']} "
+        f"({costar['role']}) reacts dramatically right beside him. "
         f"Naturally incorporate the absurd wildcard detail '{spin['wildcard_clean']}' into the physical comedy of the scene."
     )
     expression = (
@@ -279,6 +307,7 @@ def build_post_prompt_entry(
         },
         "subject": {
             "core_subject": dna["character_core"],
+            "co_star": f"{costar['name']}: {costar['visual_dna']}",
             "supporting_cast_rule": dna["supporting_cast_rule"],
             "costume_and_props": f"Wearing {costume}; wildcard prop/element: {spin['wildcard_clean']}.",
             "action_and_pose": action_and_pose,
@@ -288,7 +317,7 @@ def build_post_prompt_entry(
             "location": environment,
             "storytelling_details": (
                 f"Full messy storytelling background matching the '{world}' world with crude background gags, "
-                f"clutter, and supporting doodle characters reacting dramatically."
+                f"clutter, and supporting animal doodle characters reacting dramatically."
             ),
         },
         "camera_and_composition": {
@@ -310,8 +339,9 @@ def build_post_prompt_entry(
         f"{style['medium']} ({style['style_keywords']}), formatted in {plat_spec['aspect_ratio']} aspect ratio. "
         f"Camera & Composition: {shot_type}, captured from {angle_article} {camera_angle}, using {framing}. "
         f"Subject: {dna['character_core']}, wearing {costume}. "
+        f"Co-Star: {costar['name']} ({costar['visual_dna']}). "
         f"Action & Story: {action_and_pose} {expression} "
-        f"Environment: Set inside a {environment}, packed with crudely drawn storytelling props and background doodle characters "
+        f"Environment: Set inside a {environment}, packed with crudely drawn storytelling props and background animal doodle characters "
         f"({dna['supporting_cast_rule']}). "
         f"Lighting & Color: {lighting_style}, colored in {color_palette}. "
         f"Strict Avoid: {', '.join(negative_constraints)}."
@@ -322,6 +352,7 @@ def build_post_prompt_entry(
         "platform": platform,
         "format_type": "single_panel",
         "split_2x2_carousel": False,
+        "cast": ["Badgeroff (Honey Badger)", costar["name"]],
         "seed_hash": spin["hash"],
         "world": world,
         "idea": {
@@ -414,8 +445,9 @@ def main() -> int:
     lighting_cycle = list(themes["lighting_and_atmosphere"]["lighting_styles"])
     palette_cycle = list(themes["lighting_and_atmosphere"]["color_palettes"])
     archetype_cycle = list(themes["comic_archetypes"])
+    costar_cycle = list(themes["universe_dna"]["core_cast"].keys())
 
-    for pool in (world_cycle, shot_cycle, angle_cycle, framing_cycle, lighting_cycle, palette_cycle, archetype_cycle):
+    for pool in (world_cycle, shot_cycle, angle_cycle, framing_cycle, lighting_cycle, palette_cycle, archetype_cycle, costar_cycle):
         random.shuffle(pool)
 
     raw_spins: list[dict[str, str]] = []
@@ -428,9 +460,10 @@ def main() -> int:
     for i in range(batch_size):
         chosen_world = args.world or world_cycle[i % len(world_cycle)]
         platform = active_platforms[i % len(active_platforms)]
+        costar_key = costar_cycle[i % len(costar_cycle)]
         spin = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
         used.add(spin["hash"])
-        raw_spins.append({**spin, "platform": platform})
+        raw_spins.append({**spin, "platform": platform, "costar": costar_key})
 
         use_comic = (args.mode == "comic4") or (args.mode == "mix" and platform in {"instagram", "facebook"})
         if use_comic:
@@ -441,6 +474,7 @@ def main() -> int:
                 themes=themes,
                 style_id=style_id,
                 archetype=archetype_cycle[comic_idx % len(archetype_cycle)],
+                costar_key=costar_key,
                 lighting_style=lighting_cycle[i % len(lighting_cycle)],
                 color_palette=palette_cycle[i % len(palette_cycle)],
             )
@@ -452,6 +486,7 @@ def main() -> int:
                 spin=spin,
                 themes=themes,
                 style_id=style_id,
+                costar_key=costar_key,
                 shot_type=shot_cycle[i % len(shot_cycle)],
                 camera_angle=angle_cycle[i % len(angle_cycle)],
                 framing=framing_cycle[i % len(framing_cycle)],
