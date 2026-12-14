@@ -1,0 +1,25 @@
+{
+  "id": "002-doctor-doom-five-bucks",
+  "title": "I Am Doom (Until the $5 Receipt) — 2D Animated Short",
+  "media_type": "video",
+  "style": "7. WEBCOMIC_DOODLE",
+  "series": "shorts-puppet-01",
+  "status": "draft",
+  "scheduled_at": "2026-12-15T14:00:00Z",
+  "caption": "Acting like the main villain until someone brings out the $5 pizza receipt.",
+  "alt_text": "15-second vertical 2D ugly-cute animated cartoon short where Crocodile bursts out of a green magic portal as Doctor Doom, Giraffe jumps and bonks the ceiling lamp, Badgeroff blinks twice in dead silence and holds up a $5 receipt, and Crocodile sheepishly digs for coins.",
+  "hashtags": [
+    "badgeroff",
+    "2danimation",
+    "webcomic"
+  ],
+  "platforms": [
+    "instagram",
+    "facebook",
+    "threads"
+  ],
+  "video": "final.mp4",
+  "art_brief": [
+    "100% code-rendered 2D ugly-cute puppet cartoon short (scripts/render_puppet_short.py): 1080x1920 30fps, multi-voice edge-tts acting, real PCM waveform lip-sync + squash-stretch, 7.5Hz hand-drawn line boil, swinging lamp physics, and sitcom SFX."
+  ]
+}

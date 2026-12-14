@@ -34,3 +34,4 @@
 | `033-canceled-plans-joy` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Relatable Truth | 2026-12-15: Miserable in coats -> "canceled :(" text -> deadpan "so sad." -> dives into pizza blanket fort ("FREEDOM!") | draft |
 | `034-two-buttons-monday` | `threads` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Live Trend (Two Buttons) | 2026-12-15: Giraffe sweats over SAVE MONEY vs ICED COFFEE -> Badgeroff slams ICED COFFEE -> empty wallet moth | draft |
 | `035-quiet-rain-pixar-warm` | `bluesky` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Pixar Warm Spine | 2026-12-15: Grumpy Crocodile brings giant yellow duck umbrella for soaked Giraffe & Badgeroff (art pending 429) | draft |
+| `002-doctor-doom-five-bucks` | `instagram, facebook, threads` | 15s 2D animated short (`7. WEBCOMIC_DOODLE`) | 2D Puppet Rig + Lip-Sync | Code-animated 15.7s short: Crocodile Doctor Doom portal -> Giraffe BONK lamp -> Badgeroff cricket double-blink & $5 receipt | draft |
