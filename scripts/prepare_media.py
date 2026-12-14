@@ -82,6 +82,39 @@ def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int], watermark:
         fitted.save(dst, format="JPEG", quality=92, optimize=True)
 
 
+def split_2x2_carousel(src: Path, out_dir: Path, target_size: tuple[int, int], watermark: bool = True) -> list[Path]:
+    """Slice a symmetrical 2x2 comic grid into 4 ordered carousel slides (Top-Left -> Top-Right -> Bottom-Left -> Bottom-Right)."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError as exc:
+        raise RuntimeError("Pillow is required. Run: pip install -r requirements.txt") from exc
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    built: list[Path] = []
+    with Image.open(src) as img:
+        img = img.convert("RGB")
+        w, h = img.size
+        hw, hh = w // 2, h // 2
+        # Trim 1.5% along outer/inner edges to avoid ragged half-gutters
+        mx, my = int(w * 0.015), int(h * 0.015)
+        boxes = [
+            (mx, my, hw - mx, hh - my),          # Panel 1: Top-Left (Ki)
+            (hw + mx, my, w - mx, hh - my),      # Panel 2: Top-Right (Sho)
+            (mx, hh + my, hw - mx, h - my),      # Panel 3: Bottom-Left (Ten)
+            (hw + mx, hh + my, w - mx, h - my),  # Panel 4: Bottom-Right (Ketsu)
+        ]
+        for idx, box in enumerate(boxes, 1):
+            panel = img.crop(box)
+            bg_color = panel.getpixel((0, 0))
+            fitted = ImageOps.pad(panel, target_size, color=bg_color, method=Image.Resampling.LANCZOS)
+            if watermark:
+                fitted = apply_signature(fitted)
+            dst = out_dir / f"{idx:02d}_panel{idx}.jpg"
+            fitted.save(dst, format="JPEG", quality=92, optimize=True)
+            built.append(dst)
+    return built
+
+
 def process_post(post_dir: Path, watermark: bool = True) -> int:
     post_file = post_dir / "post.json"
     data = json.loads(post_file.read_text(encoding="utf-8"))
@@ -98,6 +131,13 @@ def process_post(post_dir: Path, watermark: bool = True) -> int:
     for platform in data.get("platforms", []):
         spec = PLATFORM_SPECS.get(platform)
         if not spec:
+            continue
+        if data.get("split_2x2_carousel") and platform == "instagram" and len(images) == 1:
+            src = post_dir / "images" / images[0]
+            slides = split_2x2_carousel(src, post_dir / "ready" / platform, spec, watermark=watermark)
+            for dst in slides:
+                print(f"BUILT (CAROUSEL SLIDE): {dst.relative_to(ROOT)} ({spec[0]}x{spec[1]}, watermark={watermark})")
+                count += 1
             continue
         for img_name in images:
             src = post_dir / "images" / img_name

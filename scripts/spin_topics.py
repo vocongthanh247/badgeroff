@@ -154,6 +154,91 @@ def pick_costume(world: str, premise: str, world_costumes: dict[str, list[str]])
     return random.choice(filtered or options)
 
 
+def build_comic_4panel_entry(
+    slot: int,
+    platform: str,
+    spin: dict[str, str],
+    themes: dict[str, Any],
+    style_id: str,
+    archetype: dict[str, str],
+    lighting_style: str,
+    color_palette: str,
+) -> dict[str, Any]:
+    dna = themes["universe_dna"]
+    plat_spec = themes["platform_specs"][platform]
+    style = themes["styles"][style_id]
+    world = spin["world"]
+
+    costume = pick_costume(world, spin["premise"], themes["world_costumes"])
+    environment = random.choice(themes["world_environments"][world])
+
+    locked_character = f"{dna['character_core']}, wearing {costume}"
+    fmt = {"premise": spin["premise"], "wildcard_clean": spin["wildcard_clean"]}
+    p1 = archetype["panel_1_ki"].format(**fmt)
+    p2 = archetype["panel_2_sho"].format(**fmt)
+    p3 = archetype["panel_3_ten"].format(**fmt)
+    p4 = archetype["panel_4_ketsu"].format(**fmt)
+
+    # For 4-panel comics, allow short 1-3 word hand-lettered speech bubbles (remove the blanket "no speech bubbles" ban)
+    comic_negatives = [
+        c for c in dict.fromkeys(style["negative_constraints"] + dna["hard_rules"])
+        if "speech bubbles" not in c.lower()
+    ] + [
+        "NO paragraphs or sentences longer than 3 words in speech bubbles",
+        "NO scrambled panel order, missing gutters, or uneven panels",
+        "NO watermarks, signatures, or brand logos inside the artwork",
+    ]
+
+    split_carousel = platform == "instagram"
+
+    final_prompt = (
+        f"A four-panel comic strip arranged in a strict symmetrical 2x2 grid layout (1:1 square), "
+        f"with thick wobbly black hand-drawn panel borders and wide clean white gutters cleanly separating all four equal quadrants, "
+        f"read left to right, top to bottom. "
+        f"Art Style: {style['medium']} ({style['style_keywords']}). "
+        f"Locked Main Character (IDENTICAL appearance in all 4 panels): {locked_character}. "
+        f"Supporting Cast Rule: {dna['supporting_cast_rule']}. "
+        f"Shared World Setting: {environment}. "
+        f"- Panel 1 (Top-Left — Setup): {p1} "
+        f"- Panel 2 (Top-Right — Escalation): {p2} "
+        f"- Panel 3 (Bottom-Left — Twist): {p3} "
+        f"- Panel 4 (Bottom-Right — Punchline): {p4} "
+        f"Lighting & Color (consistent across all 4 panels): {lighting_style}, colored in {color_palette}. "
+        f"Speech Bubbles: simple crude white hand-drawn bubbles with thick black outlines and maximum 1-3 crisp legible English words (or silent '...' / '!' / '?'). "
+        f"Strict Avoid: {', '.join(comic_negatives)}."
+    )
+
+    return {
+        "slot": slot,
+        "platform": platform,
+        "format_type": "comic_4panel",
+        "split_2x2_carousel": split_carousel,
+        "seed_hash": spin["hash"],
+        "world": world,
+        "idea": {
+            "premise": spin["premise"],
+            "wildcard": spin["wildcard"],
+            "mood": spin["mood"],
+            "archetype": archetype["name"],
+        },
+        "comic_script": {
+            "layout": "2x2 symmetrical grid (Top-Left -> Top-Right -> Bottom-Left -> Bottom-Right)",
+            "delivery": "Auto-sliced into 4-slide Instagram Carousel by prepare_media.py" if split_carousel else "Published as 1 single 2x2 comic grid image",
+            "locked_character": locked_character,
+            "panel_1_ki": p1,
+            "panel_2_sho": p2,
+            "panel_3_ten": p3,
+            "panel_4_ketsu": p4,
+        },
+        "final_prompt": final_prompt,
+        "caption_direction": {
+            "language": "English (100%)",
+            "platform_tone": plat_spec["caption_tone"],
+            "alt_text_required": True,
+        },
+    }
+
+
 def build_post_prompt_entry(
     slot: int,
     platform: str,
@@ -235,6 +320,8 @@ def build_post_prompt_entry(
     return {
         "slot": slot,
         "platform": platform,
+        "format_type": "single_panel",
+        "split_2x2_carousel": False,
         "seed_hash": spin["hash"],
         "world": world,
         "idea": {
@@ -266,6 +353,12 @@ def main() -> int:
         description="Spin non-repeating Badgeroff platform topics and output full JSON image prompts."
     )
     parser.add_argument("--batch", type=int, default=None, help="Number of posts to spin (default: 4 active CI/CD platforms, or 5 with --include-x)")
+    parser.add_argument(
+        "--mode",
+        choices=["mix", "comic4", "single"],
+        default="mix",
+        help="Content format mode: mix (IG & FB = 4-panel comic, Threads & Bluesky = single panel), comic4 (all 4-panel comics), single (all single-panel). Default: mix",
+    )
     parser.add_argument("--include-x", action="store_true", help="Include X (Twitter) even though CI/CD auto-publish is paused on X")
     parser.add_argument("--style", default="7", help="Visual style code 1-14 from STYLE_CATALOG.md (default: 7 = TRUE UGLY-CUTE)")
     parser.add_argument("--world", help="Force a specific world (e.g. anime_wibu, gangster_fighting, cinema_movies)")
@@ -320,8 +413,9 @@ def main() -> int:
     framing_cycle = list(themes["camera_and_composition"]["framings"])
     lighting_cycle = list(themes["lighting_and_atmosphere"]["lighting_styles"])
     palette_cycle = list(themes["lighting_and_atmosphere"]["color_palettes"])
+    archetype_cycle = list(themes["comic_archetypes"])
 
-    for pool in (world_cycle, shot_cycle, angle_cycle, framing_cycle, lighting_cycle, palette_cycle):
+    for pool in (world_cycle, shot_cycle, angle_cycle, framing_cycle, lighting_cycle, palette_cycle, archetype_cycle):
         random.shuffle(pool)
 
     raw_spins: list[dict[str, str]] = []
@@ -329,6 +423,7 @@ def main() -> int:
 
     active_platforms = ALL_PLATFORMS if args.include_x else PLATFORMS
     batch_size = args.batch if args.batch is not None else len(active_platforms)
+    comic_idx = 0
 
     for i in range(batch_size):
         chosen_world = args.world or world_cycle[i % len(world_cycle)]
@@ -337,18 +432,32 @@ def main() -> int:
         used.add(spin["hash"])
         raw_spins.append({**spin, "platform": platform})
 
-        entry = build_post_prompt_entry(
-            slot=i + 1,
-            platform=platform,
-            spin=spin,
-            themes=themes,
-            style_id=style_id,
-            shot_type=shot_cycle[i % len(shot_cycle)],
-            camera_angle=angle_cycle[i % len(angle_cycle)],
-            framing=framing_cycle[i % len(framing_cycle)],
-            lighting_style=lighting_cycle[i % len(lighting_cycle)],
-            color_palette=palette_cycle[i % len(palette_cycle)],
-        )
+        use_comic = (args.mode == "comic4") or (args.mode == "mix" and platform in {"instagram", "facebook"})
+        if use_comic:
+            entry = build_comic_4panel_entry(
+                slot=i + 1,
+                platform=platform,
+                spin=spin,
+                themes=themes,
+                style_id=style_id,
+                archetype=archetype_cycle[comic_idx % len(archetype_cycle)],
+                lighting_style=lighting_cycle[i % len(lighting_cycle)],
+                color_palette=palette_cycle[i % len(palette_cycle)],
+            )
+            comic_idx += 1
+        else:
+            entry = build_post_prompt_entry(
+                slot=i + 1,
+                platform=platform,
+                spin=spin,
+                themes=themes,
+                style_id=style_id,
+                shot_type=shot_cycle[i % len(shot_cycle)],
+                camera_angle=angle_cycle[i % len(angle_cycle)],
+                framing=framing_cycle[i % len(framing_cycle)],
+                lighting_style=lighting_cycle[i % len(lighting_cycle)],
+                color_palette=palette_cycle[i % len(palette_cycle)],
+            )
         prompt_posts.append(entry)
 
     ts = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
@@ -356,13 +465,14 @@ def main() -> int:
         "batch_meta": {
             "brand": "Badgeroff (@badgeroff)",
             "generated_at_utc": ts,
+            "mode": args.mode,
             "style_code": styles[style_id]["code"],
             "total_posts": len(prompt_posts),
             "ai_execution_instructions": [
                 "Generate each post strictly ONE AT A TIME sequentially (NEVER parallel).",
                 "100% Text-to-Image fresh from scratch using each post's 'final_prompt' — NEVER pass any existing image as input/reference.",
                 "Stop immediately on 429 RESOURCE_EXHAUSTED (do not retry).",
-                "Save each artwork into posts/images/NNN-slug/, run scripts/prepare_media.py for corner watermark + platform sizing, and update docs/IDEA_LEDGER.md."
+                "Save each artwork into posts/images/NNN-slug/images/, set 'split_2x2_carousel': true in post.json when marked true, run scripts/prepare_media.py (auto-slices IG 2x2 comics into 4-slide carousels + adds @badgeroff watermark), and update docs/IDEA_LEDGER.md."
             ],
         },
         "posts": prompt_posts,
@@ -371,10 +481,11 @@ def main() -> int:
     if args.format == "json":
         output_text = json.dumps(batch_payload, indent=2, ensure_ascii=False)
     else:
-        lines = [f"🎰 BADGEROFF TOPIC ROULETTE — {len(prompt_posts)} FRESH PROMPTS ({styles[style_id]['code']})\n"]
+        lines = [f"🎰 BADGEROFF TOPIC ROULETTE — {len(prompt_posts)} FRESH PROMPTS (mode={args.mode}, {styles[style_id]['code']})\n"]
         for p in prompt_posts:
-            lines.append(f"{p['slot']}. [{p['platform'].upper()}] World: {p['world']} (seed: {p['seed_hash']})")
-            lines.append(f"   • Ratio  : {p['image_prompt_schema']['image_metadata']['aspect_ratio']}")
+            ratio = "1:1 (2x2 comic)" if p["format_type"] == "comic_4panel" else p["image_prompt_schema"]["image_metadata"]["aspect_ratio"]
+            lines.append(f"{p['slot']}. [{p['platform'].upper()} | {p['format_type']}] World: {p['world']} (seed: {p['seed_hash']})")
+            lines.append(f"   • Ratio  : {ratio}")
             lines.append(f"   • Idea   : {p['idea']['premise']} | Wildcard: {p['idea']['wildcard']}")
             lines.append(f"   • Prompt : {p['final_prompt']}\n")
         output_text = "\n".join(lines)

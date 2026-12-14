@@ -317,5 +317,43 @@
     "completely ignores the dramatic speech happening next to him to munch on snacks",
     "wins purely by being too stubbornly lumpy to move an inch",
     "accidentally makes the chaos twice as funny while trying to do the bare minimum"
+  ],
+  "comic_archetypes": [
+    {
+      "id": "deadpan_escalation",
+      "name": "Kishotenketsu — Deadpan Escalation",
+      "dialogue_mode": "ultra_short_1_to_3_words",
+      "panel_1_ki": "Wide establishing shot: introduce the chaotic scene ('{premise}') with the wildcard element '{wildcard_clean}' appearing dramatically while Badgeroff stands off to the side looking lumpy and unbothered.",
+      "panel_2_sho": "Medium action shot: the opposing character or environment escalates into absolute over-the-top panic, screaming, or chaos with wild speed-lines (tiny bubble: 'DOOM!' or 'NOOO!').",
+      "panel_3_ten": "Tight comedic close-up on Badgeroff's lumpy potato face with tiny wide-set vacant black dot eyes (• _ •) blinking slowly in total silence (tiny bubble: 'nah.' or silent '...').",
+      "panel_4_ketsu": "Wide punchline shot: Badgeroff casually shuffles away munching a snack or taking a nap while the dramatic opponent freezes in utter disbelief."
+    },
+    {
+      "id": "weakness_flip",
+      "name": "Kishotenketsu — Fearless Until Mom / Cockroach",
+      "dialogue_mode": "ultra_short_1_to_3_words",
+      "panel_1_ki": "Heroic low-angle shot: Badgeroff faces down the terrifying '{premise}' involving '{wildcard_clean}' without flinching a single millimeter.",
+      "panel_2_sho": "Dynamic action shot: Badgeroff effortlessly tanks the chaos or ignores the giant threat with vacant dot eyes (• _ •) while onlookers gasp.",
+      "panel_3_ten": "Sudden close-up twist: either Badgeroff's crude doodle phone buzzes with 'MOM' on screen OR a tiny scruffy flying cockroach flutters into frame — Badgeroff's dot eyes widen in pure terror (tiny bubble: 'oh no.').",
+      "panel_4_ketsu": "Chaotic wide exit shot: Badgeroff drops everything and sprints away in a messy scribbled dust cloud while the original threat stares confused."
+    },
+    {
+      "id": "chaos_vs_capybara",
+      "name": "Kishotenketsu — Badgeroff Escalates, Capybara Stays Chill",
+      "dialogue_mode": "silent_or_1_word",
+      "panel_1_ki": "Medium shot: Badgeroff gets stubbornly worked up in the middle of '{premise}' with '{wildcard_clean}' causing a messy scene.",
+      "panel_2_sho": "Dutch-angle chaotic shot: Badgeroff wildly flails his stubby stick arms trying to fight the ridiculous situation while debris flies.",
+      "panel_3_ten": "Calm flat eye-level cut: a lumpy potato-blob ugly-cute Capybara sits right next to the disaster calmly munching a slice of watermelon with a tiny tangerine balanced on its head, eyes half-closed.",
+      "panel_4_ketsu": "Wide punchline shot: Badgeroff immediately collapses face-down on the floor next to the unbothered Capybara, giving up completely (silent '...' or 'fine.')."
+    },
+    {
+      "id": "expectation_vs_reality",
+      "name": "Kishotenketsu — Confident Plan vs Instant Disaster",
+      "dialogue_mode": "ultra_short_1_to_3_words",
+      "panel_1_ki": "Medium shot: Badgeroff stands proudly beside '{wildcard_clean}' preparing for '{premise}' with a tiny confident bubble: 'easy.'",
+      "panel_2_sho": "Action shot: Badgeroff clumsily attempts step one with his stubby noodle arms while things visibly wobble and spark.",
+      "panel_3_ten": "Sudden wide disaster shot: everything immediately collapses, explodes into cartoon smoke, or tangles around Badgeroff in hilarious chaos.",
+      "panel_4_ketsu": "Deadpan final shot: Badgeroff sits calmly buried up to his neck in the wreckage with vacant dot eyes (• _ •) and a tiny speech bubble: 'nailed it.'"
+    }
   ]
 }

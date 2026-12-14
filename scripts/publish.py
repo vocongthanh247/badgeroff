@@ -63,8 +63,16 @@ def build_public_url(rel_path: str) -> str:
     return f"{base}/{rel_path.lstrip('/')}"
 
 
+def resolve_platform_image_relpaths(post_dir: Path, data: dict[str, Any], platform: str) -> list[str]:
+    if data.get("split_2x2_carousel") and platform == "instagram":
+        sliced = sorted((post_dir / "ready" / platform).glob("*_panel*.jpg"))
+        if sliced:
+            return [p.relative_to(ROOT).as_posix() for p in sliced]
+    return [resolve_image_relpath(post_dir, platform, img) for img in data.get("images", [])]
+
+
 def local_image_paths(post_dir: Path, data: dict[str, Any], platform: str) -> list[Path]:
-    return [ROOT / resolve_image_relpath(post_dir, platform, img) for img in data.get("images", [])]
+    return [ROOT / rel for rel in resolve_platform_image_relpaths(post_dir, data, platform)]
 
 
 def wait_for_container(base_url: str, container_id: str, token: str, timeout_s: int = 60) -> None:
@@ -146,9 +154,9 @@ def publish_instagram(post_dir: Path, data: dict[str, Any], caption: str, dry_ru
         if media_type == "video":
             print(f"  [DRY-RUN][instagram] Publish REELS video ({data.get('video')}) to {ig_user_id or '<META_IG_USER_ID>'}")
         else:
-            images = data.get("images", [])
-            mode = "carousel" if len(images) > 1 else "single-image"
-            print(f"  [DRY-RUN][instagram] Publish {mode} ({len(images)} img) to {ig_user_id or '<META_IG_USER_ID>'}")
+            rels = resolve_platform_image_relpaths(post_dir, data, "instagram")
+            mode = "carousel" if len(rels) > 1 else "single-image"
+            print(f"  [DRY-RUN][instagram] Publish {mode} ({len(rels)} img) to {ig_user_id or '<META_IG_USER_ID>'}")
         return "dry-run"
 
     if not ig_user_id or not token:
@@ -171,9 +179,9 @@ def publish_instagram(post_dir: Path, data: dict[str, Any], caption: str, dry_ru
         creation_id = media_resp.json()["id"]
         wait_for_container(graph_root, creation_id, token, timeout_s=90)
     else:
-        images = data["images"]
-        if len(images) == 1:
-            img_url = build_public_url(resolve_image_relpath(post_dir, "instagram", images[0]))
+        rels = resolve_platform_image_relpaths(post_dir, data, "instagram")
+        if len(rels) == 1:
+            img_url = build_public_url(rels[0])
             payload = {"image_url": img_url, "caption": caption, "access_token": token}
             if alt_text:
                 payload["alt_text"] = alt_text
@@ -183,8 +191,8 @@ def publish_instagram(post_dir: Path, data: dict[str, Any], caption: str, dry_ru
             wait_for_container(graph_root, creation_id, token, timeout_s=60)
         else:
             child_ids = []
-            for img in images:
-                img_url = build_public_url(resolve_image_relpath(post_dir, "instagram", img))
+            for rel in rels:
+                img_url = build_public_url(rel)
                 child_payload = {"image_url": img_url, "is_carousel_item": "true", "access_token": token}
                 if alt_text:
                     child_payload["alt_text"] = alt_text
