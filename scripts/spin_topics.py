@@ -351,6 +351,8 @@ def build_post_prompt_entry(
         f"Strict Avoid: {', '.join(negative_constraints)}."
     )
 
+    relatable_hook = random.choice(themes.get("relatable_caption_angles", ["My last two brain cells on Monday morning."]))
+
     return {
         "slot": slot,
         "platform": platform,
@@ -369,8 +371,10 @@ def build_post_prompt_entry(
         "final_prompt": final_prompt,
         "caption_direction": {
             "language": "English (100%)",
+            "formula": "Deadpan Absurd Image (Vô tri) × Hyper-Relatable Real-Life Caption (Rất đời)",
+            "relatable_hook_seed": relatable_hook,
             "platform_tone": plat_spec["caption_tone"],
-            "rule": "NEVER spoil Panel 4! Write a 3-7 word English emotional hook or dry ironic anchor (e.g. 'Day 1 of the fitness journey. ->', 'He tried his best.', 'Quietly thriving.').",
+            "rule": "NEVER narrate the picture literally! Pair the absurd deadpan image with a painfully relatable everyday-life English caption (adapt the 'relatable_hook_seed' or write a sharper one).",
             "alt_text_required": True,
         },
     }
@@ -391,9 +395,9 @@ def main() -> int:
     parser.add_argument("--batch", type=int, default=None, help="Number of posts to spin (default: 4 active CI/CD platforms, or 5 with --include-x)")
     parser.add_argument(
         "--mode",
-        choices=["mix", "comic4", "single"],
-        default="mix",
-        help="Content format mode: mix (IG & FB = 4-panel comic, Threads & Bluesky = single panel), comic4 (all 4-panel comics), single (all single-panel). Default: mix",
+        choices=["deadpan", "mix", "comic4", "single"],
+        default="deadpan",
+        help="Content format mode: deadpan (all 4 platforms = absurd text-free art × real-life relatable captions, works with Cloudflare Flux & Nano Banana), mix (IG & FB = 4-panel comic, Threads & Bluesky = single), comic4, or single. Default: deadpan",
     )
     parser.add_argument("--include-x", action="store_true", help="Include X (Twitter) even though CI/CD auto-publish is paused on X")
     parser.add_argument(

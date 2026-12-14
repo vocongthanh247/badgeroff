@@ -31,8 +31,10 @@
   - Every story and 4-panel comic revolves around **Badgeroff + Giraffe + Crocodile + Snake** bouncing off each other across every genre world (`anime_wibu`, `gangster_fighting`, `cinema_movies`, `music_singing`, `everyday_chaos`).
 
 ## 3. Content Philosophy
-- **Character-first, not forced memes:** Focus on strong visual charm (cool-cute or ugly-cute) and relatable daily moods/micro-lines rather than forcing punchlines every post.
-- **Short English copy:** 3–10 words max per panel or caption. Dry, deadpan tone.
+- **Deadpan Art × Real-Life Caption (Core Viral Formula):**
+  - **Image = Vô tri / Absurd Deadpan (Zero text):** 1–2 characters from the core cast (Badgeroff, Giraffe, Crocodile, Snake) in an awkward, surreal, or completely unbothered pose/scene. No text needed inside the image (works fast & free on both **Cloudflare Flux** and **Nano Banana**).
+  - **Caption = Painfully Relatable Real Life:** Never describe the image literally. Pair the absurd image with an ultra-relatable everyday English line (*pretending to work, 2 AM overthinking, broke-but-buying-iced-coffee, social battery at 1%, canceling plans*) so viewers tag friends & share.
+- **Short English copy:** Dry, deadpan, painfully honest tone.
 
 ## 4. Visual Concepts (In Review)
 - `assets/concepts/concept_01_cool_cute.jpg` — Polished 2D sticker style, cool pompadour, merch-ready.
