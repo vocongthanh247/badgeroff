@@ -1,0 +1,43 @@
+name: Monitor Channel Analytics
+
+on:
+  schedule:
+    # Daily at 15:00 UTC (22:00 ICT — 1 hour after daily publish)
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests python-dotenv
+
+      - name: Pull live metrics across 4 platforms
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+        run: python3 scripts/monitor_metrics.py --write
+
+      - name: Commit updated analytics dashboard
+        run: |
+          git config user.name "badgeroff-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/metrics/history.json docs/ANALYTICS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update daily channel analytics [skip ci]"
+            git push
+          fi
