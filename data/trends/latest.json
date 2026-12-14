@@ -1,0 +1,255 @@
+{
+  "fetched_at_utc": "2026-12-14T02:27:20.741588Z",
+  "source_counts": {
+    "reddit/r/Showerthoughts": 0,
+    "reddit/r/AskReddit": 0,
+    "reddit/r/wholesomememes": 7,
+    "reddit/r/comics": 8,
+    "reddit/r/memes": 8,
+    "bluesky/whats-hot": 7,
+    "google_trends/US": 5
+  },
+  "total_items": 30,
+  "trends": [
+    {
+      "id": "2b7102ccf4b0",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "Carving with Jack",
+      "score": 13587,
+      "url": "https://redd.it/1y321so"
+    },
+    {
+      "id": "4245000bd71c",
+      "source": "reddit/r/comics",
+      "world_hint": "everyday_chaos",
+      "title": "Gone too soon 💔",
+      "score": 12145,
+      "url": "https://redd.it/1yj60w0"
+    },
+    {
+      "id": "7bd0c6deaf6e",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "Forget the singularity. We got a new bucket.",
+      "score": 7245,
+      "url": ""
+    },
+    {
+      "id": "fbdce89dbf45",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "Just ate fast food",
+      "score": 6880,
+      "url": ""
+    },
+    {
+      "id": "0ec48acd8415",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "Big news in lepidoptery",
+      "score": 6130,
+      "url": ""
+    },
+    {
+      "id": "0cc3a74d3d99",
+      "source": "reddit/r/comics",
+      "world_hint": "everyday_chaos",
+      "title": "[OC] Christmas shopping",
+      "score": 4676,
+      "url": "https://redd.it/1yjvkt4"
+    },
+    {
+      "id": "70f2c4c4e345",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "This is incredibly harrowing.",
+      "score": 4603,
+      "url": ""
+    },
+    {
+      "id": "b1cccc85fd19",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "Always that one guy",
+      "score": 4112,
+      "url": "https://redd.it/1yjta95"
+    },
+    {
+      "id": "8b8d0fd62701",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "When the toddler has to do everything himself.",
+      "score": 3523,
+      "url": "https://redd.it/1y90osj"
+    },
+    {
+      "id": "e2f73bd2d28a",
+      "source": "reddit/r/comics",
+      "world_hint": "everyday_chaos",
+      "title": "Mystery solved [OC]",
+      "score": 2591,
+      "url": "https://redd.it/1yjw7i0"
+    },
+    {
+      "id": "a8b97d0fc29b",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "Small details, big feelings",
+      "score": 2529,
+      "url": "https://redd.it/1yeviui"
+    },
+    {
+      "id": "9992f7a1ad2d",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "Worst feeling ever",
+      "score": 2517,
+      "url": "https://redd.it/1yju0br"
+    },
+    {
+      "id": "df2ae61129b2",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "Bob Ross marathon was something else",
+      "score": 2407,
+      "url": "https://redd.it/1yhnmis"
+    },
+    {
+      "id": "f3821a673e8b",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "There’s the cons and there’s the pros.",
+      "score": 2297,
+      "url": "https://redd.it/1yj7lj4"
+    },
+    {
+      "id": "9317caf82816",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "martha stewart",
+      "score": 2000,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "32d47dcdc4a1",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "literally nothing could have prepared me for this random fucking cameo in binging with babish",
+      "score": 1950,
+      "url": ""
+    },
+    {
+      "id": "8f141f4f230c",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "Self-Preservation levels to high to make me quit",
+      "score": 1115,
+      "url": "https://redd.it/1vn5ctr"
+    },
+    {
+      "id": "6c7f81663c18",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "Why me god ?",
+      "score": 1023,
+      "url": "https://redd.it/1yk3mvq"
+    },
+    {
+      "id": "2be57e8c2e0d",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "kevin zeitler — The Three Players Who Could Fix Green Bay's Late Offense",
+      "score": 1000,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "f5e945ffb710",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "waymo — Waymo is increasingly driving around with no passengers",
+      "score": 1000,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "706e7d26e7e8",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "Christmas is in less than two weeks and it's time to break out the sweater",
+      "score": 867,
+      "url": ""
+    },
+    {
+      "id": "345b4095e9b3",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "[OC ] The ultimate status for a potato!",
+      "score": 580,
+      "url": "https://redd.it/1x418rr"
+    },
+    {
+      "id": "d4068e64297c",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "spacex launch — Live coverage: SpaceX to launch satellites for the Space Force to aid tracking airborne targets",
+      "score": 500,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "5799da8f8549",
+      "source": "google_trends/US",
+      "world_hint": "cinema_movies",
+      "title": "matt lafleur — Matt LaFleur talks about the difficulty of preparing for Josh Allen",
+      "score": 500,
+      "url": "https://trends.google.com/trending/rss?geo=US"
+    },
+    {
+      "id": "61a69d87765e",
+      "source": "reddit/r/comics",
+      "world_hint": "everyday_chaos",
+      "title": "Every Year, I do a comic for my Xmas card. Here's a timely one for 2026... [OC]",
+      "score": 493,
+      "url": "https://redd.it/1yk1g4r"
+    },
+    {
+      "id": "47be63746cc0",
+      "source": "reddit/r/wholesomememes",
+      "world_hint": "everyday_chaos",
+      "title": "[OC] Find the sweetness in changing seasons",
+      "score": 482,
+      "url": "https://redd.it/1wyvpf3"
+    },
+    {
+      "id": "2678f77a57c5",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "look at who it is",
+      "score": 218,
+      "url": "https://redd.it/1yiuoxe"
+    },
+    {
+      "id": "968403a35de2",
+      "source": "reddit/r/memes",
+      "world_hint": "cinema_movies",
+      "title": "Laying down in bed afterwards is an incredible feeling",
+      "score": 213,
+      "url": "https://redd.it/1yj6szq"
+    },
+    {
+      "id": "a63e04862ada",
+      "source": "bluesky/whats-hot",
+      "world_hint": "everyday_chaos",
+      "title": "She done went potato mode",
+      "score": 193,
+      "url": ""
+    },
+    {
+      "id": "d22ac2d4ea03",
+      "source": "reddit/r/comics",
+      "world_hint": "everyday_chaos",
+      "title": "[OC] girls night",
+      "score": 119,
+      "url": "https://redd.it/1yjzyos"
+    }
+  ]
+}

@@ -34,6 +34,7 @@ TOPICS_DIR = ROOT / "data" / "topics"
 CORPORA_DIR = TOPICS_DIR / "corpora"
 THEMES_FILE = TOPICS_DIR / "themes.json"
 USED_FILE = TOPICS_DIR / "used_spins.json"
+TRENDS_FILE = ROOT / "data" / "trends" / "latest.json"
 
 PLATFORMS = ["instagram", "threads", "bluesky", "facebook"]
 ALL_PLATFORMS = ["instagram", "threads", "bluesky", "x", "facebook"]
@@ -395,6 +396,11 @@ def main() -> int:
         help="Content format mode: mix (IG & FB = 4-panel comic, Threads & Bluesky = single panel), comic4 (all 4-panel comics), single (all single-panel). Default: mix",
     )
     parser.add_argument("--include-x", action="store_true", help="Include X (Twitter) even though CI/CD auto-publish is paused on X")
+    parser.add_argument(
+        "--from-trends",
+        action="store_true",
+        help="Use live trending topics from data/trends/latest.json (auto-pulls if missing) instead of random static premises",
+    )
     parser.add_argument("--style", default="7", help="Visual style code 1-14 from STYLE_CATALOG.md (default: 7 = TRUE UGLY-CUTE)")
     parser.add_argument("--world", help="Force a specific world (e.g. anime_wibu, gangster_fighting, cinema_movies)")
     parser.add_argument("--format", choices=["json", "text"], default="json", help="Output format (default: json)")
@@ -461,11 +467,36 @@ def main() -> int:
     batch_size = args.batch if args.batch is not None else len(active_platforms)
     comic_idx = 0
 
+    trend_pool: list[dict[str, Any]] = []
+    if args.from_trends:
+        if not TRENDS_FILE.is_file():
+            from pull_trends import pull_all_trends
+            pull_all_trends()
+        trend_data = json.loads(TRENDS_FILE.read_text(encoding="utf-8"))
+        trend_pool = [t for t in trend_data.get("trends", []) if t.get("id") not in used]
+        if len(trend_pool) < batch_size:
+            trend_pool = trend_data.get("trends", [])
+
     for i in range(batch_size):
         chosen_world = args.world or world_cycle[i % len(world_cycle)]
         platform = active_platforms[i % len(active_platforms)]
         costar_key = costar_cycle[i % len(costar_cycle)]
-        spin = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
+        if args.from_trends and trend_pool:
+            t_item = trend_pool[i % len(trend_pool)]
+            chosen_world = args.world or t_item.get("world_hint", chosen_world)
+            if chosen_world not in worlds:
+                chosen_world = "everyday_chaos"
+            spin = {
+                "hash": t_item["id"],
+                "world": chosen_world,
+                "premise": t_item["title"],
+                "wildcard": f"live trend from {t_item['source']} (score: {t_item.get('score', 0)})",
+                "wildcard_clean": t_item["title"],
+                "mood": random.choice(corpora.get("humans_moods", ["unbothered", "exhausted", "stubborn"])),
+                "twist": random.choice(twists),
+            }
+        else:
+            spin = spin_one(worlds, twists, corpora, used, world_filter=chosen_world)
         used.add(spin["hash"])
         raw_spins.append({**spin, "platform": platform, "costar": costar_key})
 
