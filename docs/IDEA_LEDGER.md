@@ -22,3 +22,5 @@
 | `021-prison-break-giraffe` | `threads` | image (`7. WEBCOMIC_DOODLE`) | Gangster / Fighting | Badgeroff + Giraffe: alley prison break with plastic spoon while Giraffe sweeps footprints with feather duster | draft |
 | `022-noir-detective-crocodile` | `bluesky` | image (`7. WEBCOMIC_DOODLE`) | Cinema / Movies | Badgeroff + Crocodile: noir monologue in tin-foil helmet while Crocodile fails to intimidate (art pending 429) | draft |
 | `023-pop-concert-snake-comic` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Music / Singing | Badgeroff + Snake: subway pop concert lightsticks + clarinet disaster (art pending 429) | draft |
+| `024-new-bucket-crocodile-comic` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Live Trend (ABT) | Badgeroff + Crocodile ignore AI apocalypse on TV wearing matching red plastic buckets (art pending 429) | draft |
+| `025-mariah-defrosted-trend` | `instagram` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Live Trend (Noel #1) | Mariah Carey Christmas ice cube defrosts -> Giraffe/Croc/Snake panic, Badgeroff wears headphones sipping cocoa (art pending 429) | draft |
