@@ -337,40 +337,40 @@
   ],
   "comic_archetypes": [
     {
-      "id": "deadpan_escalation",
-      "name": "Kishotenketsu — Deadpan Escalation",
-      "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Wide establishing shot: introduce '{premise}' with '{wildcard_clean}' as {costar_name} ({costar_role}) enters dramatically while Badgeroff stands off to the side looking lumpy and unbothered.",
-      "panel_2_sho": "Medium action shot: {costar_name} escalates into absolute over-the-top panic, roaring, or scheming with wild scribbled speed-lines (tiny bubble: 'DOOM!' or 'NOOO!').",
-      "panel_3_ten": "Tight comedic close-up on Badgeroff's lumpy potato face with tiny wide-set vacant black dot eyes (• _ •) blinking slowly in total silence (tiny bubble: 'nah.' or silent '...').",
-      "panel_4_ketsu": "Wide punchline shot: Badgeroff casually shuffles away munching a snack or taking a nap while {costar_name} freezes in utter disbelief."
+      "id": "abt_story",
+      "name": "ABT (And / But / Therefore) — Crisp Logic Arc",
+      "dialogue_mode": "ultra_short_1_to_4_words",
+      "panel_1_ki": "Panel 1 (AND — Status Quo): Wide shot in the exact natural setting of '{premise}'. Badgeroff calmly sets up a simple, relatable goal involving '{wildcard_clean}' with a short 2-4 word bubble (e.g. 'just one quiet minute.').",
+      "panel_2_sho": "Panel 2 (BUT — Friction): Medium shot in the same setting. {costar_name} ({costar_role}) barges in and derails everything with an absurdly dramatic reaction or obstacle (tiny bubble: 'WAIT!' or 'NOOO!').",
+      "panel_3_ten": "Panel 3 (THEREFORE — Consequence): Tight comedic shot. Because of {costar_name}'s chaos, the situation escalates hilariously while Badgeroff blinks slowly with vacant dot eyes (• _ •) (silent '...' or 'nah.').",
+      "panel_4_ketsu": "Panel 4 (LANDING — Dry Resolution): Wide final shot. Badgeroff adapts with deadpan calm (eating a snack, napping, or walking off) while {costar_name} stares stunned (tiny bubble: 'same time tomorrow.' or 'fine.')."
     },
     {
-      "id": "weakness_flip",
-      "name": "Kishotenketsu — Fearless Until Mom / Cockroach",
-      "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Heroic low-angle shot: Badgeroff faces down {costar_name} during '{premise}' involving '{wildcard_clean}' without flinching a single millimeter.",
-      "panel_2_sho": "Dynamic action shot: Badgeroff effortlessly ignores {costar_name}'s intimidation with vacant dot eyes (• _ •) while {costar_name} sweats nervously.",
-      "panel_3_ten": "Sudden close-up twist: Badgeroff's crude doodle phone buzzes with 'MOM' on screen (or a tiny scruffy flying cockroach flutters by) — Badgeroff's dot eyes widen in pure terror (tiny bubble: 'oh no.').",
-      "panel_4_ketsu": "Chaotic wide exit shot: Badgeroff drops everything and sprints away in a messy scribbled dust cloud while {costar_name} stares completely confused."
+      "id": "pixar_warm_spine",
+      "name": "Compressed Pixar Spine — Quiet Heart & Relatability",
+      "dialogue_mode": "ultra_short_1_to_4_words",
+      "panel_1_ki": "Panel 1 (EVERY DAY — Relatable Routine): Quiet medium shot in the natural setting of '{premise}'. Badgeroff (or {costar_name}) looks mildly exhausted or overwhelmed by everyday life, holding '{wildcard_clean}'.",
+      "panel_2_sho": "Panel 2 (ONE DAY — Small Disruption): Slightly wider shot in the same setting. A tiny frustrating thing goes wrong (rain starts, item drops, or silence gets heavy) while the other animal watches quietly.",
+      "panel_3_ten": "Panel 3 (BECAUSE OF THAT — Emotional Peak): Close-up on the slumped potato-blob posture and tiny dot eyes (• _ •), letting the visual mood carry the feeling with zero dialogue or a single quiet '...'.",
+      "panel_4_ketsu": "Panel 4 (EVER SINCE THEN — Warm Landing): Soft heartwarming final shot. Even while looking grumpy or awkward, {costar_name} and Badgeroff quietly share a snack, umbrella, or quiet company together (tiny bubble: 'here.' or 'thriving.')."
+    },
+    {
+      "id": "foil_contrast",
+      "name": "Foil Dynamic (Pixie & Brutus / Poorly Drawn Lines Style)",
+      "dialogue_mode": "ultra_short_1_to_4_words",
+      "panel_1_ki": "Panel 1 (Hook — Opposite Worldviews): Wide shot in the natural setting of '{premise}' with '{wildcard_clean}'. {costar_name} ({costar_role}) treats the mundane moment like a life-or-death epic.",
+      "panel_2_sho": "Panel 2 (Escalation): Dynamic action shot. {costar_name} overreacts dramatically while Badgeroff stands right next to them completely unbothered with vacant dot eyes (• _ •).",
+      "panel_3_ten": "Panel 3 (Visual Irony Turn): Close-up contrast. Badgeroff makes a painfully practical, blunt 1-2 word observation ('it's fine.' or 'it's Tuesday.') that completely deflates the tension.",
+      "panel_4_ketsu": "Panel 4 (Punchline): Wide shot. Both animals end up sitting side by side in the absurd aftermath, still viewing the exact same mess in totally opposite ways."
     },
     {
       "id": "gang_chaos_chain",
       "name": "Kishotenketsu — The 4-Animal Chain Reaction",
       "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Wide shot: Badgeroff, Giraffe, Crocodile, and Snake are all stuck together in '{premise}' with '{wildcard_clean}'.",
-      "panel_2_sho": "Dutch-angle chaotic shot: Crocodile tries to act tough, Snake sneaks behind stirring trouble, and Giraffe panics and bonks his noodle neck on the ceiling.",
-      "panel_3_ten": "Sudden still cut: everything crashes into a hilarious tangled pile while Badgeroff sits untouched right in the middle holding a snack with vacant dot eyes (• _ •).",
-      "panel_4_ketsu": "Wide punchline shot: Giraffe, Crocodile, and Snake lie dizzy in the mess while Badgeroff casually steps over them (tiny bubble: 'bye.')."
-    },
-    {
-      "id": "expectation_vs_reality",
-      "name": "Kishotenketsu — Confident Plan vs Instant Disaster",
-      "dialogue_mode": "ultra_short_1_to_3_words",
-      "panel_1_ki": "Medium shot: Badgeroff and {costar_name} stand beside '{wildcard_clean}' preparing for '{premise}' with Badgeroff's tiny confident bubble: 'easy.'",
-      "panel_2_sho": "Action shot: Badgeroff clumsily attempts step one while {costar_name} tries to help and makes everything wobble wildly.",
-      "panel_3_ten": "Sudden wide disaster shot: everything immediately collapses, explodes into cartoon smoke, or tangles around Badgeroff and {costar_name} in hilarious chaos.",
-      "panel_4_ketsu": "Deadpan final shot: Badgeroff sits calmly buried up to his neck next to a dazed {costar_name} with vacant dot eyes (• _ •) and a tiny speech bubble: 'nailed it.'"
+      "panel_1_ki": "Panel 1 (Ki — Setup): Wide shot in the natural setting of '{premise}'. Badgeroff, Giraffe, Crocodile, and Snake are all stuck together around '{wildcard_clean}'.",
+      "panel_2_sho": "Panel 2 (Sho — Escalation): Chaotic medium shot. Crocodile acts tough, Snake stirs trouble with a smug smirk, and Giraffe panics and bonks his tall noodle neck on the ceiling.",
+      "panel_3_ten": "Panel 3 (Ten — Sudden Stillness): Sudden still cut. Everything crashes into a tangled heap while Badgeroff sits untouched right in the middle with vacant dot eyes (• _ •).",
+      "panel_4_ketsu": "Panel 4 (Ketsu — Dry Exit): Wide punchline shot. Giraffe, Crocodile, and Snake lie dizzy in the mess while Badgeroff casually steps over them (tiny bubble: 'thriving.' or 'bye.')."
     }
   ]
 }

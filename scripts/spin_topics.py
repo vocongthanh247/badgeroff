@@ -173,7 +173,8 @@ def build_comic_4panel_entry(
     costar = core_cast[costar_key]
 
     costume = pick_costume(world, spin["premise"], themes["world_costumes"])
-    environment = random.choice(themes["world_environments"][world])
+    # Keep 4-panel comics in a coherent setting that naturally matches the premise (no clashing random backgrounds)
+    environment = f"a single coherent, crudely drawn storytelling environment that naturally fits '{spin['premise']}' (consistent background across all 4 panels)"
 
     locked_character = f"{dna['character_core']}, wearing {costume}"
     if archetype["id"] == "gang_chaos_chain":
@@ -259,6 +260,7 @@ def build_comic_4panel_entry(
         "caption_direction": {
             "language": "English (100%)",
             "platform_tone": plat_spec["caption_tone"],
+            "rule": "NEVER spoil Panel 4! Write a 3-7 word English emotional hook or dry ironic anchor (e.g. 'Day 1 of the fitness journey. ->', 'He tried his best.', 'Quietly thriving.').",
             "alt_text_required": True,
         },
     }
@@ -284,7 +286,8 @@ def build_post_prompt_entry(
     costar = dna["core_cast"][costar_key]
 
     costume = pick_costume(world, spin["premise"], themes["world_costumes"])
-    environment = random.choice(themes["world_environments"][world])
+    # Keep 4-panel comics in a coherent setting that naturally matches the premise (no clashing random backgrounds)
+    environment = f"a single coherent, crudely drawn storytelling environment that naturally fits '{spin['premise']}' (consistent background across all 4 panels)"
 
     action_and_pose = (
         f"In the middle of '{spin['premise']}', Badgeroff {spin['twist']}, while co-star {costar['name']} "
@@ -366,6 +369,7 @@ def build_post_prompt_entry(
         "caption_direction": {
             "language": "English (100%)",
             "platform_tone": plat_spec["caption_tone"],
+            "rule": "NEVER spoil Panel 4! Write a 3-7 word English emotional hook or dry ironic anchor (e.g. 'Day 1 of the fitness journey. ->', 'He tried his best.', 'Quietly thriving.').",
             "alt_text_required": True,
         },
     }
