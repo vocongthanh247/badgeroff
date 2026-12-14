@@ -1,0 +1,22 @@
+{
+  "id": "028-bank-account-coffee-croc",
+  "title": "One Iced Coffee and a Little Treat",
+  "media_type": "image",
+  "style": "7. WEBCOMIC_DOODLE",
+  "series": "deadpan-relatable-01",
+  "split_2x2_carousel": false,
+  "status": "draft",
+  "scheduled_at": "2026-12-14T14:00:00Z",
+  "caption": "Checking my bank account after buying one iced coffee and a little treat.",
+  "alt_text": "Crude 2D webcomic illustration of Badgeroff wearing big dark sunglasses sitting inside a supermarket shopping cart holding two iced coffees while a green doodle crocodile pushes him down the aisle.",
+  "hashtags": [],
+  "platforms": [
+    "bluesky"
+  ],
+  "images": [
+    "01_shopping_cart_croc.jpg"
+  ],
+  "art_brief": [
+    "Deadpan absurd art x real-life caption (Cloudflare Flux): Badgeroff in sunglasses inside shopping cart with iced coffees pushed by Crocodile."
+  ]
+}

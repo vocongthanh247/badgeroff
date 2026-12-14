@@ -1,0 +1,22 @@
+{
+  "id": "027-five-minutes-away-giraffe",
+  "title": "OMW, 5 Minutes Away",
+  "media_type": "image",
+  "style": "7. WEBCOMIC_DOODLE",
+  "series": "deadpan-relatable-01",
+  "split_2x2_carousel": false,
+  "status": "draft",
+  "scheduled_at": "2026-12-14T14:00:00Z",
+  "caption": "me after texting 'omw, 5 mins away'",
+  "alt_text": "Crude 2D webcomic illustration of Badgeroff wrapped in a giant pink bath towel lying completely flat face-down on the living room rug while a tall yellow doodle giraffe peeks confused through the doorway.",
+  "hashtags": [],
+  "platforms": [
+    "threads"
+  ],
+  "images": [
+    "01_towel_floor_giraffe.jpg"
+  ],
+  "art_brief": [
+    "Deadpan absurd art x real-life caption (Cloudflare Flux): Badgeroff flat on rug in pink towel + Giraffe peeking through doorway."
+  ]
+}

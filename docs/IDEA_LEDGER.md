@@ -24,3 +24,7 @@
 | `023-pop-concert-snake-comic` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Music / Singing | Badgeroff + Snake: subway pop concert lightsticks + clarinet disaster (art pending 429) | draft |
 | `024-new-bucket-crocodile-comic` | `facebook` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Live Trend (ABT) | Badgeroff + Crocodile ignore AI apocalypse on TV wearing matching red plastic buckets (art pending 429) | draft |
 | `025-mariah-defrosted-trend` | `instagram` | 4-panel comic 2x2 (`7. WEBCOMIC_DOODLE`) | Live Trend (Noel #1) | Mariah Carey Christmas ice cube defrosts -> Giraffe/Croc/Snake panic, Badgeroff wears headphones sipping cocoa (art pending 429) | draft |
+| `026-meeting-nodding-badger` | `instagram` | deadpan single (`7. WEBCOMIC_DOODLE`) | Deadpan × Relatable | Badgeroff + Snake: cactus on head at tiny table × "45-minute call that could have been a 2-line email" | draft |
+| `027-five-minutes-away-giraffe` | `threads` | deadpan single (`7. WEBCOMIC_DOODLE`) | Deadpan × Relatable | Badgeroff + Giraffe: flat on rug in pink towel × "me after texting 'omw, 5 mins away'" | draft |
+| `028-bank-account-coffee-croc` | `bluesky` | deadpan single (`7. WEBCOMIC_DOODLE`) | Deadpan × Relatable | Badgeroff + Crocodile: sunglasses in shopping cart with iced coffees × "checking bank account after one iced coffee" | draft |
+| `029-2am-overthinking-snake` | `facebook` | deadpan single (`7. WEBCOMIC_DOODLE`) | Deadpan × Relatable | Badgeroff + Snake: midnight blanket pizza stare × "remembering an awkward thing I said in 2017" | draft |
