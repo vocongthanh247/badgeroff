@@ -5,7 +5,7 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "trends-noel-2026",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-14T03:50:00Z",
   "caption": "It's December. Nobody is safe.",
   "alt_text": "Four-panel ugly-cute 2x2 comic of Badgeroff, Giraffe, Crocodile, and Snake reacting as a giant ice block with a shiny red Christmas microphone cracks and defrosts in their living room while Badgeroff calmly puts on red noise-canceling headphones and sips hot cocoa.",
@@ -22,5 +22,9 @@
   ],
   "art_brief": [
     "4-panel 2x2 TRUE UGLY-CUTE comic (Nano Banana, 100% fresh text-to-image) — #1 Apple Music US Trend ('All I Want for Christmas Is You' / Mariah Carey Defrosting): Panel 1 (Top-Left): Cozy living room with a giant frozen ice cube containing a sparkly red Christmas microphone starting to crack ('crack...'). Panel 2 (Top-Right): Giant red musical notes blast out of the melting ice — Giraffe panics bonking his head on the garland, Crocodile dives under the couch, Snake plugs his ears with candy canes ('IT BEGINS!'). Panel 3 (Bottom-Left): Tight close-up on Badgeroff calmly putting on chunky red noise-canceling headphones with vacant dot eyes (• _ •) ('nope.'). Panel 4 (Bottom-Right): Wide shot — Giraffe, Crocodile, and Snake lie defeated on the rug under floating musical notes while Badgeroff sits happily sipping hot cocoa in total peace."
-  ]
+  ],
+  "published_at": "2026-12-14T03:51:45.251202Z",
+  "published_ids": {
+    "facebook": "122099072061582779"
+  }
 }
