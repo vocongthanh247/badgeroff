@@ -41,11 +41,11 @@ PDS = "https://bsky.social/xrpc"
 SEARCH_QUERIES = [
     "#webcomic",
     "#webcomics",
+    "#comicsky",
     "#indiecomics",
     "#comics",
     "#doodle",
     "#comicstrip",
-    "#4panel",
 ]
 
 # Strict safety blocklist — NEVER engage with sensitive, political, sad, or spam posts
@@ -178,7 +178,7 @@ def author_on_cooldown(did: str, state: dict[str, Any], days: int = 14) -> bool:
 
 
 def search_candidates(headers: dict[str, str], own_did: str, state: dict[str, Any]) -> list[dict[str, Any]]:
-    queries = random.sample(SEARCH_QUERIES, k=min(3, len(SEARCH_QUERIES)))
+    queries = random.sample(SEARCH_QUERIES, k=min(4, len(SEARCH_QUERIES)))
     seen_uris: set[str] = set()
     candidates: list[dict[str, Any]] = []
 

@@ -1,0 +1,26 @@
+{
+  "liked_uris": {
+    "at://did:plc:aswgkzu3p2ubn5z6h52torcs/app.bsky.feed.post/3n4ot3wev7c2t": "2026-12-15T08:23:49.252593Z",
+    "at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4owmxmnts2m": "2026-12-15T08:23:49.252593Z"
+  },
+  "replied_uris": {
+    "at://did:plc:aswgkzu3p2ubn5z6h52torcs/app.bsky.feed.post/3n4ot3wev7c2t": "2026-12-15T08:23:49.252593Z",
+    "at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4owmxmnts2m": "2026-12-15T08:23:49.252593Z"
+  },
+  "replied_authors": {
+    "did:plc:aswgkzu3p2ubn5z6h52torcs": "2026-12-15T08:23:49.252593Z",
+    "did:plc:ps2kazijsw5yah4lgjroskgq": "2026-12-15T08:23:49.252593Z"
+  },
+  "followed_dids": {
+    "did:plc:aswgkzu3p2ubn5z6h52torcs": "2026-12-15T08:23:49.252593Z",
+    "did:plc:ps2kazijsw5yah4lgjroskgq": "2026-12-15T08:23:49.252593Z"
+  },
+  "runs": [
+    {
+      "timestamp_utc": "2026-12-15T08:23:49.252593Z",
+      "likes": 2,
+      "follows": 2,
+      "replies": 2
+    }
+  ]
+}
