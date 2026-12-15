@@ -14,10 +14,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import warnings
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+warnings.filterwarnings("ignore", message=".*urllib3 v2 only supports OpenSSL.*")
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent

@@ -8,12 +8,14 @@
   "status": "draft",
   "scheduled_at": "2026-12-15T14:00:00Z",
   "caption": "Find friends who show up with the ridiculous umbrella.",
-  "alt_text": "Pending Nano Banana artwork (reset ~15:48 ICT): four-panel warm ugly-cute 2x2 comic where soaked Giraffe has a rough day in the rain, grumpy Crocodile stomps up and aggressively opens a giant yellow duck umbrella over him, and Giraffe, Crocodile, and Badgeroff huddle together under it.",
+  "alt_text": "Four-panel warm ugly-cute 2x2 comic where soaked Giraffe has a rough day at a rainy bus stop, grumpy Crocodile stomps up and aggressively opens a giant yellow duck umbrella over him, and Giraffe, Crocodile, and Badgeroff huddle together under it sipping tea.",
   "hashtags": [],
   "platforms": [
     "bluesky"
   ],
-  "images": [],
+  "images": [
+    "01_rain_umbrella_2x2.jpg"
+  ],
   "art_brief": [
     "2026-12-15 Bluesky — Compressed Pixar Warm Spine: Grumpy Crocodile brings giant yellow duck umbrella for Giraffe & Badgeroff in the rain (Nano Banana 4-panel 2x2 TRUE UGLY-CUTE — pending 429 reset ~15:48 ICT)."
   ]
