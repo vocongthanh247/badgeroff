@@ -142,6 +142,20 @@ def publish_facebook(post_dir: Path, data: dict[str, Any], caption: str, dry_run
     resp.raise_for_status()
     post_id = str(resp.json().get("id"))
     print(f"  [OK][facebook] Published id={post_id}")
+    first_comment = str(data.get("first_comment") or "").strip()
+    if first_comment and post_id:
+        try:
+            c_resp = requests.post(
+                f"https://graph.facebook.com/{api_ver}/{post_id}/comments",
+                data={"message": first_comment, "access_token": token},
+                timeout=20,
+            )
+            if c_resp.ok:
+                print(f"  [OK][facebook] Posted first_comment on {post_id}")
+            else:
+                print(f"  [WARN][facebook] first_comment skipped ({c_resp.status_code})")
+        except Exception as exc:
+            print(f"  [WARN][facebook] first_comment skipped: {exc}")
     return post_id
 
 
@@ -225,6 +239,20 @@ def publish_instagram(post_dir: Path, data: dict[str, Any], caption: str, dry_ru
     pub_resp.raise_for_status()
     post_id = str(pub_resp.json().get("id"))
     print(f"  [OK][instagram] Published id={post_id}")
+    first_comment = str(data.get("first_comment") or "").strip()
+    if first_comment and post_id:
+        try:
+            c_resp = requests.post(
+                f"{graph_root}/{post_id}/comments",
+                data={"message": first_comment, "access_token": token},
+                timeout=20,
+            )
+            if c_resp.ok:
+                print(f"  [OK][instagram] Posted first_comment on {post_id}")
+            else:
+                print(f"  [WARN][instagram] first_comment skipped ({c_resp.status_code})")
+        except Exception as exc:
+            print(f"  [WARN][instagram] first_comment skipped: {exc}")
     return post_id
 
 
@@ -308,6 +336,35 @@ def publish_threads(post_dir: Path, data: dict[str, Any], caption: str, dry_run:
     pub_resp.raise_for_status()
     post_id = str(pub_resp.json().get("id"))
     print(f"  [OK][threads] Published id={post_id}")
+    first_comment = str(data.get("first_comment") or "").strip()
+    if first_comment and post_id:
+        try:
+            rc_resp = requests.post(
+                f"{base_api}/threads",
+                data={
+                    "media_type": "TEXT",
+                    "text": first_comment,
+                    "reply_to_id": post_id,
+                    "access_token": token,
+                },
+                timeout=20,
+            )
+            if rc_resp.ok:
+                rc_id = rc_resp.json().get("id")
+                wait_for_container(graph_root, rc_id, token, timeout_s=30)
+                rp_resp = requests.post(
+                    f"{base_api}/threads_publish",
+                    data={"creation_id": rc_id, "access_token": token},
+                    timeout=20,
+                )
+                if rp_resp.ok:
+                    print(f"  [OK][threads] Posted first_comment on {post_id}")
+                else:
+                    print(f"  [WARN][threads] first_comment publish skipped ({rp_resp.status_code})")
+            else:
+                print(f"  [WARN][threads] first_comment container skipped ({rc_resp.status_code})")
+        except Exception as exc:
+            print(f"  [WARN][threads] first_comment skipped: {exc}")
     return post_id
 
 
@@ -363,8 +420,38 @@ def publish_bluesky(post_dir: Path, data: dict[str, Any], caption: str, dry_run:
         timeout=30,
     )
     post_resp.raise_for_status()
-    uri = str(post_resp.json().get("uri"))
+    post_json = post_resp.json()
+    uri = str(post_json.get("uri"))
+    cid = str(post_json.get("cid", ""))
     print(f"  [OK][bluesky] Published uri={uri}")
+    first_comment = str(data.get("first_comment") or "").strip()
+    if first_comment and uri and cid:
+        try:
+            r_resp = requests.post(
+                f"{pds}/com.atproto.repo.createRecord",
+                headers=headers,
+                json={
+                    "repo": session["did"],
+                    "collection": "app.bsky.feed.post",
+                    "record": {
+                        "$type": "app.bsky.feed.post",
+                        "text": first_comment[:300],
+                        "langs": ["en"],
+                        "reply": {
+                            "root": {"uri": uri, "cid": cid},
+                            "parent": {"uri": uri, "cid": cid},
+                        },
+                        "createdAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                    },
+                },
+                timeout=20,
+            )
+            if r_resp.ok:
+                print(f"  [OK][bluesky] Posted first_comment on {uri}")
+            else:
+                print(f"  [WARN][bluesky] first_comment skipped ({r_resp.status_code})")
+        except Exception as exc:
+            print(f"  [WARN][bluesky] first_comment skipped: {exc}")
     return uri
 
 

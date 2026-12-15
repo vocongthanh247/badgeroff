@@ -1,0 +1,54 @@
+name: Daily Bluesky Community Engagement
+
+on:
+  schedule:
+    # Runs daily at 15:30 UTC (10:30 AM EST / 22:30 ICT — US mid-morning webcomic peak)
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview targets without liking/following/replying"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run safe daily Bluesky engagement
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="--dry-run"
+          fi
+          python3 scripts/engage_bluesky.py $ARGS
+
+      - name: Commit engagement ledger (dedup state)
+        if: inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/metrics/engaged_bluesky.json || [ -n "$(git status --porcelain data/metrics/engaged_bluesky.json)" ]; then
+            git add data/metrics/engaged_bluesky.json
+            git commit -m "chore(engage): update bluesky engagement ledger [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
