@@ -5,7 +5,7 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "giraffe-driving-arc",
   "split_2x2_carousel": false,
-  "status": "draft",
+  "status": "published",
   "scheduled_at": "2026-12-15T14:00:00Z",
   "caption": "Giraffe's driving test — Part 1/3. Should Crocodile pass him?",
   "alt_text": "Four-panel ugly-cute 2x2 comic strip where Giraffe proudly stands by a tiny red car saying I'm ready, gets in and bursts his long neck straight through the sunroof with a POP, Crocodile the driving instructor yells NO with his clipboard, and Badgeroff points up at Giraffe wearing goggles saying sunroof.",
@@ -22,5 +22,9 @@
   ],
   "art_brief": [
     "2026-12-15 Instagram — Mini-Series Part 1/3: Giraffe's Driving Test (Nano Banana 4-panel 2x2 TRUE UGLY-CUTE)."
-  ]
+  ],
+  "published_at": "2026-12-15T05:37:25.039322Z",
+  "published_ids": {
+    "instagram": "17907060924377412"
+  }
 }
