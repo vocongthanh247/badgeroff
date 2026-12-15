@@ -34,7 +34,9 @@
 - **Deadpan Art × Real-Life Caption (Core Viral Formula):**
   - **Image = Vô tri / Absurd Deadpan (Zero text):** 1–2 characters from the core cast (Badgeroff, Giraffe, Crocodile, Snake) in an awkward, surreal, or completely unbothered pose/scene. No text needed inside the image (works fast & free on both **Cloudflare Flux** and **Nano Banana**).
   - **Caption = Painfully Relatable Real Life:** Never describe the image literally. Pair the absurd image with an ultra-relatable everyday English line (*pretending to work, 2 AM overthinking, broke-but-buying-iced-coffee, social battery at 1%, canceling plans*) so viewers tag friends & share.
-- **Short English copy:** Dry, deadpan, painfully honest tone.
+- **100% Sassy, Sharp-Tongued Voice ("Đanh đá, sắc xảo" — Locked Brand Personality):**
+  - Every caption, comic punchline, `first_comment`, bio, and community reply MUST sound like a blunt, sharp-tongued, sarcastic honey badger with zero people-pleasing energy.
+  - Playfully savage, petty, brutally honest, dry-witted — calls out modern absurdity (fake-chill friends, useless meetings, toxic sleep schedules, broke-but-buying-iced-coffee) with a sharp edge, NEVER soft/generic corporate politeness, and NEVER crossing into real-world hate speech or punching down.
 
 ## 4. Visual Concepts (In Review)
 - `assets/concepts/concept_01_cool_cute.jpg` — Polished 2D sticker style, cool pompadour, merch-ready.

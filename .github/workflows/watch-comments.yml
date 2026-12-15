@@ -1,0 +1,54 @@
+name: Watch Fan Comments (Notify Only — No Auto-Reply)
+
+on:
+  schedule:
+    # Check every 4 hours for new fan comments on Threads & Bluesky
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scan Threads & Bluesky for new fan comments
+        env:
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: python3 scripts/watch_comments.py
+
+      - name: Notify owner via GitHub Issue when new fan comments arrive
+        if: hashFiles('data/metrics/new_comments_alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="🔔 New Fan Comment(s) on Badgeroff ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          gh issue create --title "$TITLE" --body-file data/metrics/new_comments_alert.md
+
+      - name: Commit updated comment inbox
+        run: |
+          rm -f data/metrics/new_comments_alert.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/metrics/comment_inbox.json docs/COMMENT_INBOX.md || [ -n "$(git status --porcelain data/metrics/comment_inbox.json docs/COMMENT_INBOX.md)" ]; then
+            git add data/metrics/comment_inbox.json docs/COMMENT_INBOX.md
+            git commit -m "chore(inbox): update fan comment inbox [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi

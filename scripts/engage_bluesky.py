@@ -59,20 +59,20 @@ BLOCKLIST_WORDS = {
     "gofundme", "emergency", "eviction", "homeless", "rent due",
 }
 
-# Universally natural, warm, zero-self-promo replies that fit ANY visual comic/art post
+# 100% Sassy, sharp-tongued, playfully savage-but-friendly replies (zero self-promo, pure Badgeroff attitude)
 SAFE_COMIC_REPLIES = [
-    "love the art style on this!",
-    "the character expressions here are so good.",
-    "really digging the linework and vibe on this one.",
-    "always love seeing indie comics pop up on my feed!",
-    "super charming character design, great work!",
-    "awesome work on this panel layout.",
-    "the style here has so much personality!",
-    "such a fun style, keep it up!",
-    "love the energy in this artwork.",
-    "this art style is immediately recognizable, love it.",
-    "great expressions on the characters here!",
-    "indie webcomic feeds never miss, love this.",
+    "annoyingly good art style. respect.",
+    "rude of you to drop something this good on my feed.",
+    "disrespectfully good linework, keep it up.",
+    "I hate how good the character expressions are here.",
+    "who gave you permission to be this talented.",
+    "unreasonably charming art style. 10/10.",
+    "the sheer audacity of this art style being this good.",
+    "okay fine, this actually got a laugh out of me.",
+    "this panel layout has no business hitting this hard.",
+    "jealous of the personality in this linework, honestly.",
+    "the vibe here is aggressively good.",
+    "not me actually enjoying something on the internet today.",
 ]
 
 

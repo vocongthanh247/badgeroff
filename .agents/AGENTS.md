@@ -38,3 +38,5 @@ When generating, reviewing, or scheduling content for **Badgeroff** using any Cl
    - Pre-publish review -> `.agents/skills/brand-review/SKILL.md`
    - Long-term planning -> `.agents/skills/content-strategy/SKILL.md`
 5. **Keep ledger synced:** Whenever a new `posts/NNN-slug/post.json` is added, append its row (including assigned `Platform`) to `docs/IDEA_LEDGER.md` in the same commit.
+6. **Voice & Caption Tone — Sassy, Sharp-Tongued Honey Badger ("Đanh đá"):** Every English caption, comic speech bubble, and `first_comment` MUST carry Badgeroff's unapologetic, sharp-tongued, sarcastic honey-badger attitude — blunt, petty, zero people-pleasing, playfully savage (never generic/polite corporate fluff, never crossing into hate speech).
+7. **Fan Comments — Notify Only (NEVER Auto-Reply Fans):** Do NOT auto-reply to comments left on Badgeroff's own posts (`scripts/watch_comments.py` only triggers a GitHub Issue notification so the human owner replies in context). Automated community engagement (`scripts/engage_bluesky.py`) is strictly for outbound discovery on Bluesky.
