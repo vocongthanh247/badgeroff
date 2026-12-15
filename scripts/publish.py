@@ -134,14 +134,28 @@ def publish_facebook(post_dir: Path, data: dict[str, Any], caption: str, dry_run
     import requests
 
     api_ver = os.getenv("META_API_VERSION", "v27.0")
-    resp = requests.post(
+    # 2-step upload (unpublished photo -> /feed with attached_media) ensures posts
+    # appear prominently on the New Pages Experience main Feed ("Tất cả"), not just the Photos tab.
+    photo_resp = requests.post(
         f"https://graph.facebook.com/{api_ver}/{page_id}/photos",
-        data={"url": image_url, "message": caption, "access_token": token},
+        data={"url": image_url, "published": "false", "access_token": token},
         timeout=30,
     )
-    resp.raise_for_status()
-    post_id = str(resp.json().get("id"))
-    print(f"  [OK][facebook] Published id={post_id}")
+    photo_resp.raise_for_status()
+    photo_id = str(photo_resp.json().get("id"))
+
+    feed_resp = requests.post(
+        f"https://graph.facebook.com/{api_ver}/{page_id}/feed",
+        data={
+            "message": caption,
+            "attached_media[0]": json.dumps({"media_fbid": photo_id}),
+            "access_token": token,
+        },
+        timeout=30,
+    )
+    feed_resp.raise_for_status()
+    post_id = str(feed_resp.json().get("id"))
+    print(f"  [OK][facebook] Published feed post id={post_id} (photo={photo_id})")
     first_comment = str(data.get("first_comment") or "").strip()
     if first_comment and post_id:
         try:
