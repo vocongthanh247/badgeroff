@@ -5,7 +5,7 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "giraffe-driving-arc",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-16T14:00:00Z",
   "caption": "Part 2/3. If you're on the sidewalk, that sounds like a you problem.",
   "first_comment": "Be honest: half of y'all park worse than Giraffe. PASS or FAIL for Part 3? 👇",
@@ -23,5 +23,9 @@
   ],
   "art_brief": [
     "2026-12-16 Instagram — Mini-Series Part 2/3: Giraffe's Driving Test Parallel Parking (Nano Banana 4-panel 2x2 TRUE UGLY-CUTE)."
-  ]
+  ],
+  "published_at": "2026-12-16T14:57:06.550298Z",
+  "published_ids": {
+    "instagram": "18101985338122124"
+  }
 }

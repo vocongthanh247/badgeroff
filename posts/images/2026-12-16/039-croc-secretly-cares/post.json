@@ -5,7 +5,7 @@
   "style": "7. WEBCOMIC_DOODLE",
   "series": "pixar-warm-2026",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-16T14:00:00Z",
   "caption": "Don't get it twisted. He's only keeping me alive so I still owe him five bucks.",
   "first_comment": "Aggressive soup delivery > fake 'get well soon' texts. Fight me.",
@@ -22,5 +22,9 @@
   ],
   "art_brief": [
     "2026-12-16 Bluesky — Foil Warmth: Badgeroff sneezes once -> grumpy Crocodile aggressively brings soup & blanket (Nano Banana 4-panel 2x2 TRUE UGLY-CUTE)."
-  ]
+  ],
+  "published_at": "2026-12-16T14:57:40.464764Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n4s7zk63xw2x"
+  }
 }
