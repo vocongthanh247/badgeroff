@@ -2,8 +2,8 @@ name: Publish Scheduled Posts
 
 on:
   schedule:
-    # Runs daily at 14:00 UTC (9:00 AM EST / 2:00 PM GMT / 9:00 PM ICT)
-    - cron: "0 14 * * *"
+    # Off-peak minute (:17 avoids GitHub's :00 cron backlog); runs at 21:17 ICT + 22:17 ICT catch-up (idempotent)
+    - cron: "17 14,15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
