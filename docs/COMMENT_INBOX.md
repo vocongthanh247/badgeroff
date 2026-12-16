@@ -1,8 +1,9 @@
 # Badgeroff — Fan Comment Inbox
 
-> Last checked (UTC): `2026-12-16 03:30 UTC`
+> Last checked (UTC): `2026-12-16 05:57 UTC`
 > Auto-reply is **OFF** by design. Reply manually in context with Badgeroff's sharp-tongued voice.
 
 | Platform | Author | Comment | Link | Time |
 |---|---|---|---|---|
+| `bluesky` | `@mrh2197.bsky.social` | 😂 thanks, I think | [Open](https://bsky.app/profile/mrh2197.bsky.social/post/3n4ra6pkbec2t) | `2026-12-16T05:27` |
 | `bluesky` | `@sbristow87.bsky.social` | Thanks appreciate that. | [Open](https://bsky.app/profile/sbristow87.bsky.social/post/3n4plwi75ak2m) | `2026-12-15T13:52` |

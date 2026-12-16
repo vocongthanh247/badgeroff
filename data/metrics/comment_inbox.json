@@ -1,6 +1,7 @@
 {
   "seen_ids": [
-    "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m"
+    "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m",
+    "bluesky:at://did:plc:afzvlfdykltfynplfwjoljq5/app.bsky.feed.post/3n4ra6pkbec2t"
   ],
   "comments": [
     {
@@ -10,6 +11,14 @@
       "text": "Thanks appreciate that.",
       "timestamp": "2026-12-15T13:52:42.041Z",
       "url": "https://bsky.app/profile/sbristow87.bsky.social/post/3n4plwi75ak2m"
+    },
+    {
+      "id": "bluesky:at://did:plc:afzvlfdykltfynplfwjoljq5/app.bsky.feed.post/3n4ra6pkbec2t",
+      "platform": "bluesky",
+      "author": "@mrh2197.bsky.social",
+      "text": "😂 thanks, I think",
+      "timestamp": "2026-12-16T05:27:52.990Z",
+      "url": "https://bsky.app/profile/mrh2197.bsky.social/post/3n4ra6pkbec2t"
     }
   ]
 }
