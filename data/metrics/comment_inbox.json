@@ -1,4 +1,15 @@
 {
-  "seen_ids": [],
-  "comments": []
+  "seen_ids": [
+    "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m"
+  ],
+  "comments": [
+    {
+      "id": "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m",
+      "platform": "bluesky",
+      "author": "@sbristow87.bsky.social",
+      "text": "Thanks appreciate that.",
+      "timestamp": "2026-12-15T13:52:42.041Z",
+      "url": "https://bsky.app/profile/sbristow87.bsky.social/post/3n4plwi75ak2m"
+    }
+  ]
 }
