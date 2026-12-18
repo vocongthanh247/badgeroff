@@ -1,7 +1,8 @@
 {
   "seen_ids": [
     "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m",
-    "bluesky:at://did:plc:afzvlfdykltfynplfwjoljq5/app.bsky.feed.post/3n4ra6pkbec2t"
+    "bluesky:at://did:plc:afzvlfdykltfynplfwjoljq5/app.bsky.feed.post/3n4ra6pkbec2t",
+    "bluesky:at://did:plc:4bguwqzpw7nvqacrns323dpp/app.bsky.feed.post/3n4xsbt5va226"
   ],
   "comments": [
     {
@@ -19,6 +20,14 @@
       "text": "😂 thanks, I think",
       "timestamp": "2026-12-16T05:27:52.990Z",
       "url": "https://bsky.app/profile/mrh2197.bsky.social/post/3n4ra6pkbec2t"
+    },
+    {
+      "id": "bluesky:at://did:plc:4bguwqzpw7nvqacrns323dpp/app.bsky.feed.post/3n4xsbt5va226",
+      "platform": "bluesky",
+      "author": "@critterhousecomics.bsky.social",
+      "text": "Thank you! 😎",
+      "timestamp": "2026-12-18T20:07:43.221Z",
+      "url": "https://bsky.app/profile/critterhousecomics.bsky.social/post/3n4xsbt5va226"
     }
   ]
 }
