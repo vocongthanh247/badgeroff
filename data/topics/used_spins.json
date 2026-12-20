@@ -1,8 +1,10 @@
 {
-  "updated_at": "2026-12-20T15:55:17.728634Z",
-  "total_used": 9,
+  "updated_at": "2026-12-20T16:09:56.218996Z",
+  "total_used": 13,
   "used_hashes": [
     "2691f117252a",
+    "3d8028fdff64",
+    "4bfbc80bc15b",
     "6699acdf6ba2",
     "713c3da5e756",
     "71429cfab97a",
@@ -10,7 +12,9 @@
     "7a955d058fbc",
     "8f592f66ae25",
     "a4a45e54ad90",
-    "d1760417e6ea"
+    "d1760417e6ea",
+    "ebacd403764c",
+    "ecb75ac93dca"
   ],
   "history": [
     {
@@ -110,6 +114,54 @@
       "platform": "facebook",
       "costar": "giraffe",
       "spun_at": "2026-12-20T15:55:17.728236Z"
+    },
+    {
+      "hash": "3d8028fdff64",
+      "world": "anime_wibu",
+      "premise": "Edgy rival monologuing dramatically in pouring rain while Badgeroff slurps cup ramen",
+      "wildcard": "Watching running (humans_atus_activities)",
+      "wildcard_clean": "Watching running",
+      "mood": "punished",
+      "twist": "handles the entire disaster while half-asleep with completely vacant unbothered dot eyes",
+      "platform": "instagram",
+      "costar": "snake",
+      "spun_at": "2026-12-20T16:09:56.218587Z"
+    },
+    {
+      "hash": "ebacd403764c",
+      "world": "everyday_chaos",
+      "premise": "Living room floor drowning in IKEA flat-pack boards with 12 mysterious leftover screws",
+      "wildcard": "Taking class for degree, certification, or licensure (humans_atus_activities)",
+      "wildcard_clean": "Taking class for degree, certification, or licensure",
+      "mood": "prudish",
+      "twist": "solves the crisis with zero effort and shuffles away completely unimpressed",
+      "platform": "threads",
+      "costar": "crocodile",
+      "spun_at": "2026-12-20T16:09:56.218587Z"
+    },
+    {
+      "hash": "ecb75ac93dca",
+      "world": "cinema_movies",
+      "premise": "Dramatic superhero post-credits scene where Badgeroff is just eating shawarma alone",
+      "wildcard": "soothsayer (archetypes_character)",
+      "wildcard_clean": "soothsayer",
+      "mood": "threatened",
+      "twist": "completely ignores the dramatic speech happening next to him to munch on snacks",
+      "platform": "bluesky",
+      "costar": "giraffe",
+      "spun_at": "2026-12-20T16:09:56.218587Z"
+    },
+    {
+      "hash": "4bfbc80bc15b",
+      "world": "music_singing",
+      "premise": "2 AM karaoke booth belting a dramatic heartbreak ballad into a plastic mic",
+      "wildcard": "Paisley Underground (music_genres)",
+      "wildcard_clean": "Paisley Underground",
+      "mood": "empowered",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "facebook",
+      "costar": "snake",
+      "spun_at": "2026-12-20T16:09:56.218587Z"
     }
   ]
 }
