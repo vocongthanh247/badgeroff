@@ -2,7 +2,8 @@
   "seen_ids": [
     "bluesky:at://did:plc:ps2kazijsw5yah4lgjroskgq/app.bsky.feed.post/3n4plwi75ak2m",
     "bluesky:at://did:plc:afzvlfdykltfynplfwjoljq5/app.bsky.feed.post/3n4ra6pkbec2t",
-    "bluesky:at://did:plc:4bguwqzpw7nvqacrns323dpp/app.bsky.feed.post/3n4xsbt5va226"
+    "bluesky:at://did:plc:4bguwqzpw7nvqacrns323dpp/app.bsky.feed.post/3n4xsbt5va226",
+    "bluesky:at://did:plc:dmirsmfujadf6jg77fou6tq2/app.bsky.feed.post/3n54skzjxrc25"
   ],
   "comments": [
     {
@@ -28,6 +29,14 @@
       "text": "Thank you! 😎",
       "timestamp": "2026-12-18T20:07:43.221Z",
       "url": "https://bsky.app/profile/critterhousecomics.bsky.social/post/3n4xsbt5va226"
+    },
+    {
+      "id": "bluesky:at://did:plc:dmirsmfujadf6jg77fou6tq2/app.bsky.feed.post/3n54skzjxrc25",
+      "platform": "bluesky",
+      "author": "@aeriettie.bsky.social",
+      "text": "thank you!",
+      "timestamp": "2026-12-20T19:56:10.440Z",
+      "url": "https://bsky.app/profile/aeriettie.bsky.social/post/3n54skzjxrc25"
     }
   ]
 }
