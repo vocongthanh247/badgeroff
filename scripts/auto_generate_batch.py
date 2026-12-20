@@ -306,6 +306,26 @@ def build_copy(post_spin: dict[str, Any], slot_idx: int, use_llm: bool) -> dict[
     }
 
 
+def compress_flux_prompt(post_spin: dict[str, Any], max_len: int = 1850) -> str:
+    """Ensure the prompt fits Cloudflare Flux's 2048-char limit while keeping style, cast, scene, and no-text rule."""
+    prompt = str(post_spin.get("final_prompt", "")).strip()
+    if len(prompt) <= max_len:
+        return prompt
+    # Preserve the tail "Strict Avoid: ..." constraint if present
+    avoid_marker = "Strict Avoid:"
+    if avoid_marker in prompt:
+        head, tail = prompt.split(avoid_marker, 1)
+        tail_block = f" {avoid_marker}{tail.strip()}"
+        budget = max_len - len(tail_block)
+        if budget > 600:
+            cut = head[:budget]
+            last_sep = max(cut.rfind(". "), cut.rfind(", "), cut.rfind(" "))
+            return (cut[:last_sep].rstrip(" ,.") + "." if last_sep > 400 else cut) + tail_block
+    cut = prompt[:max_len]
+    last_sep = max(cut.rfind(". "), cut.rfind(", "), cut.rfind(" "))
+    return cut[:last_sep].rstrip(" ,.") if last_sep > 600 else cut
+
+
 def generate_artwork(prompt: str, out_jpg: Path, provider: str) -> str:
     has_cf = bool(os.getenv("CLOUDFLARE_ACCOUNT_ID") and os.getenv("CLOUDFLARE_API_TOKEN"))
     chosen = provider
@@ -416,7 +436,8 @@ def main() -> int:
 
         try:
             img_path = post_dir / "images" / img_name
-            used_provider = generate_artwork(sp["final_prompt"], img_path, args.provider)
+            flux_prompt = compress_flux_prompt(sp)
+            used_provider = generate_artwork(flux_prompt, img_path, args.provider)
             post_file = post_dir / "post.json"
             post_file.write_text(json.dumps(post_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

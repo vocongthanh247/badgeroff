@@ -43,12 +43,19 @@ def generate_cloudflare(prompt: str, out_path: Path, steps: int = 6) -> Path:
             "(free at dash.cloudflare.com -> Workers AI -> no credit card required)."
         )
 
+    # Cloudflare Flux-1-Schnell strictly enforces prompt length <= 2048 chars
+    safe_prompt = prompt.strip()
+    if len(safe_prompt) > 2000:
+        cut = safe_prompt[:2000]
+        last_sep = max(cut.rfind(". "), cut.rfind(", "), cut.rfind(" "))
+        safe_prompt = cut[:last_sep].rstrip(" ,.") if last_sep > 1200 else cut
+
     url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     headers = {
         "Authorization": f"Bearer {api_token}",
         "Content-Type": "application/json",
     }
-    resp = requests.post(url, headers=headers, json={"prompt": prompt, "steps": steps}, timeout=60)
+    resp = requests.post(url, headers=headers, json={"prompt": safe_prompt, "steps": steps}, timeout=60)
     if not resp.ok:
         raise RuntimeError(f"Cloudflare Workers AI error ({resp.status_code}): {resp.text[:300]}")
 
