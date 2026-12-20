@@ -11,6 +11,25 @@ on:
         required: false
         default: "4"
         type: string
+      mode:
+        description: "Content mix: studio (4-panel comics + 4:5 cinematic art), comic4, or cinematic"
+        required: false
+        default: "studio"
+        type: choice
+        options:
+          - studio
+          - comic4
+          - cinematic
+      model:
+        description: "Cloudflare image model"
+        required: false
+        default: "flux-2-dev"
+        type: choice
+        options:
+          - flux-2-dev
+          - flux-2-klein-9b
+          - lucid-origin
+          - flux-1-schnell
       status:
         description: "Status for generated posts (ready = auto-publish at 21:17 ICT, draft = manual review)"
         required: false
@@ -19,15 +38,6 @@ on:
         options:
           - ready
           - draft
-      provider:
-        description: "Free image provider (auto = Cloudflare Flux -> AI Horde fallback)"
-        required: false
-        default: "auto"
-        type: choice
-        options:
-          - auto
-          - cloudflare
-          - horde
       force:
         description: "Ignore min-queue buffer and always generate"
         required: false
@@ -57,16 +67,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Generate fresh posts (0 chat tokens)
+      - name: Generate fresh posts (Badgeroff Studio v2 — 0 chat tokens)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           AI_HORDE_API_KEY: ${{ secrets.AI_HORDE_API_KEY }}
         run: |
           COUNT="${{ inputs.count || '4' }}"
+          MODE="${{ inputs.mode || 'studio' }}"
+          MODEL="${{ inputs.model || 'flux-2-dev' }}"
           STATUS="${{ inputs.status || 'ready' }}"
-          PROVIDER="${{ inputs.provider || 'auto' }}"
-          ARGS="--count $COUNT --status $STATUS --provider $PROVIDER --min-queue 4"
+          ARGS="--count $COUNT --mode $MODE --model $MODEL --status $STATUS --min-queue 4"
           if [ "${{ inputs.force }}" = "true" ]; then
             ARGS="$ARGS --force"
           fi
@@ -85,7 +96,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add posts/images/ data/topics/used_spins.json docs/SCHEDULE.md
           if ! git diff --cached --quiet; then
-            git commit -m "feat(auto): generate daily deadpan batch [skip ci]"
+            git commit -m "feat(auto): generate Badgeroff Studio v2 batch [skip ci]"
             git push origin HEAD:main
           else
             echo "No new posts generated (queue healthy)."

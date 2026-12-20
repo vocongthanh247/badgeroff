@@ -75,11 +75,18 @@ def fit_on_canvas(src: Path, dst: Path, target_size: tuple[int, int], watermark:
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as img:
         img = img.convert("RGB")
-        bg_color = img.getpixel((0, 0))
-        fitted = ImageOps.pad(img, target_size, color=bg_color, method=Image.Resampling.LANCZOS)
+        src_ratio = img.width / max(img.height, 1)
+        dst_ratio = target_size[0] / max(target_size[1], 1)
+        # If source already matches target aspect ratio closely (e.g., 896x1120 -> 1080x1350),
+        # do a crisp full-bleed center fit with ZERO letterbox bars; otherwise pad cleanly (preserves 2x2 comic borders).
+        if abs(src_ratio - dst_ratio) <= 0.12:
+            fitted = ImageOps.fit(img, target_size, method=Image.Resampling.LANCZOS)
+        else:
+            bg_color = img.getpixel((0, 0))
+            fitted = ImageOps.pad(img, target_size, color=bg_color, method=Image.Resampling.LANCZOS)
         if watermark:
             fitted = apply_signature(fitted)
-        fitted.save(dst, format="JPEG", quality=92, optimize=True)
+        fitted.save(dst, format="JPEG", quality=93, optimize=True)
 
 
 def split_2x2_carousel(src: Path, out_dir: Path, target_size: tuple[int, int], watermark: bool = True) -> list[Path]:
