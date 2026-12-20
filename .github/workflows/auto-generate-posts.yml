@@ -1,0 +1,92 @@
+name: Auto-Generate Daily Posts
+
+on:
+  schedule:
+    # Off-peak minute (:11 avoids GitHub :00 cron backlog); runs daily at 13:11 ICT (8h before 21:17 ICT publish)
+    - cron: "11 6 * * *"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Number of posts to generate (4 = IG, Threads, Bluesky, FB)"
+        required: false
+        default: "4"
+        type: string
+      status:
+        description: "Status for generated posts (ready = auto-publish at 21:17 ICT, draft = manual review)"
+        required: false
+        default: "ready"
+        type: choice
+        options:
+          - ready
+          - draft
+      provider:
+        description: "Free image provider (auto = Cloudflare Flux -> AI Horde fallback)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - cloudflare
+          - horde
+      force:
+        description: "Ignore min-queue buffer and always generate"
+        required: false
+        default: false
+        type: boolean
+      from_trends:
+        description: "Spin topics from live trends instead of evergreen worlds"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate fresh posts (0 chat tokens)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          AI_HORDE_API_KEY: ${{ secrets.AI_HORDE_API_KEY }}
+        run: |
+          COUNT="${{ inputs.count || '4' }}"
+          STATUS="${{ inputs.status || 'ready' }}"
+          PROVIDER="${{ inputs.provider || 'auto' }}"
+          ARGS="--count $COUNT --status $STATUS --provider $PROVIDER --min-queue 4"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ "${{ inputs.from_trends }}" = "true" ]; then
+            ARGS="$ARGS --from-trends"
+          fi
+          python3 scripts/auto_generate_batch.py $ARGS
+
+      - name: Validate all posts
+        run: python3 scripts/validate.py
+
+      - name: Refresh schedule & commit new posts
+        run: |
+          python3 scripts/schedule_report.py --write
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts/images/ data/topics/used_spins.json docs/SCHEDULE.md
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(auto): generate daily deadpan batch [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No new posts generated (queue healthy)."
+          fi
