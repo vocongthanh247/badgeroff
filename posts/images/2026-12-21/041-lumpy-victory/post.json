@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. AUTO_DEADPAN",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-21T14:00:00Z",
   "caption": "Just checked my bank account after one iced coffee and a 'quick' treat. Yeah, that wasn't a quick treat.",
   "alt_text": "A honey badger and a crocodile are seated in a dentist's chair under a bright lamp.",
@@ -24,5 +24,9 @@
     "2026-12-21 threads — auto-generated deadpan (everyday_chaos, seed=7a1520e7916e).",
     "Intentionally ugly-cute crude amateur hand-drawn MS-Paint and felt-tip marker webcomic illustration (UNIVERSE DNA #1) (crude amateur MS-Paint and ugly indie webcomic vibe, uneven wobbly black marker outlines, scribbly imperfect flat unshaded matte fills, hilariously awkward lumpy potato-blob anatomy, crudely drawn storytelling environment, zero shading, zero gradients, completely blank unsigned corners), formatted in 4:5 aspect ratio. Camera & Composition: chaotic close-up foreground reaction with background disaster unfolding, captured from a candid slightly off-kilter eye-level angle, using strong diagonal action flow pulling the eye across the frame. Subject: Badgeroff, an intentionally crude, lumpy asymmetrical potato-blob charcoal-black honey badger whose head fuses directly into his stubby torso, with a messy scribbly off-white fur patch across his top/back, tiny wide-set vacant black dot eyes (• _ •) or derpy cross-eyes, and stubby noodle/stick limbs, wearing sweaty oversized gym tank top and crooked sweatband. Co-Star: Crocodile (a lumpy dark-green sausage-blob crocodile with a long uneven snout, crooked scribbly zigzag teeth, tiny stubby stick legs, and grumpy dot eyes). Action & Story: In the middle of 'Dentist chair with bright lamp overhead while the dentist asks deep life questions', Badgeroff wins purely by being too stubbornly lumpy to move an inch, while co-star Crocodile (self-proclaimed tough-guy apex boss who tries to intimidate Badgeroff and always fails) reacts dramatically right beside him. Naturally incorporate the absurd wildcard detail 'tractor-trailer truck driver' into the physical comedy of the scene. Tiny wide-set vacant black dot eyes (• _ •) radiating 'innocent' deadpan energy, completely unfazed while chaos erupts around him. Environment: Set inside a a single coherent, crudely drawn storytelling environment that naturally fits 'Dentist chair with bright lamp overhead while the dentist asks deep life questions' (consistent background across all 4 panels), packed with crudely drawn storytelling props and background animal doodle characters (All co-stars MUST come from the 4-character core animal cast (Honey Badger, Giraffe, Crocodile, Snake) and be drawn in the exact same crude lumpy potato-blob ugly-cute doodle anatomy). Lighting & Color: flat unshaded matte marker fills with crude scribbled ground shadow underneath, colored in midnight navy, buzzing neon magenta, acid cyan, and stark charcoal black. Strict Avoid: polished TV cartoon anatomy, glossy 3D CGI or Pixar rendering, smooth airbrush gradients or soft shading, 100% text-to-image generated fresh from scratch — NEVER edit, clone, or pass an existing image as input, NO stiff standing/arms-crossed paper-doll pose on a blank white void, NO office necktie unless the scene is explicitly an office setting, NO baked-in text, speech bubbles, logos, or watermarks inside the artwork."
   ],
-  "first_comment": "When's the last time you lied to your bank about a 'quick' coffee?"
+  "first_comment": "When's the last time you lied to your bank about a 'quick' coffee?",
+  "published_at": "2026-12-20T16:00:56.496117Z",
+  "published_ids": {
+    "threads": "18116459963176618"
+  }
 }

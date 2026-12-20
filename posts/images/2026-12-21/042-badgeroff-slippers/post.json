@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. AUTO_DEADPAN",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-21T14:00:00Z",
   "caption": "I'm just really into situational comfort at the moment.",
   "alt_text": "A honey badger wearing fuzzy house slippers steps into an underground fight club ring, where a snake and other fighters look on in confusion.",
@@ -22,5 +22,9 @@
   "art_brief": [
     "2026-12-21 bluesky — auto-generated deadpan (gangster_fighting, seed=2691f117252a).",
     "Intentionally ugly-cute crude amateur hand-drawn MS-Paint and felt-tip marker webcomic illustration (UNIVERSE DNA #1) (crude amateur MS-Paint and ugly indie webcomic vibe, uneven wobbly black marker outlines, scribbly imperfect flat unshaded matte fills, hilariously awkward lumpy potato-blob anatomy, crudely drawn storytelling environment, zero shading, zero gradients, completely blank unsigned corners), formatted in 1:1 aspect ratio. Camera & Composition: dynamic medium action shot capturing mid-motion comedy, captured from an exaggerated wide fish-eye comedic angle, using off-center subject leaving two-thirds of the frame for visual background gags. Subject: Badgeroff, an intentionally crude, lumpy asymmetrical potato-blob charcoal-black honey badger whose head fuses directly into his stubby torso, with a messy scribbly off-white fur patch across his top/back, tiny wide-set vacant black dot eyes (• _ •) or derpy cross-eyes, and stubby noodle/stick limbs, wearing vintage pinstripe mafia coat way too big for his potato body. Co-Star: Snake (a crooked wiggly olive-green noodle-scribble snake with tiny derpy wide-set dot eyes and a tiny scribbled forked tongue). Action & Story: In the middle of 'Underground fight club ring where Badgeroff shows up in fuzzy house slippers', Badgeroff wins purely by being too stubbornly lumpy to move an inch, while co-star Snake (sneaky dramatic instigator and petty gossiper whose venom Badgeroff casually naps off) reacts dramatically right beside him. Naturally incorporate the absurd wildcard detail 'Pulp Fiction (1994)' into the physical comedy of the scene. Tiny wide-set vacant black dot eyes (• _ •) radiating 'jealous' deadpan energy, completely unfazed while chaos erupts around him. Environment: Set inside a a single coherent, crudely drawn storytelling environment that naturally fits 'Underground fight club ring where Badgeroff shows up in fuzzy house slippers' (consistent background across all 4 panels), packed with crudely drawn storytelling props and background animal doodle characters (All co-stars MUST come from the 4-character core animal cast (Honey Badger, Giraffe, Crocodile, Snake) and be drawn in the exact same crude lumpy potato-blob ugly-cute doodle anatomy). Lighting & Color: harsh 2 AM fluorescent overhead light with raw amateur color blocks, colored in chaotic primary-color felt-tip marker pops (red, cobalt blue, taxi yellow) against off-white sketchbook tones. Strict Avoid: polished TV cartoon anatomy, glossy 3D CGI or Pixar rendering, smooth airbrush gradients or soft shading, 100% text-to-image generated fresh from scratch — NEVER edit, clone, or pass an existing image as input, NO stiff standing/arms-crossed paper-doll pose on a blank white void, NO office necktie unless the scene is explicitly an office setting, NO baked-in text, speech bubbles, logos, or watermarks inside the artwork."
-  ]
+  ],
+  "published_at": "2026-12-20T16:00:58.799295Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n54fggygmc2z"
+  }
 }
