@@ -305,11 +305,12 @@ def choose_format_and_dimensions(
         is_comic = (platform == "instagram") or (platform == "facebook" and day_num % 2 == 1)
 
     if is_comic:
-        return "comic_4panel", 1024, 1024, 24, "7. COMIC_4PANEL_STUDIO", COMIC4_STYLE_DIRECTIVE
+        # 16 steps on FLUX.2 Dev gives crisp 4-panel text while staying well inside the 10k free daily Neuron budget
+        return "comic_4panel", 1024, 1024, 16, "7. COMIC_4PANEL_STUDIO", COMIC4_STYLE_DIRECTIVE
 
     if platform in {"instagram", "facebook", "threads"}:
-        return "cinematic_single", 896, 1120, 22, style_pick["code"], style_pick["directive"]
-    return "cinematic_single", 1024, 1024, 22, style_pick["code"], style_pick["directive"]
+        return "cinematic_single", 896, 1120, 4, style_pick["code"], style_pick["directive"]
+    return "cinematic_single", 1024, 1024, 4, style_pick["code"], style_pick["directive"]
 
 
 def call_creative_director_llm(
@@ -522,29 +523,34 @@ def generate_artwork_with_qc(
     chosen = "cloudflare" if (provider == "auto" and has_cf) else (provider if provider != "auto" else "horde")
 
     if chosen == "cloudflare":
-        _, used = generate_image_free.generate_cloudflare_best(
-            prompt,
-            out_jpg,
-            preferred_model=preferred_model,
-            width=width,
-            height=height,
-            steps=steps,
-        )
-        ok, reason = check_image_quality(out_jpg)
-        if not ok:
-            print(f"WARN: QC rejected {used} ({reason}); retrying with flux-2-klein-9b...", file=sys.stderr)
+        try:
             _, used = generate_image_free.generate_cloudflare_best(
                 prompt,
                 out_jpg,
-                preferred_model="flux-2-klein-9b",
+                preferred_model=preferred_model,
                 width=width,
                 height=height,
                 steps=steps,
             )
-            ok2, reason2 = check_image_quality(out_jpg)
-            if not ok2:
-                raise RuntimeError(f"Image failed QC after retry: {reason2}")
-        return used
+            ok, reason = check_image_quality(out_jpg)
+            if not ok:
+                print(f"WARN: QC rejected {used} ({reason}); retrying with flux-2-klein-9b...", file=sys.stderr)
+                _, used = generate_image_free.generate_cloudflare_best(
+                    prompt,
+                    out_jpg,
+                    preferred_model="flux-2-klein-9b",
+                    width=width,
+                    height=height,
+                    steps=steps,
+                )
+                ok2, reason2 = check_image_quality(out_jpg)
+                if not ok2:
+                    raise RuntimeError(f"Image failed QC after retry: {reason2}")
+            return used
+        except Exception as exc:
+            if provider == "cloudflare":
+                raise
+            print(f"WARN: Cloudflare unavailable ({exc}); falling back to AI Horde...", file=sys.stderr)
 
     generate_image_free.generate_aihorde(prompt, out_jpg, width=min(width, 768), height=min(height, 768))
     ok, reason = check_image_quality(out_jpg)
@@ -570,7 +576,11 @@ def main() -> int:
         default="studio",
         help="Content mode: studio (smart platform mix: 4-panel comics + 4:5 cinematic art), comic4, or cinematic",
     )
-    parser.add_argument("--model", default="flux-2-dev", help="Preferred Cloudflare image model (default: flux-2-dev)")
+    parser.add_argument(
+        "--model",
+        default="auto",
+        help="Cloudflare image model: auto (flux-2-dev for comics + flux-2-klein-9b for cinematic, fits 10k free Neurons/day), flux-2-dev, flux-2-klein-9b, lucid-origin, flux-1-schnell",
+    )
     parser.add_argument("--provider", choices=["auto", "cloudflare", "horde"], default="auto", help="Image provider (default: auto)")
     parser.add_argument("--date", help="Optional explicit VN schedule date YYYY-MM-DD")
     parser.add_argument("--from-trends", action="store_true", help="Spin topics from live trends instead of evergreen worlds")
@@ -652,11 +662,15 @@ def main() -> int:
 
         try:
             img_path = post_dir / "images" / img_name
+            # Smart Neuron budget routing: FLUX.2 Dev for 4-panel comics (best text), FLUX.2 Klein 9B for cinematic 4:5/1:1 (4x cheaper, super sharp)
+            slot_model = args.model
+            if args.model == "auto":
+                slot_model = "flux-2-dev" if format_kind == "comic_4panel" else "flux-2-klein-9b"
             used_provider = generate_artwork_with_qc(
                 prompt=concept["image_prompt"],
                 out_jpg=img_path,
                 provider=args.provider,
-                preferred_model=args.model,
+                preferred_model=slot_model,
                 width=width,
                 height=height,
                 steps=steps,

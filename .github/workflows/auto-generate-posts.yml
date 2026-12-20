@@ -21,11 +21,12 @@ on:
           - comic4
           - cinematic
       model:
-        description: "Cloudflare image model"
+        description: "Cloudflare image model (auto = FLUX.2 Dev comics + Klein 9B cinematic, fits 10k free Neurons/day)"
         required: false
-        default: "flux-2-dev"
+        default: "auto"
         type: choice
         options:
+          - auto
           - flux-2-dev
           - flux-2-klein-9b
           - lucid-origin
@@ -75,7 +76,7 @@ jobs:
         run: |
           COUNT="${{ inputs.count || '4' }}"
           MODE="${{ inputs.mode || 'studio' }}"
-          MODEL="${{ inputs.model || 'flux-2-dev' }}"
+          MODEL="${{ inputs.model || 'auto' }}"
           STATUS="${{ inputs.status || 'ready' }}"
           ARGS="--count $COUNT --mode $MODE --model $MODEL --status $STATUS --min-queue 4"
           if [ "${{ inputs.force }}" = "true" ]; then
