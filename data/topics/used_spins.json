@@ -1,8 +1,12 @@
 {
-  "updated_at": "2026-12-13T11:33:53.514453Z",
-  "total_used": 5,
+  "updated_at": "2026-12-20T15:55:17.728634Z",
+  "total_used": 9,
   "used_hashes": [
+    "2691f117252a",
     "6699acdf6ba2",
+    "713c3da5e756",
+    "71429cfab97a",
+    "7a1520e7916e",
     "7a955d058fbc",
     "8f592f66ae25",
     "a4a45e54ad90",
@@ -58,6 +62,54 @@
       "twist": "ignores the dramatic speech completely to eat snacks",
       "platform": "facebook",
       "spun_at": "2026-12-13T11:33:53.514216Z"
+    },
+    {
+      "hash": "713c3da5e756",
+      "world": "cinema_movies",
+      "premise": "Jurassic jungle T-Rex roaring inches away while a tiny honey badger stares back blankly",
+      "wildcard": "sure (humans_moods)",
+      "wildcard_clean": "sure",
+      "mood": "cool",
+      "twist": "treats an epic life-or-death catastrophe like a mildly annoying Tuesday errand",
+      "platform": "instagram",
+      "costar": "giraffe",
+      "spun_at": "2026-12-20T15:55:17.728236Z"
+    },
+    {
+      "hash": "7a1520e7916e",
+      "world": "everyday_chaos",
+      "premise": "Dentist chair with bright lamp overhead while the dentist asks deep life questions",
+      "wildcard": "tractor-trailer truck driver (humans_occupations)",
+      "wildcard_clean": "tractor-trailer truck driver",
+      "mood": "innocent",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "threads",
+      "costar": "crocodile",
+      "spun_at": "2026-12-20T15:55:17.728236Z"
+    },
+    {
+      "hash": "2691f117252a",
+      "world": "gangster_fighting",
+      "premise": "Underground fight club ring where Badgeroff shows up in fuzzy house slippers",
+      "wildcard": "Pulp Fiction (1994) (film-tv_popular-movies)",
+      "wildcard_clean": "Pulp Fiction (1994)",
+      "mood": "jealous",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "bluesky",
+      "costar": "snake",
+      "spun_at": "2026-12-20T15:55:17.728236Z"
+    },
+    {
+      "hash": "71429cfab97a",
+      "world": "anime_wibu",
+      "premise": "Tournament bracket where Badgeroff advances to the finals by refusing to leave the ring",
+      "wildcard": "Cacao (foods_menuItems)",
+      "wildcard_clean": "Cacao",
+      "mood": "weak",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "facebook",
+      "costar": "giraffe",
+      "spun_at": "2026-12-20T15:55:17.728236Z"
     }
   ]
 }
