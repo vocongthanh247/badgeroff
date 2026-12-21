@@ -9,15 +9,9 @@ on:
 
 jobs:
   secret-scan:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Run mandatory Gitleaks diff scan
-        run: |
-          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.24.0 \
-            git . --config=.gitleaks.toml --log-opts="-n 1 HEAD" --redact --no-banner --verbose
+    uses: vocongthanh247/qa-ci-kit/.github/workflows/reusable-security.yml@main
+    with:
+      scan_mode: diff
 
   validate:
     runs-on: ubuntu-latest
