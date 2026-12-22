@@ -1,10 +1,12 @@
 {
-  "updated_at": "2026-12-20T16:09:56.218996Z",
-  "total_used": 13,
+  "updated_at": "2026-12-22T06:11:14.896484Z",
+  "total_used": 17,
   "used_hashes": [
+    "0c0e9021ee82",
     "2691f117252a",
     "3d8028fdff64",
     "4bfbc80bc15b",
+    "516b4c6de699",
     "6699acdf6ba2",
     "713c3da5e756",
     "71429cfab97a",
@@ -14,7 +16,9 @@
     "a4a45e54ad90",
     "d1760417e6ea",
     "ebacd403764c",
-    "ecb75ac93dca"
+    "ecb75ac93dca",
+    "f2809215b288",
+    "fd14ed18374b"
   ],
   "history": [
     {
@@ -162,6 +166,54 @@
       "platform": "facebook",
       "costar": "snake",
       "spun_at": "2026-12-20T16:09:56.218587Z"
+    },
+    {
+      "hash": "fd14ed18374b",
+      "world": "gangster_fighting",
+      "premise": "Chaotic tavern brawl flying overhead while Badgeroff calmly finishes his bowl of peanuts",
+      "wildcard": "E. Honda (games_street_fighter_ii)",
+      "wildcard_clean": "E. Honda",
+      "mood": "forthright",
+      "twist": "solves the crisis with zero effort and shuffles away completely unimpressed",
+      "platform": "instagram",
+      "costar": "giraffe",
+      "spun_at": "2026-12-22T06:11:14.896005Z"
+    },
+    {
+      "hash": "0c0e9021ee82",
+      "world": "anime_wibu",
+      "premise": "Edgy rival monologuing dramatically in pouring rain while Badgeroff slurps cup ramen",
+      "wildcard": "lich (mythology_monsters)",
+      "wildcard_clean": "lich",
+      "mood": "affectionate",
+      "twist": "takes a chaotic 15-minute power nap right in the middle of the action",
+      "platform": "threads",
+      "costar": "snake",
+      "spun_at": "2026-12-22T06:11:14.896005Z"
+    },
+    {
+      "hash": "516b4c6de699",
+      "world": "music_singing",
+      "premise": "Bathroom shower concert belted into a shampoo bottle like a sold-out stadium tour",
+      "wildcard": "lyre (music_instruments)",
+      "wildcard_clean": "lyre",
+      "mood": "dull",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "bluesky",
+      "costar": "crocodile",
+      "spun_at": "2026-12-22T06:11:14.896005Z"
+    },
+    {
+      "hash": "f2809215b288",
+      "world": "everyday_chaos",
+      "premise": "Staring out the living-room blinds waiting for a delivery truck like a seasoned war veteran",
+      "wildcard": "rug (objects_objects)",
+      "wildcard_clean": "rug",
+      "mood": "shamed",
+      "twist": "accidentally makes the chaos twice as funny while trying to do the bare minimum",
+      "platform": "facebook",
+      "costar": "giraffe",
+      "spun_at": "2026-12-22T06:11:14.896005Z"
     }
   ]
 }
