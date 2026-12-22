@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "12. CLAYMATION",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-22T14:00:00Z",
   "caption": "Singing to shampoo, avoiding email",
   "alt_text": "Badgeroff and a grumpy crocodile in a bathroom, Badgeroff singing into a shampoo bottle in the shower while the crocodile looks on with a mixture of annoyance and concern, surrounded by water droplets and a foggy mirror, with a laptop outside the shower showing an urgent email on the screen.",
@@ -23,5 +23,9 @@
   "art_brief": [
     "2026-12-22 bluesky — cinematic_single (12. CLAYMATION, world=music_singing, seed=516b4c6de699).",
     "Handcrafted stop-motion Aardman and Laika plasticine clay and needle-felted wool miniature diorama, subtle handmade texture, cozy miniature set props, warm macro studio lighting, shallow tilt-shift depth of field. Badgeroff, a chunky small black-and-white honey badger, stands in a shower, singing dramatically into a shampoo bottle, while a grumpy bipedal green cartoon crocodile with thick angry eyebrows looks on, sitting on the bathroom floor, next to a laptop with an urgent email on the screen, which Badgeroff has been staring at for 40 minutes, in a detailed lived-in bathroom background with a foggy mirror, water droplets, and shower tiles. Shot framing is a medium close-up, with a warm color contrast and a shallow depth of field, blurring the background. No text, no words, no watermarks, no artist signatures."
-  ]
+  ],
+  "published_at": "2026-12-22T14:18:38.050265Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n5banb2hf727"
+  }
 }

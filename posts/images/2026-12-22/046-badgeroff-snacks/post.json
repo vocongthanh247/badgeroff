@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "6. ANIME_90S",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-22T14:00:00Z",
   "caption": "When the only thing that remembers you is the microwave",
   "alt_text": "Badgeroff, a small black-and-white honey badger, slurps cup ramen in a cozy kitchen with a green garden snake nearby, while a dramatic rival monologues in the pouring rain outside through the window. The scene is set in a warm, golden-hour lit kitchen with everyday clutter.",
@@ -24,5 +24,9 @@
     "2026-12-22 threads — cinematic_single (6. ANIME_90S, world=anime_wibu, seed=0c0e9021ee82).",
     "Retro 1990s Studio Ghibli hand-painted cel anime film still, lush gouache painted background full of cozy everyday clutter, warm golden-hour light shafts, gentle nostalgic 35mm film grain. Badgeroff, with his broad white fur mantle and jet-black face, slurps a steaming cup of ramen at a cluttered kitchen counter, as a tiny expressive green garden snake with big nervous eyes peeks out from behind a jar, while outside the rain-soaked window, a dramatic rival stands in the downpour, mid-monologue. Shot framing is a medium close-up, with a shallow lens depth of field, and cinematic warm color contrast. No text, no words, no watermarks, no artist signatures."
   ],
-  "first_comment": "What's your go-to kitchen distraction?"
+  "first_comment": "What's your go-to kitchen distraction?",
+  "published_at": "2026-12-22T14:18:35.109718Z",
+  "published_ids": {
+    "threads": "17957869671353297"
+  }
 }
