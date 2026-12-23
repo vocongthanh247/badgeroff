@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-22T06:11:14.896484Z",
-  "total_used": 17,
+  "updated_at": "2026-12-23T06:11:13.038684Z",
+  "total_used": 21,
   "used_hashes": [
     "0c0e9021ee82",
+    "226e03dfb935",
     "2691f117252a",
     "3d8028fdff64",
     "4bfbc80bc15b",
@@ -14,10 +15,13 @@
     "7a955d058fbc",
     "8f592f66ae25",
     "a4a45e54ad90",
+    "aab97af1fe4c",
     "d1760417e6ea",
+    "df12f8e93972",
     "ebacd403764c",
     "ecb75ac93dca",
     "f2809215b288",
+    "fcefd2f15c2a",
     "fd14ed18374b"
   ],
   "history": [
@@ -214,6 +218,54 @@
       "platform": "facebook",
       "costar": "giraffe",
       "spun_at": "2026-12-22T06:11:14.896005Z"
+    },
+    {
+      "hash": "df12f8e93972",
+      "world": "music_singing",
+      "premise": "Nightclub DJ booth spinning chill lo-fi beats while the dancefloor is in total chaos",
+      "wildcard": "Reduced variants (sports_sports)",
+      "wildcard_clean": "Reduced variants",
+      "mood": "ornery",
+      "twist": "takes a chaotic 15-minute power nap right in the middle of the action",
+      "platform": "instagram",
+      "costar": "crocodile",
+      "spun_at": "2026-12-23T06:11:13.038200Z"
+    },
+    {
+      "hash": "226e03dfb935",
+      "world": "everyday_chaos",
+      "premise": "Dentist chair with bright lamp overhead while the dentist asks deep life questions",
+      "wildcard": "checker (humans_occupations)",
+      "wildcard_clean": "checker",
+      "mood": "humble",
+      "twist": "treats an epic life-or-death catastrophe like a mildly annoying Tuesday errand",
+      "platform": "threads",
+      "costar": "snake",
+      "spun_at": "2026-12-23T06:11:13.038200Z"
+    },
+    {
+      "hash": "aab97af1fe4c",
+      "world": "cinema_movies",
+      "premise": "High-stakes heist movie laser-beam vault crawled through half-asleep",
+      "wildcard": "Eyes Wide Shut (1999) (film-tv_popular-movies)",
+      "wildcard_clean": "Eyes Wide Shut (1999)",
+      "mood": "self-conscious",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "bluesky",
+      "costar": "giraffe",
+      "spun_at": "2026-12-23T06:11:13.038200Z"
+    },
+    {
+      "hash": "fcefd2f15c2a",
+      "world": "anime_wibu",
+      "premise": "Shonen tournament arc final boss fight where Badgeroff just wants to go home",
+      "wildcard": "152 (games_pokemon)",
+      "wildcard_clean": "152",
+      "mood": "immune",
+      "twist": "completely ignores the dramatic speech happening next to him to munch on snacks",
+      "platform": "facebook",
+      "costar": "crocodile",
+      "spun_at": "2026-12-23T06:11:13.038200Z"
     }
   ]
 }
