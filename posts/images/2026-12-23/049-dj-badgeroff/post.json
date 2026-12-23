@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. COMIC_4PANEL_STUDIO",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-23T14:00:00Z",
   "caption": "One coffee, one treat, one sad wallet",
   "alt_text": "A black and white honey badger DJ spinning music in a nightclub while a green crocodile looks on, with a shocked expression after checking a bank account on a phone.",
@@ -24,5 +24,9 @@
     "2026-12-23 instagram — comic_4panel (7. COMIC_4PANEL_STUDIO, world=music_singing, seed=df12f8e93972).",
     "Clean 4-panel 2x2 square webcomic strip with thick hand-drawn black ink outlines, flat cozy warm pastel colors, subtle paper grain texture, clean white gutter borders separating the 4 panels. Badgeroff, a chunky small black-and-white honey badger with a broad white fur mantle covering the top of his head and back, jet-black face and round belly, tiny rounded ears, and heavy-lidded unimpressed deadpan eyes, stands next to a grumpy bipedal green cartoon crocodile with thick angry eyebrows, chunky snout, and secretly caring tsundere body language. Panel 1 (top-left): Badgeroff is DJing in a nightclub, spinning chill lo-fi beats, with the dancefloor in total chaos in the background. Speech bubble says: \"Vibes\". Panel 2 (top-right): The green crocodile is dancing wildly in the foreground, while Badgeroff looks unimpressed in the background. Panel 3 (bottom-left): Badgeroff checks his phone, looking shocked and disappointed. Speech bubble says: \"-50\". Panel 4 (bottom-right): The green crocodile looks at Badgeroff with a mixture of concern and amusement, as Badgeroff holds up a receipt for an iced coffee and a treat, with a speech bubble saying: \"Worth?\""
   ],
-  "first_comment": "What's your most expensive habit?"
+  "first_comment": "What's your most expensive habit?",
+  "published_at": "2026-12-23T19:58:53.944324Z",
+  "published_ids": {
+    "instagram": "17924889126521748"
+  }
 }

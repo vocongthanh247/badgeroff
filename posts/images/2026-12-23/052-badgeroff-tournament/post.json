@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. COMIC_4PANEL_STUDIO",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-23T14:00:00Z",
   "caption": "Running late, as usual",
   "alt_text": "A comic strip featuring Badgeroff, a chunky black-and-white honey badger, and a grumpy green cartoon crocodile, in a humorous scene about procrastination.",
@@ -24,5 +24,9 @@
     "2026-12-23 facebook — comic_4panel (7. COMIC_4PANEL_STUDIO, world=anime_wibu, seed=fcefd2f15c2a).",
     "Clean 4-panel 2x2 square webcomic strip with thick hand-drawn black ink outlines, flat cozy warm pastel colors, subtle paper grain texture, clean white gutter borders separating the 4 panels. Badgeroff, a chunky small black-and-white honey badger with a broad white fur mantle covering the top of his head and back, jet-black face and round belly, tiny rounded ears, and heavy-lidded unimpressed deadpan eyes, stands next to a grumpy bipedal green cartoon crocodile with thick angry eyebrows, chunky snout, and secretly caring tsundere body language. Panel 1 (top-left): Badgeroff is wrapped in a towel, staring at the wall with a speech bubble saying: '5 minutes'. Panel 2 (top-right): The crocodile looks at Badgeroff with a mixture of frustration and concern. Panel 3 (bottom-left): The scene cuts to a massive anime-style tournament stage with a 'Final Boss Fight' banner, where the crowd is waiting for Badgeroff to arrive. Panel 4 (bottom-right): Badgeroff is still wrapped in the towel, now sitting on the floor, with the crocodile trying to drag him away, as a speech bubble says: 'leave me'."
   ],
-  "first_comment": "What's your go-to procrastination excuse?"
+  "first_comment": "What's your go-to procrastination excuse?",
+  "published_at": "2026-12-23T19:59:19.513644Z",
+  "published_ids": {
+    "facebook": "1456284847576555_122108039517582779"
+  }
 }

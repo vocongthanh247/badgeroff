@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "5. STREET_CEL",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-23T14:00:00Z",
   "caption": "Monday brain already on lunch",
   "alt_text": "Badgeroff, a chunky black-and-white honey badger, and a yellow giraffe crawl through a laser beam vault in a city's downtown area at dusk. The badger appears half-asleep while the giraffe looks anxious.",
@@ -23,5 +23,9 @@
   "art_brief": [
     "2026-12-23 bluesky — cinematic_single (5. STREET_CEL, world=cinema_movies, seed=aab97af1fe4c).",
     "Bold contemporary streetwear cel-shaded illustration, crisp dynamic ink outlines, vibrant urban dusk color palette, dramatic rim lighting, detailed city background. Badgeroff, using exact visual DNA, crawls through a laser beam vault with a tall gentle yellow giraffe, both doing a funny, expressive, relatable action with storytelling props like briefcases and sunglasses. Rich environment with a detailed lived-in downtown area at dusk. Shot framing with a shallow lens depth of field, cinematic warm color contrast. No text, no words, no watermarks, no artist signatures."
-  ]
+  ],
+  "published_at": "2026-12-23T19:59:14.456161Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n5ee5b72qq2p"
+  }
 }
