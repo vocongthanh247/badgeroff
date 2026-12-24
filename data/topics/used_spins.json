@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-23T06:11:13.038684Z",
-  "total_used": 21,
+  "updated_at": "2026-12-24T06:11:14.124482Z",
+  "total_used": 25,
   "used_hashes": [
     "0c0e9021ee82",
     "226e03dfb935",
     "2691f117252a",
     "3d8028fdff64",
     "4bfbc80bc15b",
+    "4c0d3693f0bc",
     "516b4c6de699",
     "6699acdf6ba2",
     "713c3da5e756",
@@ -14,13 +15,16 @@
     "7a1520e7916e",
     "7a955d058fbc",
     "8f592f66ae25",
+    "96aad3907aef",
     "a4a45e54ad90",
     "aab97af1fe4c",
     "d1760417e6ea",
+    "d59acb95542c",
     "df12f8e93972",
     "ebacd403764c",
     "ecb75ac93dca",
     "f2809215b288",
+    "f9f67c79d220",
     "fcefd2f15c2a",
     "fd14ed18374b"
   ],
@@ -266,6 +270,54 @@
       "platform": "facebook",
       "costar": "crocodile",
       "spun_at": "2026-12-23T06:11:13.038200Z"
+    },
+    {
+      "hash": "4c0d3693f0bc",
+      "world": "gangster_fighting",
+      "premise": "Aggressive loan shark trying to collect cash from an utterly unfazed honey badger",
+      "wildcard": "M. Bison (games_street_fighter_ii)",
+      "wildcard_clean": "M. Bison",
+      "mood": "needy",
+      "twist": "takes a chaotic 15-minute power nap right in the middle of the action",
+      "platform": "instagram",
+      "costar": "snake",
+      "spun_at": "2026-12-24T06:11:14.124052Z"
+    },
+    {
+      "hash": "f9f67c79d220",
+      "world": "anime_wibu",
+      "premise": "Shonen opening-theme sprint down a cherry-blossom hill with toast in mouth",
+      "wildcard": "shaman (archetypes_character)",
+      "wildcard_clean": "shaman",
+      "mood": "delicate",
+      "twist": "treats an epic life-or-death catastrophe like a mildly annoying Tuesday errand",
+      "platform": "threads",
+      "costar": "giraffe",
+      "spun_at": "2026-12-24T06:11:14.124052Z"
+    },
+    {
+      "hash": "d59acb95542c",
+      "world": "cinema_movies",
+      "premise": "Matrix slow-motion bullet-time lean dodge just to avoid eye contact with an acquaintance",
+      "wildcard": "coward (archetypes_character)",
+      "wildcard_clean": "coward",
+      "mood": "independent",
+      "twist": "completely ignores the dramatic speech happening next to him to munch on snacks",
+      "platform": "bluesky",
+      "costar": "crocodile",
+      "spun_at": "2026-12-24T06:11:14.124052Z"
+    },
+    {
+      "hash": "96aad3907aef",
+      "world": "music_singing",
+      "premise": "Boyband stage choreography completely out of sync with four overly serious dancers",
+      "wildcard": "mentor (archetypes_character)",
+      "wildcard_clean": "mentor",
+      "mood": "inadequate",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "facebook",
+      "costar": "snake",
+      "spun_at": "2026-12-24T06:11:14.124052Z"
     }
   ]
 }
