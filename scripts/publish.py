@@ -599,14 +599,24 @@ def main() -> int:
                 print(f"  [SKIP][{platform}] No adapter implemented.")
                 all_ok = False
                 continue
-            try:
-                result_id = adapter(post_file.parent, data, caption, dry_run=args.dry_run)
-                if result_id and not args.dry_run:
-                    published_ids[platform] = result_id
-            except Exception as exc:
+            last_exc: Exception | None = None
+            attempts = 1 if args.dry_run else 2
+            for attempt in range(1, attempts + 1):
+                try:
+                    result_id = adapter(post_file.parent, data, caption, dry_run=args.dry_run)
+                    if result_id and not args.dry_run:
+                        published_ids[platform] = result_id
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    if attempt < attempts:
+                        print(f"  [RETRY][{platform}] Attempt {attempt} failed ({exc}); retrying in 12s...", file=sys.stderr)
+                        time.sleep(12)
+            if last_exc is not None:
                 all_ok = False
                 had_failures = True
-                print(f"  [FAILED][{platform}] {exc}", file=sys.stderr)
+                print(f"  [FAILED][{platform}] {last_exc}", file=sys.stderr)
 
         if all_ok and not args.dry_run:
             data["status"] = "published"

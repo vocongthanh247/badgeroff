@@ -548,7 +548,7 @@ def generate_artwork_with_qc(
                     raise RuntimeError(f"Image failed QC after retry: {reason2}")
             return used
         except Exception as exc:
-            if provider == "cloudflare":
+            if provider == "cloudflare" or not os.getenv("AI_HORDE_API_KEY", "").strip():
                 raise
             print(f"WARN: Cloudflare unavailable ({exc}); falling back to AI Horde...", file=sys.stderr)
 
@@ -608,6 +608,7 @@ def main() -> int:
     random.shuffle(style_pool)
 
     created: list[Path] = []
+    quota_exhausted = False
     next_num = max_num + 1
 
     for idx, sp in enumerate(spins):
@@ -688,15 +689,23 @@ def main() -> int:
             print(f"CREATED [{used_provider} | {format_kind} | {style_label}]: {post_dir.relative_to(ROOT)} ({platform})")
             print(f"        Caption: {concept['caption']}")
         except Exception as exc:
-            print(f"ERROR generating {post_id}: {exc}", file=sys.stderr)
+            err_msg = str(exc)
+            print(f"ERROR generating {post_id}: {err_msg}", file=sys.stderr)
             if post_dir.exists():
                 shutil.rmtree(post_dir, ignore_errors=True)
+            if "429" in err_msg or "10,000 neurons" in err_msg:
+                quota_exhausted = True
+                print("WARN: Cloudflare daily free Neuron quota reached; stopping batch early.", file=sys.stderr)
+                break
 
     if args.dry_run:
         print(f"DRY-RUN complete: previewed {len(spins)} post(s).")
         return 0
 
     if not created:
+        if quota_exhausted:
+            print("SKIP: Cloudflare daily free quota reached — will automatically resume tomorrow.")
+            return 0
         print("ERROR: No posts were successfully generated.", file=sys.stderr)
         return 1
 

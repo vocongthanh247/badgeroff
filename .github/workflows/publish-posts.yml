@@ -1,9 +1,7 @@
 name: Publish Scheduled Posts
 
 on:
-  schedule:
-    # Off-peak minute (:17 avoids GitHub's :00 cron backlog); runs at 21:17 ICT + 22:17 ICT catch-up (idempotent)
-    - cron: "17 14,15 * * *"
+  # Triggered at exact 21:17 ICT daily by Cloudflare Worker `radadeal-badgeroff-cron`.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -72,7 +70,7 @@ jobs:
           python3 scripts/publish.py $ARGS
 
       - name: Commit published status & refresh SCHEDULE.md (idempotency)
-        if: inputs.dry_run != 'true'
+        if: always() && inputs.dry_run != 'true'
         run: |
           python3 scripts/schedule_report.py --write
           git config user.name "github-actions[bot]"

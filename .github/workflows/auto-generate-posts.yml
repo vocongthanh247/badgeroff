@@ -1,9 +1,7 @@
 name: Auto-Generate Daily Posts
 
 on:
-  schedule:
-    # Off-peak minute (:11 avoids GitHub :00 cron backlog); runs daily at 13:11 ICT (8h before 21:17 ICT publish)
-    - cron: "11 6 * * *"
+  # Triggered at exact 13:10 ICT daily by Cloudflare Worker `radadeal-badgeroff-cron`.
   workflow_dispatch:
     inputs:
       count:
