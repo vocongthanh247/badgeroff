@@ -599,6 +599,56 @@
           "total_shares": 0
         }
       ]
+    },
+    {
+      "timestamp_utc": "2026-12-24T20:26:09.980060Z",
+      "timestamp_ict": "2026-12-25 03:26 ICT",
+      "channels": [
+        {
+          "platform": "instagram",
+          "status": "ok",
+          "handle": "@badgeroff.hq",
+          "followers": 3,
+          "posts_count": 8,
+          "total_views": 0,
+          "total_likes": 11,
+          "total_comments": 0,
+          "total_shares": 0
+        },
+        {
+          "platform": "facebook",
+          "status": "ok",
+          "handle": "Badgeroff",
+          "followers": 2,
+          "posts_count": 7,
+          "total_views": 0,
+          "total_likes": 0,
+          "total_comments": 5,
+          "total_shares": 0
+        },
+        {
+          "platform": "threads",
+          "status": "ok",
+          "handle": "@badgeroff.hq",
+          "followers": 1,
+          "posts_count": 6,
+          "total_views": 113,
+          "total_likes": 2,
+          "total_comments": 4,
+          "total_shares": 0
+        },
+        {
+          "platform": "bluesky",
+          "status": "ok",
+          "handle": "@badgeroff.bsky.social",
+          "followers": 21,
+          "posts_count": 30,
+          "total_views": null,
+          "total_likes": 4,
+          "total_comments": 1,
+          "total_shares": 0
+        }
+      ]
     }
   ]
 }
