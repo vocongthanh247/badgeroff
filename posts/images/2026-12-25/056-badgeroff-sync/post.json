@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. COMIC_4PANEL_STUDIO",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-25T14:00:00Z",
   "caption": "Nodding through meetings",
   "alt_text": "A comic strip of Badgeroff and a green garden snake attempting to dance in sync. The badger and snake are out of step with each other.",
@@ -24,5 +24,9 @@
     "2026-12-25 facebook — comic_4panel (7. COMIC_4PANEL_STUDIO, world=music_singing, seed=96aad3907aef).",
     "Clean 4-panel 2x2 square webcomic strip with thick hand-drawn black ink outlines, flat cozy warm pastel colors, subtle paper grain texture, clean white gutter borders separating the 4 panels. Badgeroff, a chunky small black-and-white honey badger with a broad white fur mantle covering the top of his head and back, jet-black face and round belly, tiny rounded ears, and heavy-lidded unimpressed deadpan eyes, stands next to a tiny expressive green garden snake with big nervous eyes. Panel 1 (top-left): Badgeroff and the snake stand in front of a microphone, wearing matching boyband outfits, with a confident pose. Speech bubble says: 'Hit it!'. Panel 2 (top-right): Badgeroff starts dancing, but the snake is completely out of sync, moving its body in the opposite direction. Panel 3 (bottom-left): The snake tries to follow Badgeroff's dance moves, but ends up tangling itself around the badger's legs. Panel 4 (bottom-right): Badgeroff and the snake stand frozen, looking unimpressed, with a speech bubble saying: '5 minutes.'"
   ],
-  "first_comment": "What's the worst meeting you've ever had?"
+  "first_comment": "What's the worst meeting you've ever had?",
+  "published_at": "2026-12-25T14:18:41.897078Z",
+  "published_ids": {
+    "facebook": "1456284847576555_122108826507582779"
+  }
 }

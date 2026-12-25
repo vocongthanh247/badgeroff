@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "14. MIXED_MEDIA",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-25T14:00:00Z",
   "caption": "When they start texting their ex again",
   "alt_text": "A honey badger and a crocodile sit in a cinema, the badger dodging in slow motion to avoid eye contact with the crocodile, who is looking at him with a mix of frustration and concern.",
@@ -23,5 +23,9 @@
   "art_brief": [
     "2026-12-25 bluesky — cinematic_single (14. MIXED_MEDIA, world=cinema_movies, seed=d59acb95542c).",
     "2D thick-ink flat-colored cartoon animal characters composited seamlessly with realistic contact shadows into a candid real-life 35mm cinema photograph, natural daylight, authentic urban depth of field. Badgeroff, using his broad white fur mantle, jet-black face, and round belly, leans dramatically in slow motion, dodging an acquaintance's eye contact, with a grumpy bipedal green cartoon crocodile in the background, looking frustrated, surrounded by cinema seats and a giant screen playing a movie. Shot framing is a close-up, with a shallow lens depth of field, and cinematic warm color contrast. No text, no words, no watermarks, no artist signatures."
-  ]
+  ],
+  "published_at": "2026-12-25T14:18:34.201608Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n5irzwgktq2v"
+  }
 }
