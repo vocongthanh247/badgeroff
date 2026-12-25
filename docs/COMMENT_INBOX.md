@@ -1,6 +1,6 @@
 # Badgeroff — Fan Comment Inbox
 
-> Last checked (UTC): `2026-12-24 18:45 UTC`
+> Last checked (UTC): `2026-12-25 00:16 UTC`
 > Auto-reply is **OFF** by design. Reply manually in context with Badgeroff's sharp-tongued voice.
 
 | Platform | Author | Comment | Link | Time |
