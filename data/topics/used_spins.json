@@ -1,11 +1,14 @@
 {
-  "updated_at": "2026-12-24T06:11:14.124482Z",
-  "total_used": 25,
+  "updated_at": "2026-12-26T06:11:12.943132Z",
+  "total_used": 29,
   "used_hashes": [
     "0c0e9021ee82",
+    "14b246fcb74d",
     "226e03dfb935",
     "2691f117252a",
+    "31d66e35dc08",
     "3d8028fdff64",
+    "451465af7763",
     "4bfbc80bc15b",
     "4c0d3693f0bc",
     "516b4c6de699",
@@ -21,6 +24,7 @@
     "d1760417e6ea",
     "d59acb95542c",
     "df12f8e93972",
+    "e6adc5e035d6",
     "ebacd403764c",
     "ecb75ac93dca",
     "f2809215b288",
@@ -318,6 +322,54 @@
       "platform": "facebook",
       "costar": "snake",
       "spun_at": "2026-12-24T06:11:14.124052Z"
+    },
+    {
+      "hash": "e6adc5e035d6",
+      "world": "cinema_movies",
+      "premise": "Spy thriller ticking time-bomb defusal cutting a random wire and shrugging",
+      "wildcard": "The Social Network (2010) (film-tv_popular-movies)",
+      "wildcard_clean": "The Social Network (2010)",
+      "mood": "inhibited",
+      "twist": "solves the crisis with zero effort and shuffles away completely unimpressed",
+      "platform": "instagram",
+      "costar": "crocodile",
+      "spun_at": "2026-12-26T06:11:12.942670Z"
+    },
+    {
+      "hash": "451465af7763",
+      "world": "anime_wibu",
+      "premise": "Shonen tournament arc final boss fight where Badgeroff just wants to go home",
+      "wildcard": "minion (archetypes_character)",
+      "wildcard_clean": "minion",
+      "mood": "replenished",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "threads",
+      "costar": "snake",
+      "spun_at": "2026-12-26T06:11:12.942670Z"
+    },
+    {
+      "hash": "31d66e35dc08",
+      "world": "music_singing",
+      "premise": "Grand opera theater high note accidentally shattering every glass chandelier",
+      "wildcard": "anxious (humans_moods)",
+      "wildcard_clean": "anxious",
+      "mood": "offended",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "bluesky",
+      "costar": "giraffe",
+      "spun_at": "2026-12-26T06:11:12.942670Z"
+    },
+    {
+      "hash": "14b246fcb74d",
+      "world": "everyday_chaos",
+      "premise": "Packed morning commuter subway train standing up completely asleep holding a strap",
+      "wildcard": "Shakunetsu Hadoken (games_street_fighter_ii)",
+      "wildcard_clean": "Shakunetsu Hadoken",
+      "mood": "exposed",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "facebook",
+      "costar": "crocodile",
+      "spun_at": "2026-12-26T06:11:12.942670Z"
     }
   ]
 }
