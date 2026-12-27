@@ -1,7 +1,8 @@
 {
-  "updated_at": "2026-12-26T06:11:12.943132Z",
-  "total_used": 29,
+  "updated_at": "2026-12-27T06:11:10.615044Z",
+  "total_used": 33,
   "used_hashes": [
+    "071abcf5ea9a",
     "0c0e9021ee82",
     "14b246fcb74d",
     "226e03dfb935",
@@ -13,10 +14,12 @@
     "4c0d3693f0bc",
     "516b4c6de699",
     "6699acdf6ba2",
+    "6a5f08e9b498",
     "713c3da5e756",
     "71429cfab97a",
     "7a1520e7916e",
     "7a955d058fbc",
+    "87f7ececbaee",
     "8f592f66ae25",
     "96aad3907aef",
     "a4a45e54ad90",
@@ -24,6 +27,7 @@
     "d1760417e6ea",
     "d59acb95542c",
     "df12f8e93972",
+    "e4dbe19df454",
     "e6adc5e035d6",
     "ebacd403764c",
     "ecb75ac93dca",
@@ -370,6 +374,54 @@
       "platform": "facebook",
       "costar": "crocodile",
       "spun_at": "2026-12-26T06:11:12.942670Z"
+    },
+    {
+      "hash": "6a5f08e9b498",
+      "world": "everyday_chaos",
+      "premise": "3 AM dimly lit kitchen fridge raid eating shredded cheese straight from the bag",
+      "wildcard": "meeting with headhunter/temp agency (humans_atus_activities)",
+      "wildcard_clean": "meeting with headhunter/temp agency",
+      "mood": "pious",
+      "twist": "only breaks his deadpan calm because his phone buzzes with 'MOM' calling his full name",
+      "platform": "instagram",
+      "costar": "crocodile",
+      "spun_at": "2026-12-27T06:11:10.614716Z"
+    },
+    {
+      "hash": "e4dbe19df454",
+      "world": "anime_wibu",
+      "premise": "Training arc under a raging mountain waterfall wearing a soaking headband",
+      "wildcard": "flugelhorn (music_instruments)",
+      "wildcard_clean": "flugelhorn",
+      "mood": "loved",
+      "twist": "completely ignores the dramatic speech happening next to him to munch on snacks",
+      "platform": "threads",
+      "costar": "snake",
+      "spun_at": "2026-12-27T06:11:10.614716Z"
+    },
+    {
+      "hash": "071abcf5ea9a",
+      "world": "music_singing",
+      "premise": "Punk rockstar smashing an electric guitar on stage purely because Monday exists",
+      "wildcard": "Nortec (music_genres)",
+      "wildcard_clean": "Nortec",
+      "mood": "victimized",
+      "twist": "solves the crisis with zero effort and shuffles away completely unimpressed",
+      "platform": "bluesky",
+      "costar": "giraffe",
+      "spun_at": "2026-12-27T06:11:10.614716Z"
+    },
+    {
+      "hash": "87f7ececbaee",
+      "world": "cinema_movies",
+      "premise": "Dramatic superhero post-credits scene where Badgeroff is just eating shawarma alone",
+      "wildcard": "anti-hero (archetypes_character)",
+      "wildcard_clean": "anti-hero",
+      "mood": "disbelieving",
+      "twist": "wins purely by being too stubbornly lumpy to move an inch",
+      "platform": "facebook",
+      "costar": "crocodile",
+      "spun_at": "2026-12-27T06:11:10.614716Z"
     }
   ]
 }
