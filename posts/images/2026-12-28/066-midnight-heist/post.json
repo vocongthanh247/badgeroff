@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "5. STREET_CEL",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-28T14:00:00Z",
   "caption": "When 2 AM memories are more treacherous than laser beams",
   "alt_text": "A chunky black-and-white honey badger and a grumpy green crocodile crawl through a laser beam vault in a city at dusk. The badger looks unimpressed and sleepy.",
@@ -24,5 +24,9 @@
     "2026-12-28 threads — cinematic_single (5. STREET_CEL, world=cinema_movies, seed=cbdd171ba794).",
     "Bold contemporary streetwear cel-shaded illustration, crisp dynamic ink outlines, vibrant urban dusk color palette, dramatic rim lighting, detailed city background. Badgeroff, with a broad white fur mantle, and a grumpy bipedal green cartoon crocodile with thick angry eyebrows, crawl through a high-stakes movie-inspired laser beam vault, half-asleep and unfit, with storytelling props like empty coffee cups and a crumpled up movie script. Shot framing is a close-up, lens depth of field is shallow, cinematic warm color contrast highlights their sleepy struggle. No text, no words, no watermarks, no artist signatures."
   ],
-  "first_comment": "What's the most embarrassing thing you've remembered at 2 AM?"
+  "first_comment": "What's the most embarrassing thing you've remembered at 2 AM?",
+  "published_at": "2026-12-28T14:18:30.847434Z",
+  "published_ids": {
+    "threads": "18664408021053240"
+  }
 }

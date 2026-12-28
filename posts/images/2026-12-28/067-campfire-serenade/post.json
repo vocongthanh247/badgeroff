@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "1. INDIE_ZINE",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-28T14:00:00Z",
   "caption": "Just one more bite",
   "alt_text": "A honey badger roasts a sausage on a stick at a campfire, interrupting a giraffe playing an acoustic guitar. The badger has a deadpan expression, while the giraffe looks anxious.",
@@ -23,5 +23,9 @@
   "art_brief": [
     "2026-12-28 bluesky — cinematic_single (1. INDIE_ZINE, world=music_singing, seed=a278e1a44771).",
     "Editorial New Yorker style indie risograph comic illustration on warm cream textured paper, expressive crisp ink linework, rich layered pastel and teal-terracotta spot colors, detailed lived-in campfire background. Badgeroff, a chunky small black-and-white honey badger, roasts a whole sausage on a stick, sitting next to a tall gentle yellow giraffe with warm brown spots, playing a melancholic tune on an acoustic guitar. The giraffe's long skinny neck bends in disappointment, while Badgeroff's heavy-lidded eyes seem unimpressed. Shot framing is a cozy, intimate medium shot, with a warm golden light casting a glow on the campfire scene, and a cool blue night sky in the background. No text, no words, no watermarks, no artist signatures."
-  ]
+  ],
+  "published_at": "2026-12-28T14:18:33.256535Z",
+  "published_ids": {
+    "bluesky": "at://did:plc:qbpn4psffiqylcpzgxoy2jf3/app.bsky.feed.post/3n5qdgntlbl2w"
+  }
 }

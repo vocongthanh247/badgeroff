@@ -4,7 +4,7 @@
   "media_type": "image",
   "style": "7. COMIC_4PANEL_STUDIO",
   "split_2x2_carousel": false,
-  "status": "ready",
+  "status": "published",
   "scheduled_at": "2026-12-28T14:00:00Z",
   "caption": "Brain cells on Monday",
   "alt_text": "A black and white honey badger and a green garden snake in a prison break scene, with the badger holding a bent plastic spoon. The badger and snake are in a 2x2 webcomic strip with pastel colors and a paper grain texture.",
@@ -24,5 +24,9 @@
     "2026-12-28 instagram — comic_4panel (7. COMIC_4PANEL_STUDIO, world=gangster_fighting, seed=ac7074aa85c1).",
     "Clean 4-panel 2x2 square webcomic strip with thick hand-drawn black ink outlines, flat cozy warm pastel colors, subtle paper grain texture, clean white gutter borders separating the 4 panels. Badgeroff, a chunky small black-and-white honey badger with a broad white fur mantle covering the top of his head and back, jet-black face and round belly, tiny rounded ears, and heavy-lidded unimpressed deadpan eyes, is paired with a tiny expressive green garden snake with big nervous eyes. Panel 1 (top-left): Badgeroff is shown holding a bent plastic spoon, with the snake looking on nervously. Speech bubble says: \"Dig\". Panel 2 (top-right): The badger is now digging with the spoon, with a small hole appearing in the ground. Panel 3 (bottom-left): The hole has become a large tunnel, with the badger and snake making their escape. Speech bubble says: \"Freedom\". Panel 4 (bottom-right): The badger and snake are shown sitting at a desk, wearing suits and looking unimpressed, with a calendar in the background reading 'Monday'. Speech bubble says: \"Now\""
   ],
-  "first_comment": "How's your Monday going?"
+  "first_comment": "How's your Monday going?",
+  "published_at": "2026-12-28T14:18:11.617408Z",
+  "published_ids": {
+    "instagram": "18127428490964853"
+  }
 }
