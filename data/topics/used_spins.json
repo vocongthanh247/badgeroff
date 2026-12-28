@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T06:11:10.615044Z",
-  "total_used": 33,
+  "updated_at": "2026-12-28T06:11:14.284316Z",
+  "total_used": 37,
   "used_hashes": [
     "071abcf5ea9a",
     "0c0e9021ee82",
@@ -22,8 +22,11 @@
     "87f7ececbaee",
     "8f592f66ae25",
     "96aad3907aef",
+    "a278e1a44771",
     "a4a45e54ad90",
     "aab97af1fe4c",
+    "ac7074aa85c1",
+    "cbdd171ba794",
     "d1760417e6ea",
     "d59acb95542c",
     "df12f8e93972",
@@ -32,6 +35,7 @@
     "ebacd403764c",
     "ecb75ac93dca",
     "f2809215b288",
+    "f72e58709c0b",
     "f9f67c79d220",
     "fcefd2f15c2a",
     "fd14ed18374b"
@@ -422,6 +426,54 @@
       "platform": "facebook",
       "costar": "crocodile",
       "spun_at": "2026-12-27T06:11:10.614716Z"
+    },
+    {
+      "hash": "ac7074aa85c1",
+      "world": "gangster_fighting",
+      "premise": "High-security prison break dug with a bent plastic spoon and pure stubbornness",
+      "wildcard": "comic book (objects_objects)",
+      "wildcard_clean": "comic book",
+      "mood": "kind",
+      "twist": "handles the entire disaster while half-asleep with completely vacant unbothered dot eyes",
+      "platform": "instagram",
+      "costar": "snake",
+      "spun_at": "2026-12-28T06:11:14.283816Z"
+    },
+    {
+      "hash": "cbdd171ba794",
+      "world": "cinema_movies",
+      "premise": "High-stakes heist movie laser-beam vault crawled through half-asleep",
+      "wildcard": "kitchen knife (objects_objects)",
+      "wildcard_clean": "kitchen knife",
+      "mood": "unfit",
+      "twist": "treats an epic life-or-death catastrophe like a mildly annoying Tuesday errand",
+      "platform": "threads",
+      "costar": "crocodile",
+      "spun_at": "2026-12-28T06:11:14.283816Z"
+    },
+    {
+      "hash": "a278e1a44771",
+      "world": "music_singing",
+      "premise": "Acoustic campfire guitar guy interrupted by a honey badger roasting a whole sausage",
+      "wildcard": "listened (humans_moods)",
+      "wildcard_clean": "listened",
+      "mood": "recumbent",
+      "twist": "takes a chaotic 15-minute power nap right in the middle of the action",
+      "platform": "bluesky",
+      "costar": "giraffe",
+      "spun_at": "2026-12-28T06:11:14.283816Z"
+    },
+    {
+      "hash": "f72e58709c0b",
+      "world": "everyday_chaos",
+      "premise": "Living room floor drowning in IKEA flat-pack boards with 12 mysterious leftover screws",
+      "wildcard": "whistle (objects_objects)",
+      "wildcard_clean": "whistle",
+      "mood": "confining",
+      "twist": "accidentally makes the chaos twice as funny while trying to do the bare minimum",
+      "platform": "facebook",
+      "costar": "snake",
+      "spun_at": "2026-12-28T06:11:14.283816Z"
     }
   ]
 }
